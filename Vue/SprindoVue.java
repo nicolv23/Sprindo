@@ -1,5 +1,5 @@
 public interface SprindoVue {
-
+    void afficherMenu();
     void afficherProjet(Projet projet);
     void afficherProjets(List<Projet> projets);
 
