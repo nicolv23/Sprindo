@@ -2,6 +2,36 @@ import java.util.List;
 
 public class SprindoVueImpl implements SprindoVue {
 
+    // Afficher un seul projet
+    @Override
+    public void afficherProjet(Projet projet) {
+        if (projet == null) {
+            System.out.println("Aucun projet à afficher.");
+            return;
+        }
+        System.out.println("╔════════════════════════════════════════════╗");
+        System.out.println("║          📌 PROJET                         ║");
+        System.out.println("╠════════════════════════════════════════════╣");
+        System.out.println("║ ID          : " + projet.getId());
+        System.out.println("║ Nom         : " + projet.getNom());
+        System.out.println("║ Description : " + projet.getDescription());
+        System.out.println("╚════════════════════════════════════════════╝");
+
+    }
+
+    // Afficher plusieurs projets
+    @Override
+    public void afficherProjets(List<Projet> projets) {
+        if (projets == null || projets.isEmpty()) {
+            System.out.println("Aucun projet trouvé.");
+            return;
+        }
+        System.out.println("=== Liste des projets ===");
+        for (Projet p : projets) {
+            afficherProjet(p); // réutilise la méthode ci-dessus
+        }
+    }
+
     @Override
     public void afficherSprint(Sprint sprint) {
         System.out.println("---- Sprint ----");
