@@ -1,0 +1,29 @@
+package modele;
+
+public class Projet {
+  private String id;
+  private String nom;
+  private String description;
+
+  public Projet() {}
+
+  public Projet(String id, String nom, String description) {
+    this.id = id;
+    this.nom = nom;
+    this.description = description;
+  }
+
+  public String getId() { return id; }
+  public void setId(String id) { this.id = id; }
+
+  public String getNom() { return nom; }
+  public void setNom(String nom) { this.nom = nom; }
+
+  public String getDescription() { return description; }
+  public void setDescription(String description) { this.description = description; }
+
+  @Override
+  public String toString() {
+    return String.format("Projet{id='%s', nom='%s', description='%s'}", id, nom, description);
+  }
+}
