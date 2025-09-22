@@ -45,6 +45,10 @@ public class SprindoVueImpl implements SprindoVue {
     @Override
     public void afficherSprints(List<Sprint> sprints) {
         System.out.println("---- Liste des Sprints ----");
+        if (sprints == null || sprints.isEmpty()) {
+            System.out.println("Aucun sprint trouvé.");
+            return;
+        }
         for (Sprint sprint : sprints) {
             afficherSprint(sprint);
         }
