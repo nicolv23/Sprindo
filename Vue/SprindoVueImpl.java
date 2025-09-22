@@ -9,13 +9,12 @@ public class SprindoVueImpl implements SprindoVue {
             System.out.println("Aucun projet à afficher.");
             return;
         }
-        System.out.println("╔════════════════════════════════════════════╗");
-        System.out.println("║          📌 PROJET                         ║");
-        System.out.println("╠════════════════════════════════════════════╣");
-        System.out.println("║ ID          : " + projet.getId());
-        System.out.println("║ Nom         : " + projet.getNom());
-        System.out.println("║ Description : " + projet.getDescription());
-        System.out.println("╚════════════════════════════════════════════╝");
+
+        System.out.println("---- Projet ----");
+        System.out.println(" ID          : " + projet.getId());
+        System.out.println(" Nom         : " + projet.getNom());
+        System.out.println(" Description : " + projet.getDescription());
+        System.out.println("-----------------");
 
     }
 
