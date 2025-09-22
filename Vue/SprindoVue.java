@@ -8,4 +8,6 @@ public interface SprindoVue {
 
     void afficherTache(Tache tache);
     void afficherTaches(List<Tache> taches);
+
+    void afficherUtilisateur(Utilisateur utilisateur);
 }
