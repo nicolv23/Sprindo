@@ -2,6 +2,23 @@ import java.util.List;
 
 public class SprindoVueImpl implements SprindoVue {
 
+    // Affichage du menu principal
+    @Override
+    public void afficherMenu() {
+        System.out.println("===== MENU PRINCIPAL =====");
+        System.out.println("1. Ajouter un projet");
+        System.out.println("2. Afficher la liste des projets");
+        System.out.println("3. Ajouter un sprint à un projet");
+        System.out.println("4. Afficher les sprints d’un projet");
+        System.out.println("5. Ajouter une tâche à un sprint");
+        System.out.println("6. Afficher les tâches d’un sprint");
+        System.out.println("7. Assigner une tâche à un utilisateur");
+        System.out.println("8. Modifier le statut d’une tâche");
+        System.out.println("9. Supprimer une tâche");
+        System.out.println("0. Quitter l’application");
+        System.out.println("===========================");
+    }
+
     // Afficher un seul projet
     @Override
     public void afficherProjet(Projet projet) {
@@ -55,6 +72,7 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("----------------------------");
     }
 
+    @Override
     public void afficherTache(Tache tache) {
         System.out.println("---- Tache ----");
         System.out.println("ID: " + tache.getId());
