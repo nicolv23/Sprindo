@@ -1,4 +1,4 @@
-package impl;
+package modele.impl;
 
 import modele.Utilisateur;
 import java.util.ArrayList;
