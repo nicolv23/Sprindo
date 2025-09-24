@@ -52,6 +52,7 @@ public class SprindoVueImpl implements SprindoVue {
         }
     }
 
+    // Affichage d'un sprint spécifique
     @Override
     public void afficherSprint(Sprint sprint) {
         System.out.println("---- Sprint ----");
@@ -63,6 +64,7 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("----------------");
     }
 
+    // Afficher tous les Sprints existants
     @Override
     public void afficherSprints(List<Sprint> sprints) {
         System.out.println("---- Liste des Sprints ----");
@@ -76,6 +78,7 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("----------------------------");
     }
 
+    // Afficher une tâche
     @Override
     public void afficherTache(Tache tache) {
         System.out.println("---- Tache ----");
@@ -87,6 +90,7 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("----------------");
     }
 
+    // Afficher toutes les tâches à faire
     @Override
     public void afficherTaches(List<Tache> taches) {
         System.out.println("---- Liste des taches ----");

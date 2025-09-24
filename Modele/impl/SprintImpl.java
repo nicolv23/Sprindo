@@ -1,5 +1,7 @@
 package modele.impl;
 
+import modele.Projet;
+import modele.Sprint;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
