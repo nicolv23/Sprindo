@@ -1,3 +1,7 @@
+import modele.Projet;
+import modele.Sprint;
+import modele.Tache;
+import modele.Utilisateur;
 import java.util.List;
 
 public class SprindoVueImpl implements SprindoVue {

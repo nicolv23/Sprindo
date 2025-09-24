@@ -1,3 +1,7 @@
+import modele.Projet;
+import modele.Sprint;
+import modele.Tache;
+import modele.Utilisateur;
 public interface SprindoVue {
     void afficherMenu();
     void afficherProjet(Projet projet);
