@@ -63,4 +63,14 @@ public class Sprint {
     public void setDateFin(LocalDate dateFin) {
         this.dateFin = dateFin;
     }
+
+    @Override
+    public String toString() {
+        return "Sprint{" + "id='" + id + '\'' +
+                ", numero=" + numero +
+                ", objectif='" + objectif + '\'' +
+                ", dateDebut=" + dateDebut +
+                ", dateFin=" + dateFin +
+                '}';
+    }
 }
