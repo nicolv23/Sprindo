@@ -1,6 +1,6 @@
 package controleur;
 
-import modele.Sprint;
+import modele.Sprint.*;
 import vue.SprindoVue;
 
 import java.time.LocalDate;
@@ -18,26 +18,16 @@ public class SprindoControllerImpl {
         this.sprints = new ArrayList<>();
     }
 
-    private void ajouterSprint(Scanner scanner) {
-        System.out.println("ID du sprint : ");
-        String id = scanner.nextLine();
+    public void ajouterSprint(String projetId, String sprintId, int numero, String objectif,
+                              LocalDate dateDebut, LocalDate dateFin) {
+        try {
+            Sprint sprint = new Sprint(sprintId, numero, objectif, dateDebut, dateFin);
+            sprintImpl.ajouterSprint(projetId, sprint);
 
-        System.out.println("Numéro du sprint : ");
-        int numero = scanner.nextInt();
-        scanner.nextLine();
-
-        System.out.println("Objectif : ");
-        String objectif = scanner.nextLine();
-
-        System.out.println("Date de début (AAAA-MM-JJ) : ");
-        LocalDate dateDebut = LocalDate.parse(scanner.nextLine());
-
-        System.out.println("Date de fin (AAAA-MM-JJ) : ");
-        LocalDate dateFin = LocalDate.parse(scanner.nextLine());
-
-        Sprint sprint = new Sprint(id, numero, objectif, dateDebut, dateFin);
-        sprints.add(sprint);
-        System.out.println("Sprint ajouté avec succès !");
+            System.out.println("Sprint '" + sprintId + "' ajouté avec succès au projet " + projetId);
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'ajout du sprint : " + e.getMessage());
+        }
     }
 
     public void afficherSprint(String projetId, String sprintId) {
