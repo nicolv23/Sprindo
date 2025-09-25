@@ -31,25 +31,38 @@ public class SprindoControllerImpl {
     }
 
     public void afficherSprint(String projetId, String sprintId) {
-        Sprint sprintTrouve = sprintImpl.getSprint(projetId, sprintId);
+        try {
+            Sprint sprintTrouve = sprintImpl.getSprint(projetId, sprintId);
 
-        if (sprintTrouve != null) {
-            vue.afficherSprint(sprintTrouve);
-        } else {
-            System.out.println("Aucun sprint trouvé pour le projet " + projetId + " avec l'ID " + sprintId);
+            if (sprintTrouve != null) {
+                vue.afficherSprint(sprintTrouve);
+            } else {
+                System.out.println("Aucun sprint trouvé pour le projet " + projetId + " avec l'ID " + sprintId);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur dans les paramètres : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Erreur inattendue lors de l'affichage du sprint : " + e.getMessage());
         }
     }
 
-    public void afficherSprints(String projetId) {
-        List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
 
-        if (sprints.isEmpty()) {
-            System.out.println("Aucun sprint trouvé pour ce projet.");
-        } else {
-            System.out.println("==== Liste des sprints pour le projet " + projetId + " ====");
-            for (Sprint sprint : sprints) {
-                vue.afficherSprint(sprint);
+    public void afficherSprints(String projetId) {
+        try {
+            List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
+
+            if (sprints.isEmpty()) {
+                System.out.println("Aucun sprint trouvé pour ce projet.");
+            } else {
+                System.out.println("==== Liste des sprints pour le projet " + projetId + " ====");
+                for (Sprint sprint : sprints) {
+                    vue.afficherSprint(sprint);
+                }
             }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur dans les paramètres : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Erreur lors de l'affichage des sprints : " + e.getMessage());
         }
     }
 
