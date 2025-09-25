@@ -40,8 +40,27 @@ public class SprindoControllerImpl {
         System.out.println("Sprint ajouté avec succès !");
     }
 
-    private void afficherTousLesSprints() {
-        vue.afficherSprints(sprints);
+    public void afficherSprint(String projetId, String sprintId) {
+        Sprint sprintTrouve = sprintImpl.getSprint(projetId, sprintId);
+
+        if (sprintTrouve != null) {
+            vue.afficherSprint(sprintTrouve);
+        } else {
+            System.out.println("Aucun sprint trouvé pour le projet " + projetId + " avec l'ID " + sprintId);
+        }
+    }
+
+    public void afficherSprints(String projetId) {
+        List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
+
+        if (sprints.isEmpty()) {
+            System.out.println("Aucun sprint trouvé pour ce projet.");
+        } else {
+            System.out.println("==== Liste des sprints pour le projet " + projetId + " ====");
+            for (Sprint sprint : sprints) {
+                vue.afficherSprint(sprint);
+            }
+        }
     }
 
     public void ajouterTache(String projetId, String sprintId,
