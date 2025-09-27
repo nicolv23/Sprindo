@@ -1,10 +1,8 @@
-package modele.impl;
+package Modele.impl;
 
-import modele.Projet;
-import modele.Sprint;
+import Modele.Sprint;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashMap;
 import java.util.Map;
 
 public class SprintImpl {

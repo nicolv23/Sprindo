@@ -1,8 +1,8 @@
-package modele.impl;
+package Modele.impl;
 
-import modele.Projet;
-import modele.Sprint;
-import modele.Tache;
+import Modele.Projet;
+import Modele.Sprint;
+import Modele.Tache;
 
 import java.util.List;
 import java.util.ArrayList;

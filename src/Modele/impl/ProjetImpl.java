@@ -1,6 +1,6 @@
-package modele.impl;
+package Modele.impl;
 
-import modele.Projet;
+import Modele.Projet;
 import java.util.ArrayList;
 import java.util.List;
 
