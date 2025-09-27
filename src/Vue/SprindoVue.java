@@ -1,7 +1,12 @@
-import modele.Projet;
-import modele.Sprint;
-import modele.Tache;
-import modele.Utilisateur;
+package Vue;
+
+import Modele.Projet;
+import Modele.Sprint;
+import Modele.Tache;
+import Modele.Utilisateur;
+
+import java.util.List;
+
 public interface SprindoVue {
     void afficherMenu();
     void afficherProjet(Projet projet);

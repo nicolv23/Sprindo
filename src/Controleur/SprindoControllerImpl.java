@@ -1,21 +1,51 @@
-package controleur;
+package Controleur;
 
-import modele.Sprint.*;
-import vue.SprindoVue;
+import Modele.Sprint;
+import Modele.Tache;
+import Modele.impl.*;
+import Vue.SprindoVue;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Scanner;
 
-public class SprindoControllerImpl {
+public class SprindoControllerImpl implements SprindoController {
 
     private SprindoVue vue;
-    private List<Sprint> sprints;
+    private ProjetImpl projetImpl;
+    private SprintImpl sprintImpl;
+    private TacheImpl tacheImpl;
+    private UtilisateurImpl utilisateurImpl;
 
-    public SprindoController(SprindoVue vue, List<Sprint> sprints) {
+    public SprindoControllerImpl(SprindoVue vue) {
         this.vue = vue;
-        this.sprints = new ArrayList<>();
+        this.sprintImpl = new SprintImpl(new HashMap<>());
+        this.tacheImpl = new TacheImpl(projetImpl, sprintImpl);
+    }
+
+    public void afficherMenu() {
+        // Appelle la méthode de la vue pour afficher le menu
+        if (vue != null) {
+            vue.afficherMenu();
+        } else {
+            System.out.println("Erreur : la vue n'est pas initialisée.");
+        }
+    }
+
+    public void afficherStatistiques(String projetId) {
+
+    }
+
+    public void ajouterProjet(String id, String nom, String description) {
+
+    }
+
+    public void afficherProjet(String id) {
+
+    }
+
+    public void afficherProjets() {
+
     }
 
     public void ajouterSprint(String projetId, String sprintId, int numero, String objectif,
@@ -133,6 +163,21 @@ public class SprindoControllerImpl {
         } catch (Exception e) {
             System.out.print(" Erreur lors de la suppression : " + e.getMessage() + "\n");
         }
+    }
+
+    @Override
+    public void ajouterUtilisateur(String nom, String role) {
+
+    }
+
+    @Override
+    public void afficherUtilisateur(String nom) {
+
+    }
+
+    @Override
+    public void afficherUtilisateurs() {
+
     }
 
 }
