@@ -5,31 +5,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UtilisateurImpl {
+
     private List<Utilisateur> utilisateurs = new ArrayList<>();
 
-    public void ajouterUtilisateur(Utilisateur u) {
-        // Vérifier si l'utilisateur existe déjà
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur.getNom().equals(u.getNom())) {
-                System.out.println("Erreur : Un utilisateur avec ce nom existe déjà.");
-                return;
+    public boolean ajouterUtilisateur(Utilisateur u) {
+        for (Utilisateur existant : utilisateurs) {
+            if (existant.getNom().equalsIgnoreCase(u.getNom())) {
+                return false; // utilisateur déjà présent
             }
         }
         utilisateurs.add(u);
-        System.out.println("Utilisateur ajouté avec succès : " + u.getNom());
+        return true; // ajouté avec succès
     }
 
     public Utilisateur getUtilisateur(String nom) {
-        for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur.getNom().equals(nom)) {
-                return utilisateur;
+        for (Utilisateur u : utilisateurs) {
+            if (u.getNom().equalsIgnoreCase(nom)) {
+                return u;
             }
         }
-        System.out.println("Aucun utilisateur trouvé avec le nom : " + nom);
         return null;
     }
 
     public List<Utilisateur> getUtilisateurs() {
-        return new ArrayList<>(utilisateurs); // Retourne une copie pour éviter les modifications externes
+        return new ArrayList<>(utilisateurs); // renvoie une copie défensive
     }
 }
