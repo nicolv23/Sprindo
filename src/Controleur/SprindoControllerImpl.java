@@ -262,7 +262,7 @@ public class SprindoControllerImpl implements SprindoController {
         // 1 Récupérer l'utilisateur par son nom
         Utilisateur utilisateur = utilisateurImpl.getUtilisateur(nom);
         
-        // 2️⃣ Vérifier s'il existe
+        // 2️ Vérifier s'il existe
         if (utilisateur != null) {
             vue.afficherUtilisateur(utilisateur);
         } else {
