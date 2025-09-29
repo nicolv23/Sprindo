@@ -47,7 +47,7 @@ public class Main {
                     break;
 
                 case 3:
-                    // Ajouter un sprint à un projet
+                    // Ajouter un sprint
                     System.out.print("ID du projet : ");
                     projetId = sc.nextLine();
                     System.out.print("ID du sprint : ");
@@ -64,42 +64,78 @@ public class Main {
                     break;
 
                 case 4:
-                    // Afficher les sprints d’un projet
+                    // Afficher les sprints
                     System.out.print("ID du projet : ");
                     projetId = sc.nextLine();
                     controller.afficherSprints(projetId);
                     break;
 
                 case 5:
-                    // Ajouter une tâche à un sprint (Test)
-                    System.out.println("ID du projet : ");
+                    // Ajouter une tâche
+                    System.out.print("ID du projet : ");
                     projetId = sc.nextLine();
-                    System.out.println("ID du sprint : ");
+                    System.out.print("ID du sprint : ");
                     sprintId = sc.nextLine();
-                    System.out.println("ID de la tâche : ");
+                    System.out.print("ID de la tâche : ");
                     String tacheId = sc.nextLine();
-                    System.out.println("Titre : ");
+                    System.out.print("Titre : ");
                     String titre = sc.nextLine();
-                    System.out.println("Description : ");
+                    System.out.print("Description : ");
                     String descriptionTache = sc.nextLine();
-                    System.out.println("Statut : ");
+                    System.out.print("Statut : ");
                     String statut = sc.nextLine();
-                    System.out.println("Assigné à (utilisateur) : ");
+                    System.out.print("Assigné à (utilisateur) : ");
                     String assignee = sc.nextLine();
-
                     controller.ajouterTache(projetId, sprintId, tacheId, titre, descriptionTache, statut, assignee);
                     break;
 
                 case 6:
-                    System.out.println("ID du projet : ");
+                    // Afficher les tâches
+                    System.out.print("ID du projet : ");
                     projetId = sc.nextLine();
-                    System.out.println("ID du sprint : ");
+                    System.out.print("ID du sprint : ");
                     sprintId = sc.nextLine();
                     controller.afficherTaches(projetId, sprintId);
                     break;
 
+                case 7:
+                    // Assigner une tâche
+                    System.out.print("ID du projet : ");
+                    projetId = sc.nextLine();
+                    System.out.print("ID du sprint : ");
+                    sprintId = sc.nextLine();
+                    System.out.print("ID de la tâche : ");
+                    String tacheIdAssign = sc.nextLine();
+                    System.out.print("Nom de l'utilisateur : ");
+                    String utilisateurNom = sc.nextLine();
+                    controller.assignerTache(projetId, sprintId, tacheIdAssign, utilisateurNom);
+                    break;
+
+                case 8:
+                    // Modifier statut tâche
+                    System.out.print("ID du projet : ");
+                    projetId = sc.nextLine();
+                    System.out.print("ID du sprint : ");
+                    sprintId = sc.nextLine();
+                    System.out.print("ID de la tâche : ");
+                    String tacheIdStatut = sc.nextLine();
+                    System.out.print("Nouveau statut : ");
+                    String nouveauStatut = sc.nextLine();
+                    controller.modifierStatutTache(projetId, sprintId, tacheIdStatut, nouveauStatut);
+                    break;
+
+                case 9:
+                    // Supprimer une tâche
+                    System.out.print("ID du projet : ");
+                    projetId = sc.nextLine();
+                    System.out.print("ID du sprint : ");
+                    sprintId = sc.nextLine();
+                    System.out.print("ID de la tâche : ");
+                    String tacheIdSuppr = sc.nextLine();
+                    controller.supprimerTache(projetId, sprintId, tacheIdSuppr);
+                    break;
+
                 case 0:
-                    // Quitter
                     quitter = true;
                     System.out.println("Fermeture de l'application...");
                     break;
@@ -107,10 +143,8 @@ public class Main {
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer !");
             }
-
             System.out.println();
         }
-
         sc.close();
     }
 }
