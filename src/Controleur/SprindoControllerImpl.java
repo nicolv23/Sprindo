@@ -1,7 +1,9 @@
 package Controleur;
 
+import Modele.Projet;
 import Modele.Sprint;
 import Modele.Tache;
+import Modele.Utilisateur;
 import Modele.impl.*;
 import Vue.SprindoVue;
 
