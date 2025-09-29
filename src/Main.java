@@ -70,6 +70,34 @@ public class Main {
                     controller.afficherSprints(projetId);
                     break;
 
+                case 5:
+                    // Ajouter une tâche à un sprint (Test)
+                    System.out.println("ID du projet : ");
+                    projetId = sc.nextLine();
+                    System.out.println("ID du sprint : ");
+                    sprintId = sc.nextLine();
+                    System.out.println("ID de la tâche : ");
+                    String tacheId = sc.nextLine();
+                    System.out.println("Titre : ");
+                    String titre = sc.nextLine();
+                    System.out.println("Description : ");
+                    String descriptionTache = sc.nextLine();
+                    System.out.println("Statut : ");
+                    String statut = sc.nextLine();
+                    System.out.println("Assigné à (utilisateur) : ");
+                    String assignee = sc.nextLine();
+
+                    controller.ajouterTache(projetId, sprintId, tacheId, titre, descriptionTache, statut, assignee);
+                    break;
+
+                case 6:
+                    System.out.println("ID du projet : ");
+                    projetId = sc.nextLine();
+                    System.out.println("ID du sprint : ");
+                    sprintId = sc.nextLine();
+                    controller.afficherTaches(projetId, sprintId);
+                    break;
+
                 case 0:
                     // Quitter
                     quitter = true;
