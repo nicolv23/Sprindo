@@ -1,7 +1,9 @@
 package Controleur;
 
+import Modele.Projet;
 import Modele.Sprint;
 import Modele.Tache;
+import Modele.Utilisateur;
 import Modele.impl.*;
 import Vue.SprindoVue;
 
@@ -33,19 +35,92 @@ public class SprindoControllerImpl implements SprindoController {
     }
 
     public void afficherStatistiques(String projetId) {
+        try {
+            Projet projet = projetImpl.getProjet(projetId);
+            if (projet == null) {
+                System.out.println("⚠️ Projet introuvable pour l'ID : " + projetId);
+                return;
+            }
 
+            // 1️⃣ Récupérer les sprints de ce projet
+            List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
+            int nbSprints = sprints.size();
+
+            // 2️⃣ Compter les tâches dans tous les sprints
+            int nbTaches = 0;
+            int nbTachesTerminees = 0;
+            for (Sprint s : sprints) {
+                List<Tache> taches = tacheImpl.getTachesParSprint(projetId, s.getId());
+                nbTaches += taches.size();
+                for (Tache t : taches) {
+                    if ("TERMINEE".equalsIgnoreCase(t.getStatut())) {
+                        nbTachesTerminees++;
+                    }
+                }
+            }
+
+            // 3️⃣ Affichage simple
+            System.out.println("📊 Statistiques pour le projet '" + projet.getNom() + "':");
+            System.out.println("- Nombre de sprints : " + nbSprints);
+            System.out.println("- Nombre total de tâches : " + nbTaches);
+            System.out.println("- Tâches terminées : " + nbTachesTerminees);
+            System.out.println("- Tâches en cours : " + (nbTaches - nbTachesTerminees));
+
+        } catch (Exception e) {
+            System.out.println("❌ Erreur lors de l'affichage des statistiques : " + e.getMessage());
+        }
     }
 
     public void ajouterProjet(String id, String nom, String description) {
+        try {
+            // 1️⃣ Créer l'objet Projet avec les infos fournies
+            Projet projet = new Projet(id, nom, description);
 
+            // 2️⃣ Ajouter le projet via la classe ProjetImpl
+            projetImpl.ajouterProjet(projet);
+
+            // 3️⃣ Message de confirmation
+            System.out.println("✅ Projet '" + nom + "' ajouté avec succès !");
+        } catch (IllegalArgumentException e) {
+            System.out.println("❌ Erreur : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("❌ Erreur inattendue lors de l'ajout du projet : " + e.getMessage());
+        }
     }
 
     public void afficherProjet(String id) {
+        try {
+            // 1️⃣ Récupérer le projet
+            Projet projet = projetImpl.getProjet(id);
 
+            // 2️⃣ Vérifier s'il existe
+            if (projet != null) {
+                vue.afficherProjet(projet);
+            } else {
+                System.out.println("⚠️ Aucun projet trouvé avec l'ID : " + id);
+            }
+        } catch (Exception e) {
+            System.out.println("❌ Erreur lors de l'affichage du projet : " + e.getMessage());
+        }
     }
 
     public void afficherProjets() {
+        try {
+            // 1️⃣ Récupérer tous les projets
+            List<Projet> projets = projetImpl.getProjets();
 
+            // 2️⃣ Vérifier si la liste est vide
+            if (projets.isEmpty()) {
+                System.out.println("⚠️ Aucun projet disponible.");
+            } else {
+                System.out.println("📁 Liste des projets :");
+                for (Projet p : projets) {
+                    vue.afficherProjet(p);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("❌ Erreur lors de l'affichage des projets : " + e.getMessage());
+        }
     }
 
     public void ajouterSprint(String projetId, String sprintId, int numero, String objectif,
@@ -165,19 +240,59 @@ public class SprindoControllerImpl implements SprindoController {
         }
     }
 
-    @Override
-    public void ajouterUtilisateur(String nom, String role) {
-
+@Override
+ public void ajouterUtilisateur(String nom, String role) {
+    try {
+        // 1 Créer un nouvel utilisateur avec le nom et le rôle
+        Utilisateur utilisateur = new Utilisateur(nom, role);
+        
+        // 2 Ajouter l'utilisateur via la classe UtilisateurImpl
+        utilisateurImpl.ajouterUtilisateur(utilisateur);
+        
+        // 3️ Message de confirmation
+        System.out.println("Utilisateur '" + nom + "' ajouté avec succès !");
+    } catch (IllegalArgumentException e) {
+        System.out.println("Erreur : " + e.getMessage());
+    } catch (Exception e) {
+        System.out.println("Erreur inattendue lors de l'ajout de l'utilisateur : " + e.getMessage());
     }
+ }
 
-    @Override
-    public void afficherUtilisateur(String nom) {
-
+@Override
+ public void afficherUtilisateur(String nom) {
+    try {
+        // 1 Récupérer l'utilisateur par son nom
+        Utilisateur utilisateur = utilisateurImpl.getUtilisateur(nom);
+        
+        // 2️ Vérifier s'il existe
+        if (utilisateur != null) {
+            vue.afficherUtilisateur(utilisateur);
+        } else {
+            System.out.println("Aucun utilisateur trouvé avec le nom : " + nom);
+        }
+    } catch (Exception e) {
+        System.out.println("Erreur lors de l'affichage de l'utilisateur : " + e.getMessage());
     }
+ }
 
-    @Override
-    public void afficherUtilisateurs() {
-
+@Override
+ public void afficherUtilisateurs() {
+    try {
+        // 1️ Récupérer tous les utilisateurs
+        List<Utilisateur> utilisateurs = utilisateurImpl.getUtilisateurs();
+        
+        // 2️ Vérifier si la liste est vide
+        if (utilisateurs.isEmpty()) {
+            System.out.println("Aucun utilisateur disponible.");
+        } else {
+            System.out.println("Liste des utilisateurs :");
+            for (Utilisateur u : utilisateurs) {
+                vue.afficherUtilisateur(u);
+            }
+        }
+    } catch (Exception e) {
+        System.out.println("Erreur lors de l'affichage des utilisateurs : " + e.getMessage());
     }
+ }
 
 }
