@@ -238,19 +238,59 @@ public class SprindoControllerImpl implements SprindoController {
         }
     }
 
-    @Override
-    public void ajouterUtilisateur(String nom, String role) {
-
+@Override
+ public void ajouterUtilisateur(String nom, String role) {
+    try {
+        // 1 Créer un nouvel utilisateur avec le nom et le rôle
+        Utilisateur utilisateur = new Utilisateur(nom, role);
+        
+        // 2 Ajouter l'utilisateur via la classe UtilisateurImpl
+        utilisateurImpl.ajouterUtilisateur(utilisateur);
+        
+        // 3️ Message de confirmation
+        System.out.println("Utilisateur '" + nom + "' ajouté avec succès !");
+    } catch (IllegalArgumentException e) {
+        System.out.println("Erreur : " + e.getMessage());
+    } catch (Exception e) {
+        System.out.println("Erreur inattendue lors de l'ajout de l'utilisateur : " + e.getMessage());
     }
+ }
 
-    @Override
-    public void afficherUtilisateur(String nom) {
-
+@Override
+ public void afficherUtilisateur(String nom) {
+    try {
+        // 1 Récupérer l'utilisateur par son nom
+        Utilisateur utilisateur = utilisateurImpl.getUtilisateur(nom);
+        
+        // 2️⃣ Vérifier s'il existe
+        if (utilisateur != null) {
+            vue.afficherUtilisateur(utilisateur);
+        } else {
+            System.out.println("Aucun utilisateur trouvé avec le nom : " + nom);
+        }
+    } catch (Exception e) {
+        System.out.println("Erreur lors de l'affichage de l'utilisateur : " + e.getMessage());
     }
+ }
 
-    @Override
-    public void afficherUtilisateurs() {
-
+@Override
+ public void afficherUtilisateurs() {
+    try {
+        // 1️ Récupérer tous les utilisateurs
+        List<Utilisateur> utilisateurs = utilisateurImpl.getUtilisateurs();
+        
+        // 2️ Vérifier si la liste est vide
+        if (utilisateurs.isEmpty()) {
+            System.out.println("Aucun utilisateur disponible.");
+        } else {
+            System.out.println("Liste des utilisateurs :");
+            for (Utilisateur u : utilisateurs) {
+                vue.afficherUtilisateur(u);
+            }
+        }
+    } catch (Exception e) {
+        System.out.println("Erreur lors de l'affichage des utilisateurs : " + e.getMessage());
     }
+ }
 
 }
