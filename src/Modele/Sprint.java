@@ -1,8 +1,6 @@
-package modele;
+package Modele;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Sprint {
 
@@ -62,5 +60,15 @@ public class Sprint {
 
     public void setDateFin(LocalDate dateFin) {
         this.dateFin = dateFin;
+    }
+
+    @Override
+    public String toString() {
+        return "Sprint{" + "id='" + id + '\'' +
+                ", numero=" + numero +
+                ", objectif='" + objectif + '\'' +
+                ", dateDebut=" + dateDebut +
+                ", dateFin=" + dateFin +
+                '}';
     }
 }
