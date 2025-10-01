@@ -135,7 +135,7 @@ public class Main {
                     controller.supprimerTache(projetId, sprintId, tacheIdSuppr);
                     break;
 
-                case 0:
+                case 10:
                     quitter = true;
                     System.out.println("Fermeture de l'application...");
                     break;
