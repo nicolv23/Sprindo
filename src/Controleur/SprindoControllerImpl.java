@@ -90,30 +90,48 @@ public class SprindoControllerImpl implements SprindoController {
        Sprints
        ========== */
 
+    /**
+     * Ajoute un sprint à un projet existant, puis l'affiche via la vue.
+     *
+     * @param projetId   l'identifiant du projet auquel ajouter le sprint
+     * @param sprintId   l'identifiant du sprint à ajouter
+     * @param numero     le numéro du sprint
+     * @param objectif   l'objectif du sprint
+     * @param dateDebut  la date de début du sprint
+     * @param dateFin    la date de fin du sprint
+     * @throws IllegalArgumentException si le projet n'existe pas
+     */
     @Override
     public void ajouterSprint(String projetId, String sprintId, int numero,
                               String objectif, LocalDate dateDebut, LocalDate dateFin) {
-        // Vérifier existence projet
         Projet p = projetImpl.getProjet(projetId);
         if (p == null) {
             throw new IllegalArgumentException("Projet introuvable: " + projetId);
         }
         Sprint s = new Sprint(sprintId, numero, objectif, dateDebut, dateFin);
-        // Lève IllegalArgumentException si doublon non géré, cf. amélioration suggérée dans SprintImpl
         sprintImpl.ajouterSprint(projetId, s);
         vue.afficherSprint(s);
     }
 
+    /**
+     * Affiche un sprint spécifique d'un projet donné via la vue.
+     *
+     * @param projetId  l'identifiant du projet
+     * @param sprintId  l'identifiant du sprint à afficher
+     */
     @Override
     public void afficherSprint(String projetId, String sprintId) {
         Sprint s = sprintImpl.getSprint(projetId, sprintId);
-        vue.afficherSprint(s); // la Vue gère le cas null
+        vue.afficherSprint(s); // La vue gère le cas null
     }
 
+    /**
+     * Affiche tous les sprints associés à un projet donné via la vue.
+     *
+     * @param projetId  l'identifiant du projet
+     */
     @Override
     public void afficherSprints(String projetId) {
-        // Optionnel : vérifier que le projet existe pour un message plus clair
-        // Projet p = projetImpl.getProjet(projetId);
         vue.afficherSprints(sprintImpl.getSprintsParProjet(projetId));
     }
 

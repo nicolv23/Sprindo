@@ -55,6 +55,11 @@ public class SprindoVueImpl implements SprindoVue {
     }
 
     // ====== SPRINTS ======
+    /**
+     * Affiche les détails d'un sprint donné dans la console.
+     *
+     * @param sprint le sprint à afficher. Si null, un message est affiché
+     */
     @Override
     public void afficherSprint(Sprint sprint) {
         if (sprint == null) {
@@ -70,6 +75,11 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("----------------");
     }
 
+    /**
+     * Affiche une liste de sprints dans la console.
+     *
+     * @param sprints la liste des sprints à afficher. Si vide ou null, un message est affiché
+     */
     @Override
     public void afficherSprints(List<Sprint> sprints) {
         System.out.println("=== Liste des sprints ===");
