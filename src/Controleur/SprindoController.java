@@ -9,9 +9,7 @@ public interface SprindoController {
        ====================== */
     public void ajouterProjet(String id, String nom, String description);
 
-    public void afficherProjet(String id);
 
-    public void afficherProjets();
 
     /* ======================
        Sprints - Avec gestion d'erreurs
@@ -19,9 +17,7 @@ public interface SprindoController {
     public void ajouterSprint(String projetId, String sprintId, int numero,
                               String objectif, LocalDate dateDebut, LocalDate dateFin);
 
-    public void afficherSprint(String projetId, String sprintId);
 
-    public void afficherSprints(String projetId);
 
     /* ======================
        Tâches
@@ -30,9 +26,6 @@ public interface SprindoController {
                              String tacheId, String titre, String description,
                              String statut, String assigneA);
 
-    public void afficherTache(String projetId, String sprintId, String tacheId);
-
-    public void afficherTaches(String projetId, String sprintId);
 
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateurNom);
 
@@ -53,7 +46,7 @@ public interface SprindoController {
        Méthodes utilitaires
        ====================== */
 
-    public void afficherMenu();
+
 
     public void afficherStatistiques(String projetId);
 
