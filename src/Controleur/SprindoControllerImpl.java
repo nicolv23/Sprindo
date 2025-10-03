@@ -139,11 +139,25 @@ public class SprindoControllerImpl implements SprindoController {
        Tâches
        ========== */
 
+    /**
+     * Ajoute une nouvelle tâche à un sprint d’un projet donné, puis l’affiche.
+     * Cette méthode vérifie d’abord l’existence du projet et du sprint.
+     * Si l’un des deux est introuvable, une exception est levée.
+     * Une fois la tâche créée et ajoutée via tacheImpl, elle est immédiatement
+     * affichée à l’aide de la vue.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant unique de la tâche
+     * @param titre titre de la tâche
+     * @param description description détaillée de la tâche
+     * @param statut statut initial de la tâche
+     * @param assigneA nom de l’utilisateur à qui la tâche est assignée
+     * @throws IllegalArgumentException si le projet ou le sprint est introuvable
+     */
     @Override
     public void ajouterTache(String projetId, String sprintId,
                              String tacheId, String titre, String description,
                              String statut, String assigneA) {
-        // Vérifier existence projet + sprint
         if (projetImpl.getProjet(projetId) == null) {
             throw new IllegalArgumentException("Projet introuvable: " + projetId);
         }
@@ -156,35 +170,70 @@ public class SprindoControllerImpl implements SprindoController {
         vue.afficherTache(t);
     }
 
+    /**
+     * Affiche une tâche précise identifiée par son ID dans un sprint et un projet.
+     * La vue prend en charge le cas où la tâche est null, et affichera
+     * un message approprié si la tâche n’existe pas.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     */
     @Override
     public void afficherTache(String projetId, String sprintId, String tacheId) {
         Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
-        vue.afficherTache(t); // la Vue gère le cas null
+        vue.afficherTache(t);
     }
 
+    /**
+     * Affiche toutes les tâches d’un sprint d’un projet donné.
+     * La récupération des tâches est effectuée via tacheImpl, et
+     * l’affichage est confié à la vue.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     */
     @Override
     public void afficherTaches(String projetId, String sprintId) {
         vue.afficherTaches(tacheImpl.getTachesParSprint(projetId, sprintId));
     }
 
+    /**
+     * Assigne une tâche à un utilisateur existant et l’affiche.
+     * Cette méthode vérifie que l’utilisateur existe via {@code utilisateurImpl}.
+     * Si l’utilisateur est introuvable, une exception est levée. Sinon, la tâche
+     * est mise à jour et réaffichée.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche à assigner
+     * @param utilisateurNom nom de l’utilisateur auquel assigner la tâche
+     * @throws IllegalArgumentException si l’utilisateur est introuvable
+     */
     @Override
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateurNom) {
-        // (Optionnel) valider que l'utilisateur existe
         Utilisateur u = utilisateurImpl.getUtilisateur(utilisateurNom);
         if (u == null) {
-            // tu peux choisir: créer auto l'utilisateur, ou refuser
-            // Ici on refuse pour être explicite :
             throw new IllegalArgumentException("Utilisateur introuvable: " + utilisateurNom);
         }
         tacheImpl.assignerTache(projetId, sprintId, tacheId, utilisateurNom);
         vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
     }
 
+    /**
+     * Modifie le statut d’une tâche existante et met à jour son affichage.
+     * La modification est déléguée à tacheImpl, qui effectue le changement
+     * du statut. Ensuite, la tâche mise à jour est récupérée et affichée via la vue.
+     * Si la tâche est introuvable, tacheImpl lèvera une IllegalArgumentException.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche dont le statut doit être modifié
+     * @param nouveauStatut nouveau statut à appliquer (ex. "À faire", "En cours", "Terminée")
+     * @throws IllegalArgumentException si la tâche n’existe pas
+     */
     @Override
     public void modifierStatutTache(String projetId, String sprintId, String tacheId, String nouveauStatut) {
         tacheImpl.changerStatut(projetId, sprintId, tacheId, nouveauStatut);
         vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
     }
+
 
     @Override
     public void supprimerTache(String projetId, String sprintId, String tacheId) {
