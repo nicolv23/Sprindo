@@ -3,73 +3,235 @@
 ## Itération-01 : Créer la structure du projet selon le modèle MVC
 
 ### Description
-Permettre à l'utilisateur de structurer le projet en suivant le modèle de conception MVC (Modèle-Vue-Contrôleur), pour séparer les préoccupations et faciliter la gestion du code.
-
-**En tant que** développeur  
-**Je veux** créer la structure du projet selon le modèle MVC  
-**Afin de** mieux organiser et gérer le code, tout en permettant une maintenance plus facile et une évolution future du projet.
+En tant que développeur,
+je veux créer la structure du projet selon le modèle MVC (Modèle-Vue-Contrôleur).
+afin de faciliter l’organisation du code et la maintenance de l’application Sprindo.
 
 ### Critères d'acceptation
-- La structure du projet doit inclure les répertoires suivants : `Modele`, `Vue`, `Controleur`.
-- Le modèle doit être bien défini pour séparer les données de l'application.
-- La vue doit être responsable de l'affichage des données et de l'interface utilisateur.
-- Le contrôleur doit gérer la logique métier et l'interaction entre le modèle et la vue.
-- Le projet doit être documenté dans le fichier **DoR.md** pour expliquer la structure MVC.
+- Les dossiers principaux sont créés :
+  - Modele pour les classes de données (`Projet`, `Sprint`, `Tache`, `Utilisateur`)
+  - Vue pour les interfaces et classes d’affichage (`SprindoVue`, `SprindoVueImpl`)
+  - Controleur pour la logique métier (`SprindoController`, `SprindoControllerImpl`)
+
+- Chaque package contient au moins une classe vide correspondant à son rôle.
+- Les classes et interfaces respectent les conventions de nommage Java.
+- Le projet peut être compilé sans erreur avec cette structure.
+
+**Priorité** : Medium
+
+**Story Points** : 5
 
 ---
 
 ## Itération-19 : Création du modèle Sprint.java
 
 ### Description
-Permettre à l'utilisateur de créer un modèle Sprint en Java pour gérer les informations relatives à chaque sprint dans un projet.
-
-**En tant que** développeur  
-**Je veux** créer le modèle Sprint.java  
-**Afin de** pouvoir gérer les informations du sprint (nom, date de début, date de fin, etc.) au sein de l'application.
+En tant que développeur,
+je veux modéliser un sprint avec ses attributs (id, numéro, objectif, date de début et date de fin)
+afin de pouvoir le gérer dans les projets et sprints de l’application Sprindo.
 
 ### Critères d'acceptation
-- Le modèle `Sprint.java` doit inclure les attributs nécessaires (id, nom, date de début, date de fin, etc.).
-- Des méthodes doivent être présentes pour accéder aux données (getters et setters).
-- Les validations des données (par exemple, les dates valides) doivent être effectuées.
-- Le modèle doit être testé pour s'assurer de son bon fonctionnement.
-- Le fichier **DoR.md** doit documenter les détails du modèle `Sprint.java`.
+- La classe modèle Sprint contient uniquement les attributs spécifiés (`id`, `numero`, `objectif`, `dateDebut`, `dateFin`).
+- Les getters et setters sont générés pour chaque attribut.
+- Un constructeur est disponible pour initialiser tous les attributs.
+- La méthode toString() doit afficher toutes les informations du sprint.
+
+**Priorité** : Low
+
+**Story Points** : 3
 
 ---
 
 ## Itération-15 : Implémentation de SprintImpl
 
 ### Description
-Permettre à l'utilisateur de créer une implémentation de l'interface `Sprint` pour gérer les opérations liées aux sprints dans le projet.
-
-**En tant que** développeur  
-**Je veux** implémenter `SprintImpl`  
-**Afin de** réaliser les opérations associées aux sprints comme la création, modification, suppression et récupération des sprints.
+En tant que développeur,
+je veux implémenter la classe SprintImpl avec les méthodes pour ajouter un sprint à un projet, récupérer un sprint et lister les sprints d’un projet
+afin de gérer efficacement les sprints dans l’application Sprindo.
 
 ### Critères d'acceptation
-- L'implémentation `SprintImpl` doit implémenter l'interface `Sprint`.
-- Les opérations telles que `createSprint()`, `updateSprint()`, `deleteSprint()`, `getSprintById()` doivent être fonctionnelles.
-- Des exceptions doivent être gérées correctement, par exemple, pour des sprints non trouvés ou des conflits de dates.
-- Le code doit être testé avec des tests unitaires pour chaque méthode.
-- Le fichier **DoR.md** doit documenter la classe `SprintImpl` et les opérations qu'elle effectue.
+- La classe SprintImpl existe dans le package `Modele.impl`.
+- Méthodes implémentées :
+  - `void ajouterSprint(String projetId, Sprint s)` : ajoute un sprint à un projet donné.
+  - `Sprint getSprint(String projetId, String sprintId)` : retourne un sprint spécifique à partir de l’identifiant du projet et du sprint.
+  - `List<Sprint> getSprintsParProjet(String projetId)` : retourne tous les sprints d’un projet.
+- Vérification des entrées : `projetId` et `Sprint` non nuls pour `ajouterSprint`.
+- Les méthodes ne provoquent pas d’erreurs lorsqu’un projet n’existe pas ou n’a pas de sprint.
+- La classe peut être utilisée par le contrôleur (`SprindoControllerImpl`) pour manipuler les sprints.
+
+**Priorité** : Medium
+
+**Story Points** : 6
 
 ---
 
 ## Itération-29 : Documenter le fichier Équipe.md
 
 ### Description
-Permettre à l'utilisateur de documenter les rôles, les membres et la charte de l'équipe dans un fichier **Équipe.md** pour clarifier les responsabilités et les objectifs de l'équipe.
-
-**En tant que** propriétaire du produit (PO)
-**Je veux** documenter les rôles, membres et la charte de l'équipe dans un fichier **Équipe.md**  
-**Afin de** garantir que chaque membre de l'équipe comprend bien ses responsabilités et l'organisation du travail.
+En tant que propriétaire du produit (PO),
+je veux documenter le fichier Équipe.md avec les rôles, les membres et la charte de l’équipe
+Afin de partager clairement les responsabilités et les règles de fonctionnement de l’équipe.
 
 ### Critères d'acceptation
-- Le fichier **Équipe.md** doit inclure les informations suivantes :
-    - Une description des rôles de chaque membre de l'équipe.
-    - Une liste des membres de l'équipe.
-    - La charte de l'équipe (objectifs, règles de fonctionnement, etc.).
-- Le fichier **Équipe.md** doit être clair, précis et à jour.
-- Toute modification dans le fichier doit être revue et validée par le responsable de l'équipe.
+- Le fichier **Équipe.md** existe à la racine du projet.
+- Le fichier contient :
+  - La liste des membres de l’équipe avec leur rôle (ex : développeur, scrum master, etc.).
+  - La charte de l’équipe décrivant les bonnes pratiques et les règles de collaboration.
+- Le contenu est clair, lisible et structuré avec des titres et des sections.
+- Les informations peuvent être utilisées pour référence par tous les membres du projet.
+
+**Priorité** : Low
+
+**Story Points** : 4
+
+---
+
+## Itération-11 : Développer le programme principal (menu interactif)
+
+### Description
+En tant que utilisateur de l'application en ligne de commande,
+je veux un menu interactif dans Main.java avec un système de choix via switch,
+afin de pouvoir naviguer facilement entre les fonctionnalités principales du projet (ajouter, afficher, modifier, supprimer…).
+
+### Fonctionnalités attendues dans le menu 
+Le menu doit permettre à l'utilisateur de :
+1. Ajouter un projet
+2. Afficher la liste des projets
+3. Ajouter un sprint à un projet
+4. Afficher les sprints d'un projet
+5. Ajouter une tâche à un sprint
+6. Afficher les tâches d'un sprint
+7. Assigner une tâche à un utilisateur
+8. Modifier le statut d'une tâche
+9. Supprimer une tâche
+10. Quitter l'application
+
+### Critères d'acceptation
+- Un menu s’affiche à l’exécution de l’application (dans Main.java), listant les options disponibles.
+- L’utilisateur peut entrer un numéro ou une commande correspondant à une action.
+- L’implémentation utilise une structure **switch** pour gérer les choix.
+- Chaque action déclenche l’appel de la méthode ou du service correspondant.
+- Le menu se répète (boucle) jusqu’à ce que l’utilisateur choisisse de quitter.
+- Les entrées invalides sont gérées proprement avec un message d’erreur.
+- Le code est structuré, lisible, et respecte les conventions du projet.
+
+**Priorité** : Highest
+
+**Story Points** : 10
+
+---
+
+## Itération-22 : Développement de la classe SprindoVue
+
+### Description
+En tant que développeur,
+je veux créer la classe SprindoVue (interface et implémentation)
+afin de gérer l’affichage des projets, sprints et tâches dans l’application Sprindo (partie Vue du modèle MVC).
+
+### Critères d'acceptation
+- L’interface `SprindoVue` est définie avec les méthodes :
+  - `void afficherMenu()` : affiche le menu principal de l’application.
+  - `void afficherProjet(Projet projet)` / `void afficherProjets(List<Projet> projets)`
+  - `void afficherSprint(Sprint sprint)` / `void afficherSprints(List<Sprint> sprints)`
+  - `void afficherTache(Tache tache)` / `void afficherTaches(List<Tache> taches)`
+  - `void afficherUtilisateur(Utilisateur utilisateur)`
+  
+- La classe `SprindoVueImpl` implémente cette interface.
+- Les méthodes affichent les informations de manière claire et lisible dans la console.
+- L’interface peut être utilisée par le contrôleur (`SprindoControllerImpl`) pour l’affichage.
+- Pas de logique métier dans la Vue, uniquement affichage.
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+---
+
+## Itération-6 : Ajouter un sprint à un projet
+
+### Description
+En tant que développeur,
+je veux ajouter un sprint à un projet,
+afin de planifier le travail sur une période donnée.
+
+### Critères d'acceptation
+- Lorsqu’on saisit les informations du sprint (nom, date de début, date de fin) et qu’on le valide, le sprint est enregistré et affiché dans la liste des sprints du projet.
+- Si l’ID du projet n’existe pas, un message d’erreur s’affiche.
+- Le sprint ne peut pas être créé si :
+  - Le nom est vide
+  - Les dates sont invalides (ex. : date de fin antérieure à la date de début)
+- Le nouveau sprint est immédiatement visible dans la liste des sprints du projet.
+
+**Priorité** : High
+
+**Story Points** : 8
+
+---
+
+## Itération-7 : Afficher les sprints d'un projet
+
+### Description
+En tant que développeur,
+je veux afficher la liste des sprints d’un projet,
+afin de visualiser les périodes de travail planifiées et leur état dans les délais respectés.
+
+### Critères d'acceptation
+- Lorsqu’on accède à un projet, la liste des sprints associés est affichée avec leurs informations principales :
+  - Nom
+  - Date de début
+  - Date de fin
+  - Statut
+- Si le projet ne contient aucun sprint, un message indiquant "Aucun sprint disponible" s’affiche.
+- Si l’ID du projet n’existe pas, un message d’erreur s’affiche.
+- Les sprints sont affichés dans l’ordre chronologique (par date de début croissante).
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+---
+
+## Itération-14 : Quitter l'application
+
+### Description
+En tant que développeur,
+je veux pouvoir quitter l’application,
+afin de mettre fin à ma session de travail en toute sécurité.
+
+### Critères d'acceptation
+- Lorsqu’on sélectionne l’option 10 : "Quitter", l’application ferme et le programme se termine.
+- Aucune action ne doit rester en cours ou en mémoire après la fermeture.
+- En cas d’échec, un message d’erreur explicite s’affiche.
+
+**Priorité** : Lowest
+
+**Story Points** : 2
+
+---
+
+## Itération-36 : Faire la documentation du fichier Style.md (Guide de style de codage)
+
+### Description
+En tant que propriétaire du produit (PO),
+je veux documenter le fichier Style.md avec les conventions de codage,
+afin de garantir la cohérence, la lisibilité et la maintenabilité du code dans tout le projet.
+
+### Critères d'acceptation
+Le fichier `Style.md` doit :
+  - Être présent à la racine du projet.
+  - Contenir les sections suivantes :
+    - Indentation et gestion des espaces.
+    - Conventions de nommage (classes, méthodes, variables, constantes).
+    - Organisation des classes.
+    - Règles de documentation JavaDoc.
+    - Bonnes pratiques générales (noms explicites, lignes limitées à 100 caractères, etc.).
+  - Être clair, lisible et structuré avec des titres et sous-titres.
+  - Être utilisable comme référence par tous les membres de l’équipe technique.
+  - Être cohérent dans la forme avec les autres fichiers Markdown du projet.
+
+**Priorité** : Low
+
+**Story Points** : 3
 
 ---
 
@@ -84,8 +246,10 @@ je veux modéliser une tâche avec ses attributs (id, titre, description, statut
 - Getters et setters générés pour chaque attribut.
 - Constructeur complet disponible.
 - La méthode toString affiche toutes les informations d’une tâche.
-  Priorité : Medium
-  Story Points : 3
+
+**Priorité** : Medium 
+
+**Story Points** : 3
 
 ---
 
@@ -103,8 +267,10 @@ je veux pouvoir ajouter afficher, assigner, modifier et supprimer des tâches da
 - changerStatut modifie le statut de la tâche.
 - supprimerTache retire une tâche définitivement.
 - Chaque action est testée avec cas normal + cas d’erreur.
-  Priorité : High
-  Story Points : 4
+
+**Priorité** : High
+
+**Story Points** : 8
 
 ---
 
@@ -121,8 +287,10 @@ afin de détailler le travail à accomplir et de suivre son avancement.
 - Si l’ID de la tâche existe déjà dans ce sprint, un message d’erreur s’affiche et la tâche n’est pas ajoutée.
 - Une fois ajoutée, la tâche apparaît dans la liste des tâches du sprint.
 - La tâche peut être créée avec ou sans utilisateur assigné (optionnel).
-  Priorité : Hight
-  Story Points : 4
+
+**Priorité** : Medium
+
+**Story Points** : 7
 
 ---
 
@@ -138,8 +306,10 @@ afin de suivre l’avancement du travail et visualiser les responsabilités.
 - Pour chaque tâche, les informations suivantes sont visibles : ID, titre, description, statut, et utilisateur assigné(s’il y en a un).
 - Si le sprint n’a aucune tâche, un message « Aucune tâche trouvée » s’affiche.
 - Si l’ID du projet ou du sprint est invalide, un message d’erreur s’affiche.
-  Priorité : Hight
-  Story Points : 4
+
+**Priorité** : Medium
+
+**Story Points** : 5
 
 ---
 
@@ -155,7 +325,9 @@ afin de mettre à jour son avancement dans le sprint.
 - Si l’ID de la tâche n’existe pas, un message d’erreur s’affiche.
 - Le statut n’accepte pas une valeur vide ou invalide.
 - Le changement est immédiatement visible lors de l’affichage de la liste des tâches.
-  Priorité : Hight
-  Story Points : 4
+
+**Priorité** : Low
+
+**Story Points** : 4
 
 ---
