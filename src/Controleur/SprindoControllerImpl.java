@@ -75,16 +75,8 @@ public class SprindoControllerImpl implements SprindoController {
         vue.afficherProjet(p);
     }
 
-    @Override
-    public void afficherProjet(String id) {
-        Projet p = projetImpl.getProjet(id);
-        vue.afficherProjet(p); // la Vue gère le cas null
-    }
 
-    @Override
-    public void afficherProjets() {
-        vue.afficherProjets(projetImpl.getProjets());
-    }
+
 
     /* ==========
        Sprints
@@ -113,27 +105,6 @@ public class SprindoControllerImpl implements SprindoController {
         vue.afficherSprint(s);
     }
 
-    /**
-     * Affiche un sprint spécifique d'un projet donné via la vue.
-     *
-     * @param projetId  l'identifiant du projet
-     * @param sprintId  l'identifiant du sprint à afficher
-     */
-    @Override
-    public void afficherSprint(String projetId, String sprintId) {
-        Sprint s = sprintImpl.getSprint(projetId, sprintId);
-        vue.afficherSprint(s); // La vue gère le cas null
-    }
-
-    /**
-     * Affiche tous les sprints associés à un projet donné via la vue.
-     *
-     * @param projetId  l'identifiant du projet
-     */
-    @Override
-    public void afficherSprints(String projetId) {
-        vue.afficherSprints(sprintImpl.getSprintsParProjet(projetId));
-    }
 
     /* ==========
        Tâches
@@ -178,23 +149,7 @@ public class SprindoControllerImpl implements SprindoController {
      * @param sprintId identifiant du sprint
      * @param tacheId identifiant de la tâche
      */
-    @Override
-    public void afficherTache(String projetId, String sprintId, String tacheId) {
-        Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
-        vue.afficherTache(t);
-    }
 
-    /**
-     * Affiche toutes les tâches d’un sprint d’un projet donné.
-     * La récupération des tâches est effectuée via tacheImpl, et
-     * l’affichage est confié à la vue.
-     * @param projetId identifiant du projet
-     * @param sprintId identifiant du sprint
-     */
-    @Override
-    public void afficherTaches(String projetId, String sprintId) {
-        vue.afficherTaches(tacheImpl.getTachesParSprint(projetId, sprintId));
-    }
 
     /**
      * Assigne une tâche à un utilisateur existant et l’affiche.
@@ -279,10 +234,7 @@ public class SprindoControllerImpl implements SprindoController {
        Utilitaires / Menu / Statistiques
        ========== */
 
-    @Override
-    public void afficherMenu() {
-        vue.afficherMenu();
-    }
+
 
     @Override
     public void afficherStatistiques(String projetId) {
