@@ -11,23 +11,45 @@ import java.util.HashMap;
 import java.util.Objects;
 import java.util.Collections;
 
+/**
+ * Implémentation de la gestion des tâches dans un contexte de projet et de sprint.
+ * Cette classe gère l’ajout, la récupération, la modification et la suppression
+ * des tâches, tout en assurant leur association correcte à un projet et à un sprint.
+ */
 public class TacheImpl {
+
+    /**
+     * Gestionnaire des projets.
+     */
     private ProjetImpl projetImpl;
+
+    /**
+     * Gestionnaire des sprints.
+     */
     private SprintImpl sprintImpl;
 
-    // Stockage interne des tâches : projetId -> (sprintId -> liste de tâches)
+    /**
+     * Stockage interne des tâches par projet et sprint.
+     */
     private final Map<String, Map<String, List<Tache>>> taches = new HashMap<>();
 
+    /**
+     * Construit un gestionnaire de tâches lié à un gestionnaire de projets et de sprints.
+     * @param projetImpl gestionnaire de projets
+     * @param sprintImpl gestionnaire de sprints
+     */
     public TacheImpl(ProjetImpl projetImpl, SprintImpl sprintImpl) {
         this.projetImpl = projetImpl;
         this.sprintImpl = sprintImpl;
     }
 
-    /* =========================
-       Méthodes ajoutées/corrigées
-       ========================= */
-
-    // crée (si besoin) et retourne le "bucket" des tâches pour (projetId, sprintId)
+    /**
+     * Retourne (et crée si nécessaire) le conteneur de tâches pour un projet et un sprint donnés.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param createIfMissing indique si le conteneur doit être créé s’il n’existe pas
+     * @return liste de tâches correspondante, ou null si inexistante
+     */
     private List<Tache> bucket(String projetId, String sprintId, boolean createIfMissing) {
         Map<String, List<Tache>> parSprint = taches.get(projetId);
         if (parSprint == null && createIfMissing) {
@@ -42,13 +64,20 @@ public class TacheImpl {
         return liste;
     }
 
+    /**
+     * Ajoute une tâche à un sprint d’un projet donné.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param t tâche à ajouter
+     * @throws IllegalArgumentException si la tâche est nulle, sans identifiant,
+     * si le projet ou le sprint n’existe pas, ou si une tâche avec le même identifiant existe déjà
+     */
     public void ajouterTache(String projetId, String sprintId, Tache t) {
         Objects.requireNonNull(t, "La tâche ne doit pas être nulle");
         if (t.getId() == null || t.getId().isEmpty()) {
             throw new IllegalArgumentException("L'id de la tâche est requis");
         }
 
-        // Vérifications d’existence du projet/sprint
         Projet p = projetImpl.getProjet(projetId);
         if (p == null) {
             throw new IllegalArgumentException("Projet introuvable: " + projetId);
@@ -60,7 +89,6 @@ public class TacheImpl {
 
         List<Tache> liste = bucket(projetId, sprintId, true);
 
-        // unicité de l'id dans le sprint
         boolean existeDeja = liste.stream().anyMatch(x -> t.getId().equals(x.getId()));
         if (existeDeja) {
             throw new IllegalArgumentException("Une tâche avec l'id " + t.getId() + " existe déjà dans ce sprint");
@@ -69,6 +97,13 @@ public class TacheImpl {
         liste.add(t);
     }
 
+    /**
+     * Récupère une tâche spécifique à partir de son identifiant.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     * @return la tâche trouvée, ou {@code null} si absente
+     */
     public Tache getTache(String projetId, String sprintId, String tacheId) {
         if (tacheId == null) return null;
         List<Tache> liste = bucket(projetId, sprintId, false);
@@ -81,12 +116,26 @@ public class TacheImpl {
         return null;
     }
 
+    /**
+     * Retourne toutes les tâches associées à un sprint d’un projet donné.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @return liste (copie) des tâches du sprint, ou liste vide si aucune
+     */
     public List<Tache> getTachesParSprint(String projetId, String sprintId) {
         List<Tache> liste = bucket(projetId, sprintId, false);
         if (liste == null) return Collections.emptyList();
-        return new ArrayList<>(liste); // copie défensive
+        return new ArrayList<>(liste);
     }
 
+    /**
+     * Assigne une tâche à un utilisateur.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     * @param utilisateur nom de l’utilisateur assigné
+     * @throws IllegalArgumentException si la tâche n’existe pas
+     */
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateur) {
         Tache t = getTache(projetId, sprintId, tacheId);
         if (t == null) {
@@ -95,6 +144,14 @@ public class TacheImpl {
         t.setAssigneA(utilisateur);
     }
 
+    /**
+     * Change le statut d’une tâche.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     * @param nouveauStatut nouveau statut à appliquer
+     * @throws IllegalArgumentException si la tâche n’existe pas
+     */
     public void changerStatut(String projetId, String sprintId, String tacheId, String nouveauStatut) {
         Tache tache = getTache(projetId, sprintId, tacheId);
         if (tache != null) {
@@ -104,6 +161,12 @@ public class TacheImpl {
         }
     }
 
+    /**
+     * Supprime une tâche d’un sprint donné.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     */
     public void supprimerTache(String projetId, String sprintId, String tacheId) {
         List<Tache> liste = bucket(projetId, sprintId, false);
         if (liste == null) return;
