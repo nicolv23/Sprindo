@@ -95,6 +95,15 @@ public class SprindoVueImpl implements SprindoVue {
     }
 
     // ====== TÂCHES ======
+
+    /**
+     * Affiche dans la console les informations détaillées d'une tâche donnée.
+     * Chaque tâche est affichée sous forme structurée avec ses attributs :
+     * identifiant, titre, description, statut et utilisateur assigné.
+     * Si la tâche fournie est null, un message spécifique est affiché
+     * ("Aucune tâche à afficher.") et aucun détail supplémentaire n'est produit.
+     * @param tache la tâche à afficher (peut être {@code null})
+     */
     @Override
     public void afficherTache(Tache tache) {
         if (tache == null) {
@@ -110,6 +119,14 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("--------------");
     }
 
+    /**
+     * Affiche dans la console la liste complète des tâches.
+     * La méthode affiche un en-tête suivi de l'ensemble des tâches, chacune
+     * étant affichée via la méthode #afficherTache(Tache).
+     * Si la liste est null ou vide, un message indiquant
+     * "Aucune tâche trouvée." est affiché à la place.
+     * @param taches liste de tâches à afficher
+     */
     @Override
     public void afficherTaches(List<Tache> taches) {
         System.out.println("=== Liste des tâches ===");
