@@ -23,6 +23,32 @@ afin de faciliter l’organisation du code et la maintenance de l’application 
 
 ---
 
+## Itération-22 : Développement de la classe SprindoVue
+
+### Description
+En tant que développeur,
+je veux créer la classe SprindoVue (interface et implémentation)
+afin de gérer l’affichage des projets, sprints et tâches dans l’application Sprindo (partie Vue du modèle MVC).
+
+### Critères d'acceptation
+- L’interface `SprindoVue` est définie avec les méthodes :
+    - `void afficherMenu()` : affiche le menu principal de l’application.
+    - `void afficherProjet(Projet projet)` / `void afficherProjets(List<Projet> projets)`
+    - `void afficherSprint(Sprint sprint)` / `void afficherSprints(List<Sprint> sprints)`
+    - `void afficherTache(Tache tache)` / `void afficherTaches(List<Tache> taches)`
+    - `void afficherUtilisateur(Utilisateur utilisateur)`
+
+- La classe `SprindoVueImpl` implémente cette interface.
+- Les méthodes affichent les informations de manière claire et lisible dans la console.
+- L’interface peut être utilisée par le contrôleur (`SprindoControllerImpl`) pour l’affichage.
+- Pas de logique métier dans la Vue, uniquement affichage.
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+---
+
 ## Itération-19 : Création du modèle Sprint.java
 
 ### Description
@@ -118,32 +144,6 @@ Le menu doit permettre à l'utilisateur de :
 **Priorité** : Highest
 
 **Story Points** : 10
-
----
-
-## Itération-22 : Développement de la classe SprindoVue
-
-### Description
-En tant que développeur,
-je veux créer la classe SprindoVue (interface et implémentation)
-afin de gérer l’affichage des projets, sprints et tâches dans l’application Sprindo (partie Vue du modèle MVC).
-
-### Critères d'acceptation
-- L’interface `SprindoVue` est définie avec les méthodes :
-  - `void afficherMenu()` : affiche le menu principal de l’application.
-  - `void afficherProjet(Projet projet)` / `void afficherProjets(List<Projet> projets)`
-  - `void afficherSprint(Sprint sprint)` / `void afficherSprints(List<Sprint> sprints)`
-  - `void afficherTache(Tache tache)` / `void afficherTaches(List<Tache> taches)`
-  - `void afficherUtilisateur(Utilisateur utilisateur)`
-  
-- La classe `SprindoVueImpl` implémente cette interface.
-- Les méthodes affichent les informations de manière claire et lisible dans la console.
-- L’interface peut être utilisée par le contrôleur (`SprindoControllerImpl`) pour l’affichage.
-- Pas de logique métier dans la Vue, uniquement affichage.
-
-**Priorité** : Medium
-
-**Story Points** : 7
 
 ---
 
