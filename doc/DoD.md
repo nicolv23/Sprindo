@@ -15,6 +15,64 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
+## Itération-18 : Création du modèle Projet.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe Projet a été écrit avec les attributs id, nom, description.
+- Tous les getters, setters et un constructeur complet ont été implémentés.
+- La méthode toString() affiche toutes les informations du projet de façon claire.
+- L’unicité de l’identifiant est garantie au niveau de la création de l’objet.
+- Le code compile sans erreur et passe les tests unitaires (constructeur, getters/setters, toString).
+- La fonctionnalité a été intégrée à la branche principale du projet.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d’acceptation.
+- Le code a été relu, évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-14 : Implémentation de ProjetImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe ProjetImpl a été créée dans le package Modele.impl.
+- Les méthodes ajouterProjet(Projet p), getProjet(String projetId) et getProjets() ont été implémentées.
+- Chaque méthode a été testée avec des cas normaux et des cas d’erreur (ID déjà existant, projet null, etc.).
+- Les validations sont effectuées : projet non null, id non null, unicité respectée.
+- Les tests unitaires couvrent les scénarios d’ajout, de récupération et de liste des projets.
+- Le code compile sans erreur et la couverture de test est satisfaisante.
+- La fonctionnalité a été intégrée à la branche principale.
+- La fonctionnalité a été testée manuellement et répond aux critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
+## Itération-4 : Ajouter un projet
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’ajouter un projet via saisie utilisateur a été écrit.
+- Les champs obligatoires (id, nom, description) sont validés.
+- Si l’id existe déjà, un message d’erreur s’affiche.
+- Si le nom ou la description sont vides, un message d’erreur s’affiche.
+- Le projet est correctement enregistré dans la liste après validation.
+- Après ajout, le projet apparaît immédiatement dans la liste des projets.
+- Tous les tests unitaires (cas normal, ID existant, champs manquants) ont été créés et réussis.
+- La fonctionnalité a été testée manuellement et intégrée à la branche principale.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
+## Itération-5 : Afficher les projets
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’afficher tous les projets a été écrit.
+- Chaque projet affiche au minimum : id, nom, description.
+- Si aucun projet n’existe, un message clair est affiché.
+- La méthode afficherProjet(String id) permet d’afficher un projet individuel.
+- Tous les tests unitaires (liste vide, liste remplie, projet inexistant) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale.
+- Le code a été testé manuellement et répond aux critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
 ## Iteration-22 : Développement de la classe SprindoVue
 
 Le récit utilisateur est considéré comme terminé lorsque :
