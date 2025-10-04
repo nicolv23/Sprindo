@@ -29,7 +29,7 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
-## Itération-14 : Implémentation de ProjetImpl
+## Itération-2 : Implémentation de ProjetImpl
 Le récit utilisateur est considéré comme terminé lorsque :
 - La classe ProjetImpl a été créée dans le package Modele.impl.
 - Les méthodes ajouterProjet(Projet p), getProjet(String projetId) et getProjets() ont été implémentées.
