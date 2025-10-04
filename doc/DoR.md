@@ -23,6 +23,91 @@ afin de faciliter l’organisation du code et la maintenance de l’application 
 
 ---
 
+## Itération-18 : Création du modèle Projet.java
+
+### Description
+En tant que développeur,
+je veux modéliser un projet avec ses attributs (id, nom, description)
+afin de pouvoir démarrer la gestion des sprints et des tâches dans l’application.
+
+### Critères d'acceptation
+- La classe Projet contient uniquement les attributs spécifiés (`id`, `nom`,  `description`).
+  -L’identifiant (id) doit être unique pour chaque projet.
+- Un constructeur est disponible pour initialiser tous les attributs.
+  -Des getters et setters permettent de lire et modifier les attributs.
+- La méthode toString() affiche toutes les informations du projet de manière lisible.
+
+**Priorité** : High
+
+**Story Points** : 8
+
+---
+
+## Itération-14 : Implémentation de ProjetImpl
+
+### Description
+En tant que développeur,
+je veux implémenter la classe ProjetImpl avec les méthodes pour ajouter, récupérer et lister les projets
+afin de gérer efficacement les projets dans l’application Sprindo.
+
+### Critères d'acceptation
+- La classe ProjetImpl existe dans le package `Modele.impl`.
+- Méthodes implémentées :
+    - void ajouterProjet(Projet p) : ajoute un projet dans la liste.
+    - Projet getProjet(String projetId) : retourne un projet par son identifiant.
+    - List<Projet> getProjets() : retourne la liste complète des projets.
+- Vérification des entrées faite: p et p.getId() ne doivent pas être null.
+- Aucun projet avec un id déjà existant ne doit être ajouté.
+- Les méthodes ne provoquent pas d’erreurs si aucun projet n’existe.
+- ProjetImpl peut être utilisée par le contrôleur (SprindoControllerImpl) pour manipuler les projets.
+
+**Priorité** : Medium
+
+**Story Points** : 6
+
+---
+
+## Itération-4 : Ajouter  un projet
+
+### Description
+En tant que développeur,
+je veux ajouter un projet
+afin de planifier le travail sur une période donnée.
+
+### Critères d'acceptation
+- Lorsqu’on saisit les informations du projet (id, nom, description) et qu’on les valide, le projet est enregistré et ajouté à la liste.
+- Si l’ID du projet existe déjà, un message d’erreur s’affiche.
+- Le projet ne peut pas être ajouté si :
+- Son id existe déjà
+    - Le nom est vide
+    - La description est vide
+      -Le nouveau projet est immédiatement visible dans la liste des projets via afficherProjets()
+
+**Priorité** : High
+
+**Story Points** : 8
+
+---
+
+## Itération-5 : Afficher les projets
+
+### Description
+En tant que développeur,
+je veux afficher la liste de tous les projets,
+afin d’avoir une vue globale sur l’ensemble des projets créés.
+
+### Critères d'acceptation
+- La méthode afficherProjets() affiche correctement tous les projets enregistrés.
+- L’affichage comprend au minimum : l’identifiant, le nom et la description de chaque projet.
+- Si aucun projet n’existe, un message explicite informe l’utilisateur.
+- Chaque projet peut aussi être affiché individuellement via afficherProjet(String id).
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+---
+
 ## Itération-22 : Développement de la classe SprindoVue
 
 ### Description
