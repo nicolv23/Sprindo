@@ -67,7 +67,7 @@ afin de gérer efficacement les projets dans l’application Sprindo.
 
 ---
 
-## Itération-4 : Ajouter  un projet
+## Itération-4 : Ajouter un projet
 
 ### Description
 En tant que développeur,
@@ -89,7 +89,7 @@ afin de planifier le travail sur une période donnée.
 
 ---
 
-## Itération-5 : Afficher les projets
+## Itération-5 : Afficher la liste des projets
 
 ### Description
 En tant que développeur,
@@ -332,9 +332,9 @@ je veux modéliser une tâche avec ses attributs (id, titre, description, statut
 - Constructeur complet disponible.
 - La méthode toString affiche toutes les informations d’une tâche.
 
-**Priorité** : Medium 
+**Priorité** : Low
 
-**Story Points** : 3
+**Story Points** : 2
 
 ---
 
@@ -398,7 +398,7 @@ afin de suivre l’avancement du travail et visualiser les responsabilités.
 
 ---
 
-## Iteration-12 Modifier le statut d’une tâche
+## Iteration-12 : Modifier le statut d’une tâche
 
 ### Description
 En tant que développeur,
@@ -432,7 +432,7 @@ afin de pouvoir assigner des tâches à des utilisateurs spécifiques dans l'app
 
 **Priorité** : Medium
 
-**Story Points** : 3
+**Story Points** : 7
 
 ---
 
@@ -453,13 +453,14 @@ afin de gérer efficacement les utilisateurs dans l'application Sprindo.
 - Les méthodes ne provoquent pas d'erreurs lorsqu'un utilisateur n'existe pas.
 - La classe peut être utilisée par le contrôleur (SprindoControllerImpl) pour manipuler les utilisateurs.
 
-**Priorité** : Medium
+**Priorité** : High
 
-**Story Points** : 5
+**Story Points** : 8
 
 ---
 
 ## Itération-10 : Assigner une tâche à un utilisateur
+
 ### Description
 En tant que développeur,
 je veux assigner une tâche à un utilisateur existant,
@@ -472,13 +473,14 @@ afin de répartir le travail et clarifier les responsabilités dans l'équipe.
 - L'assignation est immédiatement visible lors de l'affichage de la tâche
 - L'utilisateur assigné peut être modifié ultérieurement.
 
-**Priorité** : High
+**Priorité** : Medium
 
-**Story Points** : 6
+**Story Points** : 7
 
 ---
 
 ## Itération-13 : Supprimer une tâche
+
 ### Description
 En tant que développeur,
 je veux supprimer une tâche d'un sprint,
@@ -493,4 +495,4 @@ afin de maintenir la liste des tâches à jour et supprimer les entrées obsolè
 
 **Priorité** : Medium
 
-**Story Points** : 4
+**Story Points** : 5
