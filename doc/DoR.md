@@ -63,7 +63,7 @@ afin de gérer efficacement les projets dans l’application Sprindo.
 
 **Priorité** : Medium
 
-**Story Points** : 6
+**Story Points** : 8
 
 ---
 
