@@ -211,11 +211,23 @@ public class SprindoControllerImpl implements SprindoController {
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateurNom) {
         Utilisateur u = utilisateurImpl.getUtilisateur(utilisateurNom);
         if (u == null) {
-            throw new IllegalArgumentException("Utilisateur introuvable: " + utilisateurNom);
+            // L'utilisateur n'existe pas encore : on le crée avec un rôle par défaut
+            try {
+                this.ajouterUtilisateur(utilisateurNom, "Membre");
+            } catch (IllegalArgumentException e) {
+                // Si une autre thread l'a créé entre-temps, on ignore
+            }
+            u = utilisateurImpl.getUtilisateur(utilisateurNom);
+            if (u == null) {
+                throw new IllegalStateException("Impossible de créer l'utilisateur: " + utilisateurNom);
+            }
         }
+
+        // Maintenant, on peut assigner la tâche
         tacheImpl.assignerTache(projetId, sprintId, tacheId, utilisateurNom);
         vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
     }
+
 
     /**
      * Modifie le statut d’une tâche existante et met à jour son affichage.
