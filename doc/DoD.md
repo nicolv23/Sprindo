@@ -201,3 +201,65 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - La fonctionnalité a été intégrée à la branche principale de l’application.
 - Le code a été évalué par les pairs et approuvé.
 - La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-21 : Création du modèle Utilisateur.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe Utilisateur a été écrit avec les attributs nom et rôle.
+- Tous les getters et setters pour chaque attribut sont implémentés.
+- Un constructeur complet est disponible pour initialiser tous les attributs.
+- La méthode toString() affiche toutes les informations de l'utilisateur de manière lisible.
+- Le code compile sans erreur et passe les tests unitaires (constructeur, getters/setters, toString).
+- La classe Utilisateur est intégrée à la branche principale de l'application.
+- La fonctionnalité a été testée manuellement pour vérifier l'affichage et l'intégrité des données.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-17 : Implémentation de UtilisateurImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe UtilisateurImpl est créée dans le package Modele.impl.
+- Les méthodes suivantes sont implémentées correctement :
+- ajouterUtilisateur(Utilisateur u) : ajoute un utilisateur s'il n'existe pas déjà.
+- getUtilisateur(String nom) : récupère un utilisateur spécifique.
+- getUtilisateurs() : retourne la liste de tous les utilisateurs.
+- Les entrées sont vérifiées pour garantir qu'un utilisateur avec le même nom n'est pas ajouté deux fois.
+- Les méthodes gèrent correctement les cas où un utilisateur n'existe pas.
+- La classe peut être utilisée par le contrôleur (SprindoControllerImpl) pour manipuler les utilisateurs.
+- Le code compile sans erreur et passe les tests unitaires pour toutes les méthodes.
+- Le code a été intégré à la branche principale de l'application.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d'acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-10 : Assigner une tâche à un utilisateur
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d'assigner une tâche à un utilisateur a été écrit.
+- La méthode vérifie que l'utilisateur existe avant l'assignation.
+- La méthode vérifie que la tâche existe avant l'assignation.
+- Si l'utilisateur n'existe pas, un message d'erreur approprié est affiché.
+- Si la tâche n'existe pas, un message d'erreur approprié est affiché.
+- L'assignation est correctement enregistrée et visible lors de l'affichage de la tâche.
+- Tous les tests unitaires (assignation valide, utilisateur inexistant, tâche inexistante) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l'application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-13 : Supprimer une tâche
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant de supprimer une tâche d'un sprint a été écrit.
+- La méthode vérifie que la tâche existe avant la suppression.
+- Si la tâche n'existe pas, un message d'erreur approprié est affiché.
+- La suppression est confirmée par un message de succès.
+- Après suppression, la tâche n'apparaît plus dans la liste des tâches du sprint.
+- La suppression est définitive et irréversible.
+- Tous les tests unitaires (suppression valide, tâche inexistante) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l'application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
