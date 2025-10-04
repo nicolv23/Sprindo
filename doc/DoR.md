@@ -37,13 +37,13 @@ afin de pouvoir démarrer la gestion des sprints et des tâches dans l’applica
   -Des getters et setters permettent de lire et modifier les attributs.
 - La méthode toString() affiche toutes les informations du projet de manière lisible.
 
-**Priorité** : High
+**Priorité** : Medium
 
-**Story Points** : 8
+**Story Points** : 7
 
 ---
 
-## Itération-14 : Implémentation de ProjetImpl
+## Itération-2 : Implémentation de ProjetImpl
 
 ### Description
 En tant que développeur,
@@ -85,7 +85,7 @@ afin de planifier le travail sur une période donnée.
 
 **Priorité** : High
 
-**Story Points** : 8
+**Story Points** : 9
 
 ---
 
@@ -104,7 +104,7 @@ afin d’avoir une vue globale sur l’ensemble des projets créés.
 
 **Priorité** : Medium
 
-**Story Points** : 7
+**Story Points** : 8
 
 ---
 
