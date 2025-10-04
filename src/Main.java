@@ -84,9 +84,8 @@ public class Main {
                     String descriptionTache = sc.nextLine();
                     System.out.print("Statut : ");
                     String statut = sc.nextLine();
-                    System.out.print("Assigné à (utilisateur) : ");
-                    String assignee = sc.nextLine();
-                    controller.ajouterTache(projetId, sprintId, tacheId, titre, descriptionTache, statut, assignee);
+
+                    controller.ajouterTache(projetId, sprintId, tacheId, titre, descriptionTache, statut, null);
                     break;
 
                 case 6:
