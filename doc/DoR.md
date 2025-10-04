@@ -331,3 +331,81 @@ afin de mettre à jour son avancement dans le sprint.
 **Story Points** : 4
 
 ---
+
+## Itération-21 : Création du modèle Utilisateur.java
+
+### Description
+En tant que développeur,
+je veux modéliser un utilisateur avec ses attributs (nom, rôle)
+afin de pouvoir assigner des tâches à des utilisateurs spécifiques dans l'application Sprindo.
+
+### Critères d'acceptation
+- La classe modèle Utilisateur contient uniquement les attributs spécifiés (nom, rôle).
+- Les getters et setters sont générés pour chaque attribut.
+- Un constructeur est disponible pour initialiser tous les attributs.
+- La méthode toString() doit afficher toutes les informations de l'utilisateur.
+
+**Priorité** : Medium
+
+**Story Points** : 3
+
+---
+
+## Itération-17 : Implémentation de UtilisateurImpl
+
+### Description
+En tant que développeur,
+je veux implémenter la classe UtilisateurImpl avec les méthodes pour ajouter, récupérer et lister les utilisateurs
+afin de gérer efficacement les utilisateurs dans l'application Sprindo.
+
+### Critères d'acceptation
+- La classe UtilisateurImpl existe dans le package Modele.impl.
+- Méthodes implémentées :
+      boolean ajouterUtilisateur(Utilisateur u) : ajoute un utilisateur s'il n'existe pas déjà.
+      Utilisateur getUtilisateur(String nom) : retourne un utilisateur spécifique à partir de son nom.
+      List<Utilisateur> getUtilisateurs() : retourne tous les utilisateurs.
+- Vérification des doublons : un utilisateur ne peut pas être ajouté s'il existe déjà avec le même nom.
+- Les méthodes ne provoquent pas d'erreurs lorsqu'un utilisateur n'existe pas.
+- La classe peut être utilisée par le contrôleur (SprindoControllerImpl) pour manipuler les utilisateurs.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+---
+
+## Itération-10 : Assigner une tâche à un utilisateur
+### Description
+En tant que développeur,
+je veux assigner une tâche à un utilisateur existant,
+afin de répartir le travail et clarifier les responsabilités dans l'équipe.
+
+### Critères d'acceptation
+- Lorsqu'on sélectionne une tâche et un utilisateur, la tâche est assignée à cet utilisateur.
+- Si l'utilisateur n'existe pas, un message d'erreur s'affiche et l'assignation n'est pas effectuée.
+- Si la tâche n'existe pas, un message d'erreur s'affiche.
+- L'assignation est immédiatement visible lors de l'affichage de la tâche
+- L'utilisateur assigné peut être modifié ultérieurement.
+
+**Priorité** : High
+
+**Story Points** : 6
+
+---
+
+## Itération-13 : Supprimer une tâche
+### Description
+En tant que développeur,
+je veux supprimer une tâche d'un sprint,
+afin de maintenir la liste des tâches à jour et supprimer les entrées obsolètes.
+
+### Critères d'acceptation
+- Lorsqu'on sélectionne une tâche à supprimer, elle est retirée définitivement du sprint.
+- Si la tâche n'existe pas, un message d'erreur s'affiche.
+- La suppression est confirmée par un message de succès.
+- Après suppression, la tâche n'apparaît plus dans la liste des tâches du sprint.
+- La suppression est irréversible.
+
+**Priorité** : Medium
+
+**Story Points** : 4

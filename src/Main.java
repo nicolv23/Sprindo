@@ -99,7 +99,7 @@ public class Main {
                     break;
 
                 case 7:
-                    // Assigner une tâche
+                    // Assigner une tâche à un utilisateur
                     System.out.print("ID du projet : ");
                     projetId = sc.nextLine();
                     System.out.print("ID du sprint : ");
