@@ -22,7 +22,7 @@ public class SprindoVueImpl implements SprindoVue {
         System.out.println("7. Assigner une tâche à un utilisateur");
         System.out.println("8. Modifier le statut d’une tâche");
         System.out.println("9. Supprimer une tâche");
-        System.out.println("0. Quitter l’application");
+        System.out.println("10. Quitter l’application");
         System.out.println("===============================================");
     }
 
