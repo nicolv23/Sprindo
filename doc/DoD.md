@@ -1,7 +1,6 @@
 # Récits Utilisateurs Complétés
 
 ## Iteration-01 : Création de la structure du projet selon le modèle MVC
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - Les dossiers principaux `Modele`, `Vue` et `Controleur` ont été créés à l'intérieur du projet.
 - Chaque package contient au moins une classe ou interface correspondant à son rôle 
@@ -74,7 +73,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Iteration-22 : Développement de la classe SprindoVue
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - L’interface `SprindoVue` a été créée avec toutes les méthodes nécessaires pour l’affichage :
     - `void afficherMenu()`
@@ -93,7 +91,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 19 : Création du modèle Sprint.java
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - Le code de la classe `Sprint` est écrit avec les attributs : `id`, `numero`, `objectif`, `dateDebut`, `dateFin`.
 - Tous les getters et setters pour chaque attribut sont implémentés.
@@ -108,7 +105,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 15 : Implémentation de SprintImpl
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - La classe `SprintImpl` est créée dans le package `Modele.impl`.
 - Les méthodes suivantes sont implémentées correctement :
@@ -127,7 +123,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 29 : Documenter le fichier Équipe.md (Rôles, membres et charte de l'équipe)
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - Le fichier `Équipe.md` existe à la racine du projet.
 - Le fichier contient la liste des membres de l’équipe avec leur rôle (ex. : `développeur`, `scrum master`, etc.).
@@ -139,8 +134,31 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
-## Itération 6 : Ajouter un sprint à un projet
+## Itération 11 : Développer le programme principal (menu interactif)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le menu principal est affiché à l’exécution de l’application (`Main.java`).
+- Toutes les options spécifiées dans les critères d’acceptation sont présentes et fonctionnelles :
+  - Ajouter un projet
+  - Afficher la liste des projets
+  - Ajouter un sprint à un projet
+  - Afficher les sprints d’un projet
+  - Ajouter une tâche à un sprint
+  - Afficher les tâches d’un sprint
+  - Assigner une tâche à un utilisateur
+  - Modifier le statut d’une tâche
+  - Supprimer une tâche
+  - Quitter l’application
+- La saisie utilisateur est correctement gérée avec validation et gestion des erreurs.
+- Les choix du menu déclenchent les appels appropriés vers le contrôleur (`SprindoControllerImpl`).
+- Les boucles et conditions (switch/case) fonctionnent correctement et permettent de répéter le menu jusqu’à ce que l’utilisateur quitte.
+- Le code compile sans erreur.
+- Le comportement a été testé manuellement pour chaque option.
+- Le code est lisible, respecte les conventions de nommage et la structure du projet.
+- La documentation ou les commentaires nécessaires pour comprendre le menu sont ajoutés dans le code.
 
+---
+
+## Itération 6 : Ajouter un sprint à un projet
 Le récit utilisateur est considéré comme terminé lorsque :
 - La classe `SprintImpl` contient la méthode `ajouterSprint(String projetId, Sprint s)`.
 - La méthode vérifie que `projetId` et le `Sprint` ne sont pas nuls avant l’ajout.
@@ -154,7 +172,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 7 : Afficher les sprints d'un projet
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - La classe `SprintImpl` contient la méthode `getSprintsParProjet(String projetId)`.
 - La méthode retourne correctement tous les sprints associés au projet spécifié.
@@ -168,7 +185,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 14 : Quitter l'application
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - L’option de menu `"Quitter"` ferme correctement l’application.
 - Toutes les ressources (`scanners`, `flux`) sont fermées ou libérées.
@@ -181,7 +197,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ---
 
 ## Itération 36 : Faire la documentation du fichier Style.md (Guide de style de codage)
-
 Le récit utilisateur est considéré comme terminé lorsque :
 - Le fichier `Style.md` est présent à la racine du projet.
 - Le fichier contient les sections suivantes clairement structurées :
