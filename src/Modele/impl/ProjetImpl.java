@@ -14,10 +14,10 @@ public class ProjetImpl {
 
   /**
    * Liste interne contenant tous les projets ajoutés.
-   * <p>
+   *
    * Cette liste est initialisée vide et ne doit pas être manipulée directement
    * depuis l'extérieur de la classe.
-   * </p>
+   *
    */
   private List<Projet> projets = new ArrayList<>();
 
@@ -64,9 +64,8 @@ public class ProjetImpl {
 
   /**
    * Retourne une copie de la liste de tous les projets.
-   * <p>
+   *
    * La copie défensive empêche les modifications externes de la liste interne.
-   * </p>
    *
    * @return une nouvelle liste contenant tous les projets
    */
