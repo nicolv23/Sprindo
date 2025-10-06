@@ -77,9 +77,12 @@ public class SprindoControllerImpl implements SprindoController {
 
     @Override
     public void afficherProjet(String id) {
-        Projet p = projetImpl.getProjet(id);
-        vue.afficherProjet(p); // la Vue gère le cas null
+    Projet p = projetImpl.getProjet(id);
+    if (p == null) {
+        throw new IllegalArgumentException("Projet introuvable: " + id);
     }
+    vue.afficherProjet(p);
+}
 
     @Override
     public void afficherProjets() {
@@ -121,9 +124,12 @@ public class SprindoControllerImpl implements SprindoController {
      */
     @Override
     public void afficherSprint(String projetId, String sprintId) {
-        Sprint s = sprintImpl.getSprint(projetId, sprintId);
-        vue.afficherSprint(s); // La vue gère le cas null
+    Sprint s = sprintImpl.getSprint(projetId, sprintId);
+    if (s == null) {
+        throw new IllegalArgumentException("Sprint introuvable: " + sprintId + " dans le projet " + projetId);
     }
+    vue.afficherSprint(s);
+}
 
     /**
      * Affiche tous les sprints associés à un projet donné via la vue.
@@ -179,10 +185,13 @@ public class SprindoControllerImpl implements SprindoController {
      * @param tacheId identifiant de la tâche
      */
     @Override
-    public void afficherTache(String projetId, String sprintId, String tacheId) {
-        Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
-        vue.afficherTache(t);
+public void afficherTache(String projetId, String sprintId, String tacheId) {
+    Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
+    if (t == null) {
+        throw new IllegalArgumentException("Tâche introuvable: " + tacheId + " dans le sprint " + sprintId);
     }
+    vue.afficherTache(t);
+}
 
     /**
      * Affiche toutes les tâches d’un sprint d’un projet donné.
