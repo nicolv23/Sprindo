@@ -5,8 +5,8 @@ package Modele;
  * Cette classe modélise les informations essentielles d’un projet,
  * telles que son identifiant unique, son nom et sa description.
  *
- * <p>Elle sert de structure de base pour manipuler les projets
- * dans les différentes fonctionnalités de l’application (ajout, affichage, etc.).</p>
+ * Elle sert de structure de base pour manipuler les projets
+ * dans les différentes fonctionnalités de l’application (ajout, affichage, etc.).
  */
 public class Projet {
   /** Identifiant unique du projet. */
