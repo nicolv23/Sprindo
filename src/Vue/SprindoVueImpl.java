@@ -6,6 +6,8 @@ import Modele.Tache;
 import Modele.Utilisateur;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class SprindoVueImpl implements SprindoVue {
 
@@ -52,6 +54,24 @@ public class SprindoVueImpl implements SprindoVue {
             afficherProjet(p);
         }
         System.out.println("=========================");
+    }
+
+    @Override
+    public void afficherStatistiques(Projet projet, int nbSprints, int totalTaches,
+                                     Map< String, Integer > parStatut ) {
+        System.out.println("=== Statistiques Projet ===");
+        System.out.println("Projet        : " + projet.getNom() + " (id=" + projet.getId() + ")");
+        System.out.println("Sprints       : " + nbSprints);
+        System.out.println("Tâches (total): " + totalTaches);
+        if (parStatut.isEmpty()) {
+            System.out.println("Aucune tâche.");
+        } else {
+            System.out.println("Par statut    : " + parStatut.entrySet()
+                    .stream()
+                    .map(e -> e.getKey() + "=" + e.getValue())
+                    .collect(Collectors.joining(", ")));
+        }
+        System.out.println("===========================");
     }
 
     // ====== SPRINTS ======
