@@ -319,19 +319,6 @@ public class SprindoControllerImpl implements SprindoController {
         }
 
         // On affiche via la Vue : comme on n’a pas de méthode dédiée,
-        // on utilise des affichages simples et lisibles.
-        System.out.println("=== Statistiques Projet ===");
-        System.out.println("Projet        : " + p.getNom() + " (id=" + p.getId() + ")");
-        System.out.println("Sprints       : " + nbSprints);
-        System.out.println("Tâches (total): " + totalTaches);
-        if (parStatut.isEmpty()) {
-            System.out.println("Aucune tâche.");
-        } else {
-            System.out.println("Par statut    : " + parStatut.entrySet()
-                    .stream()
-                    .map(e -> e.getKey() + "=" + e.getValue())
-                    .collect(Collectors.joining(", ")));
-        }
-        System.out.println("===========================");
+        vue.afficherStatistiques( p, nbSprints, totalTaches, parStatut );
     }
 }
