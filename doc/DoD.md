@@ -211,6 +211,18 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
+## Itération 37 : Compléter le rapport de synthèse en intégrant les captures d’écran des fonctionnalités
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le rapport de synthèse contient toutes les sections obligatoires : informations générales, objectifs du sprint, captures d’écran avec descriptions et conclusion.
+- Chaque fonctionnalité implémentée (ajout projet, affichage projets, ajout sprint, affichage sprints, ajout tâche, affichage tâches, assignation, modification de statut, suppression de tâche, quitter l’application) est illustrée par au moins une capture d’écran.
+- Chaque capture d’écran est accompagnée d’une description expliquant ce que fait la fonctionnalité.
+- Les captures d’écran sont lisibles et correctement intégrées dans le rapport.
+- Le rapport est structuré et cohérent avec le reste de la documentation du projet.
+- Le rapport a été validé par l’équipe et relu pour correction des fautes et cohérence des descriptions.
+- Le rapport de synthèse est converti en PDF et prêt à être compressé avec le code source pour dépôt sur Moodle.
+
+---
+
 ## Iteration-20 : Création du modèle Tache.java
 Le récit utilisateur est considéré comme terminé lorsque :
 - Le code de la classe Tache a été écrit avec les attributs id, titre, description, statut, assigneA.
