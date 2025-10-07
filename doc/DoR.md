@@ -320,6 +320,42 @@ Le fichier `Style.md` doit :
 
 ---
 
+## Itération-37 : Documenter le rapport de synthèse avec des captures d’écran dans un fichier Markdown
+
+### Description
+En tant que membre de l’équipe projet,  
+je veux compléter le rapport de synthèse dans un fichier `Rapport.md`  
+en y intégrant les captures d’écran des fonctionnalités clés de l’application Sprindo,  
+afin d’illustrer visuellement le fonctionnement de l’outil et de faciliter sa compréhension par toutes les parties prenantes.
+
+### Critères d'acceptation
+
+Le rapport synthèse doit :
+
+- Être présent à la racine du projet.
+- Contenir les captures d’écran illustrant les **fonctionnalités suivantes** :
+    - Ajouter un projet
+    - Afficher la liste des projets
+    - Ajouter un sprint à un projet
+    - Afficher les sprints d’un projet
+    - Ajouter une tâche à un sprint
+    - Afficher les tâches d’un sprint
+    - Assigner une tâche à un utilisateur
+    - Modifier le statut d’une tâche
+    - Supprimer une tâche
+    - Quitter l’application
+- Intégrer chaque capture d’écran dans une section dédiée, avec :
+    - Un **titre clair** (ex. "1. Ajouter un projet")
+    - Une **description concise** de la fonctionnalité
+- Être lisible et structuré avec des **titres** et **sous-titres**.
+- Être utilisable comme **support de démonstration** ou documentation interne.
+
+**Priorité** : Medium  
+
+**Story Points** : 6
+
+---
+
 ## Iteration-20 : Création du modèle Tache.java
 
 ### Description
