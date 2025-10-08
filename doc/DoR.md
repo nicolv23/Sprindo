@@ -542,12 +542,31 @@ je veux documenter le fichier  avec la Definition of Ready,
 afin de garantir que chaque récit utilisateur est suffisamment défini et peut être pris en charge par l'équipe pour une itération.
 
 ### Critères d'acceptation
-Le fichier DoR.md existe à la racine du projet.
-Le fichier contient tous les récits utilisateurs des itérations précédentes avec leur description complète.
-Chaque récit utilisateur suit le format standard (Description, Critères d'acceptation, Priorité, Points d'histoire).
-La documentation est structurée avec des titres et sections clairs.
-Les informations sont à jour et reflètent l'état actuel du backlog.
-Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
+- Le fichier DoR.md existe à la racine du projet.
+- Le fichier contient tous les récits utilisateurs des itérations précédentes avec leur description complète.
+- Chaque récit utilisateur suit le format standard (Description, Critères d'acceptation, Priorité, Points d'histoire).
+- La documentation est structurée avec des titres et sections clairs.
+- Les informations sont à jour et reflètent l'état actuel du backlog.
+- Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
+
+**Priorité** : Moyenne
+**Story Points** : 3
+
+---
+
+## Itération-25 : Faire la documentation du fichier DoD.md (Definition of Done)
+## Description
+En tant que développeur,
+je veux documenter le fichier DoD.md avec la Definition of Done,
+afin de garantir que chaque récit utilisateur terminé respecte les critères de qualité et est prêt pour la livraison.
+
+## Critères d'acceptation
+- Le fichier DoD.md existe à la racine du projet.
+- Le fichier contient la Definition of Done standard pour tous les récits utilisateurs.
+- Des DoD spécifiques sont documentés pour les itérations clés.
+- La documentation est structurée avec des titres et sections clairs.
+- Les critères de validation sont spécifiques, mesurables et testables.
+- Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
 
 **Priorité** : Moyenne
 **Story Points** : 3
