@@ -532,3 +532,22 @@ afin de maintenir la liste des tâches à jour et supprimer les entrées obsolè
 **Priorité** : Medium
 
 **Story Points** : 5
+
+---
+
+## Itération-24 : Faire la documentation du fichier DoR.md (Definition of Ready)
+### Description
+En tant que développeur,
+je veux documenter le fichier  avec la Definition of Ready,
+afin de garantir que chaque récit utilisateur est suffisamment défini et peut être pris en charge par l'équipe pour une itération.
+
+### Critères d'acceptation
+Le fichier DoR.md existe à la racine du projet.
+Le fichier contient tous les récits utilisateurs des itérations précédentes avec leur description complète.
+Chaque récit utilisateur suit le format standard (Description, Critères d'acceptation, Priorité, Points d'histoire).
+La documentation est structurée avec des titres et sections clairs.
+Les informations sont à jour et reflètent l'état actuel du backlog.
+Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
+
+**Priorité** : Moyenne
+**Story Points** : 3
