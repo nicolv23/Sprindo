@@ -351,13 +351,24 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
-## Itération-24 : Documenter le fichier DoR.md (Definition of Ready)**
+## Itération-24 : Documenter le fichier DoR.md (Definition of Ready)
 Le récit utilisateur est considéré comme terminé lorsque :
-- Le fichier `DoR.md` est créé à la racine du projet avec tous les récits utilisateurs des itérations 1 à 37
-- Chaque récit utilisateur documenté contient les sections : `Description`, `Critères d'acceptation`, `Priorité et Points d'histoire`
-- La structure du document est claire avec des titres et sections organisés de manière cohérente
-- Le contenu est vérifié et sans erreur de syntaxe Markdown
-- Toutes les informations des récits utilisateurs sont exactes et à jour
-- Le fichier est commit et push dans le dépôt principal du projet
-- La documentation a été relue et validée par au moins un autre membre de l'équipe
-- Le fichier peut être consulté et utilisé comme référence par tous les membres de l'équipe
+- Le fichier `DoR.md` est créé à la racine du projet avec tous les récits utilisateurs des itérations 1 à 37.
+- Chaque récit utilisateur documenté contient les sections : `Description`, `Critères d'acceptation`, `Priorité et Points d'histoire`.
+- La structure du document est claire avec des titres et sections organisés de manière cohérente.
+- Le contenu est vérifié et sans erreur de syntaxe Markdown.
+- Toutes les informations des récits utilisateurs sont exactes et à jour.
+- Le fichier est commit et push dans le dépôt principal du projet.
+- La documentation a été relue et validée par au moins un autre membre de l'équipe.
+- Le fichier peut être consulté et utilisé comme référence par tous les membres de l'équipe.
+
+---
+
+## Itération-25 : Documenter le fichier DoD.md (Definition of Done)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `DoD.md` est créé à la racine du projet avec la Definition of Done standard.
+- Les DoD spécifiques pour au moins 5 itérations clés sont documentés.
+- Tous les critères de validation sont spécifiques, mesurables et testables.
+- Le fichier est commit et push dans le dépôt principal du projet.
+- La documentation a été relue et validée par au moins un autre membre de l'équipe.
+- Le fichier peut être consulté et utilisé comme référence pour les validations futures.
