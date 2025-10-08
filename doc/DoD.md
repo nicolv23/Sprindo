@@ -348,3 +348,16 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - La fonctionnalité a été intégrée à la branche principale de l'application.
 - Le code a été évalué par les pairs et approuvé.
 - La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-38 : Documenter le fichier DoR.md (Definition of Ready)**
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `DoR.md` est créé à la racine du projet avec tous les récits utilisateurs des itérations 1 à 37
+- Chaque récit utilisateur documenté contient les sections : `Description`, `Critères d'acceptation`, `Priorité et Points d'histoire`
+- La structure du document est claire avec des titres et sections organisés de manière cohérente
+- Le contenu est vérifié et sans erreur de syntaxe Markdown
+- Toutes les informations des récits utilisateurs sont exactes et à jour
+- Le fichier est commit et push dans le dépôt principal du projet
+- La documentation a été relue et validée par au moins un autre membre de l'équipe
+- Le fichier peut être consulté et utilisé comme référence par tous les membres de l'équipe
