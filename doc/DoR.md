@@ -550,6 +550,7 @@ afin de garantir que chaque récit utilisateur est suffisamment défini et peut 
 - Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
 
 **Priorité** : Moyenne
+
 **Story Points** : 3
 
 ---
@@ -569,4 +570,5 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 - Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
 
 **Priorité** : Moyenne
+
 **Story Points** : 3
