@@ -4,295 +4,321 @@ import Modele.Projet;
 import Modele.Sprint;
 import Modele.Tache;
 import Modele.Utilisateur;
-import Modele.impl.*;
+import Modele.impl.ProjetImpl;
+import Modele.impl.SprintImpl;
+import Modele.impl.TacheImpl;
+import Modele.impl.UtilisateurImpl;
 import Vue.SprindoVue;
 
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
+/**
+ * Contrôleur central : coordonne Modèle <-> Vue.
+ * - Pas d'affichage direct ici (on délègue à la Vue).
+ * - Valide l'existence des entités avant opérations.
+ */
 public class SprindoControllerImpl implements SprindoController {
 
-    private SprindoVue vue;
-    private ProjetImpl projetImpl;
-    private SprintImpl sprintImpl;
-    private TacheImpl tacheImpl;
-    private UtilisateurImpl utilisateurImpl;
+    private final SprindoVue vue;
 
+    // Couche Modèle (Impl)
+    private final ProjetImpl projetImpl;
+    private final SprintImpl sprintImpl;
+    private final TacheImpl tacheImpl;
+    private final UtilisateurImpl utilisateurImpl;
+
+    /* ==========
+       Constructeurs
+       ========== */
+
+    /** Constructeur "tout-en-un" : crée les Impl et partage l'état en interne. */
     public SprindoControllerImpl(SprindoVue vue) {
-        this.vue = vue;
-        this.sprintImpl = new SprintImpl(new HashMap<>());
+        this.vue = Objects.requireNonNull(vue, "La vue ne doit pas être nulle");
+
+        // Instances uniques partagées
+        this.projetImpl = new ProjetImpl();
+
+        // Map de sprints partagée par projet
+        Map<String, List<Sprint>> sprintsMap = new HashMap<>();
+        // Si tu as ajouté un constructeur SprintImpl(Map, ProjetImpl), tu peux l'utiliser :
+        this.sprintImpl = new SprintImpl(sprintsMap /*, projetImpl*/);
+
         this.tacheImpl = new TacheImpl(projetImpl, sprintImpl);
+        this.utilisateurImpl = new UtilisateurImpl();
     }
 
-    public void afficherMenu() {
-        // Appelle la méthode de la vue pour afficher le menu
-        if (vue != null) {
-            vue.afficherMenu();
-        } else {
-            System.out.println("Erreur : la vue n'est pas initialisée.");
-        }
+    /**
+     * Constructeur recommandé (DI) : injecte les mêmes instances créées dans Main.
+     * Assure une vue cohérente de l'état partout.
+     */
+    public SprindoControllerImpl(SprindoVue vue,
+                                 ProjetImpl p, SprintImpl s,
+                                 TacheImpl t, UtilisateurImpl u) {
+        this.vue = Objects.requireNonNull(vue, "La vue ne doit pas être nulle");
+        this.projetImpl = Objects.requireNonNull(p, "ProjetImpl ne doit pas être nul");
+        this.sprintImpl = Objects.requireNonNull(s, "SprintImpl ne doit pas être nul");
+        this.tacheImpl = Objects.requireNonNull(t, "TacheImpl ne doit pas être nul");
+        this.utilisateurImpl = Objects.requireNonNull(u, "UtilisateurImpl ne doit pas être nul");
     }
 
-    public void afficherStatistiques(String projetId) {
-        try {
-            Projet projet = projetImpl.getProjet(projetId);
-            if (projet == null) {
-                System.out.println("⚠️ Projet introuvable pour l'ID : " + projetId);
-                return;
-            }
+    /* ==========
+       Projets
+       ========== */
 
-            // 1️⃣ Récupérer les sprints de ce projet
-            List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
-            int nbSprints = sprints.size();
-
-            // 2️⃣ Compter les tâches dans tous les sprints
-            int nbTaches = 0;
-            int nbTachesTerminees = 0;
-            for (Sprint s : sprints) {
-                List<Tache> taches = tacheImpl.getTachesParSprint(projetId, s.getId());
-                nbTaches += taches.size();
-                for (Tache t : taches) {
-                    if ("TERMINEE".equalsIgnoreCase(t.getStatut())) {
-                        nbTachesTerminees++;
-                    }
-                }
-            }
-
-            // 3️⃣ Affichage simple
-            System.out.println("📊 Statistiques pour le projet '" + projet.getNom() + "':");
-            System.out.println("- Nombre de sprints : " + nbSprints);
-            System.out.println("- Nombre total de tâches : " + nbTaches);
-            System.out.println("- Tâches terminées : " + nbTachesTerminees);
-            System.out.println("- Tâches en cours : " + (nbTaches - nbTachesTerminees));
-
-        } catch (Exception e) {
-            System.out.println("❌ Erreur lors de l'affichage des statistiques : " + e.getMessage());
-        }
-    }
-
+    @Override
     public void ajouterProjet(String id, String nom, String description) {
-        try {
-            // 1️⃣ Créer l'objet Projet avec les infos fournies
-            Projet projet = new Projet(id, nom, description);
-
-            // 2️⃣ Ajouter le projet via la classe ProjetImpl
-            projetImpl.ajouterProjet(projet);
-
-            // 3️⃣ Message de confirmation
-            System.out.println("✅ Projet '" + nom + "' ajouté avec succès !");
-        } catch (IllegalArgumentException e) {
-            System.out.println("❌ Erreur : " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("❌ Erreur inattendue lors de l'ajout du projet : " + e.getMessage());
-        }
+        Projet p = new Projet(id, nom, description);
+        // Lève IllegalArgumentException si id nul/dupliqué (géré dans ProjetImpl)
+        projetImpl.ajouterProjet(p);
+        vue.afficherProjet(p);
     }
 
+    @Override
     public void afficherProjet(String id) {
-        try {
-            // 1️⃣ Récupérer le projet
-            Projet projet = projetImpl.getProjet(id);
-
-            // 2️⃣ Vérifier s'il existe
-            if (projet != null) {
-                vue.afficherProjet(projet);
-            } else {
-                System.out.println("⚠️ Aucun projet trouvé avec l'ID : " + id);
-            }
-        } catch (Exception e) {
-            System.out.println("❌ Erreur lors de l'affichage du projet : " + e.getMessage());
-        }
+        Projet p = projetImpl.getProjet(id);
+        vue.afficherProjet(p); // la Vue gère le cas null
     }
 
+    @Override
     public void afficherProjets() {
-        try {
-            // 1️⃣ Récupérer tous les projets
-            List<Projet> projets = projetImpl.getProjets();
-
-            // 2️⃣ Vérifier si la liste est vide
-            if (projets.isEmpty()) {
-                System.out.println("⚠️ Aucun projet disponible.");
-            } else {
-                System.out.println("📁 Liste des projets :");
-                for (Projet p : projets) {
-                    vue.afficherProjet(p);
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("❌ Erreur lors de l'affichage des projets : " + e.getMessage());
-        }
+        vue.afficherProjets(projetImpl.getProjets());
     }
 
-    public void ajouterSprint(String projetId, String sprintId, int numero, String objectif,
-                              LocalDate dateDebut, LocalDate dateFin) {
-        try {
-            Sprint sprint = new Sprint(sprintId, numero, objectif, dateDebut, dateFin);
-            sprintImpl.ajouterSprint(projetId, sprint);
+    /* ==========
+       Sprints
+       ========== */
 
-            System.out.println("Sprint '" + sprintId + "' ajouté avec succès au projet " + projetId);
-        } catch (Exception e) {
-            System.out.println("Erreur lors de l'ajout du sprint : " + e.getMessage());
+    /**
+     * Ajoute un sprint à un projet existant, puis l'affiche via la vue.
+     *
+     * @param projetId   l'identifiant du projet auquel ajouter le sprint
+     * @param sprintId   l'identifiant du sprint à ajouter
+     * @param numero     le numéro du sprint
+     * @param objectif   l'objectif du sprint
+     * @param dateDebut  la date de début du sprint
+     * @param dateFin    la date de fin du sprint
+     * @throws IllegalArgumentException si le projet n'existe pas
+     */
+    @Override
+    public void ajouterSprint(String projetId, String sprintId, int numero,
+                              String objectif, LocalDate dateDebut, LocalDate dateFin) {
+        Projet p = projetImpl.getProjet(projetId);
+        if (p == null) {
+            throw new IllegalArgumentException("Projet introuvable: " + projetId);
         }
+        Sprint s = new Sprint(sprintId, numero, objectif, dateDebut, dateFin);
+        sprintImpl.ajouterSprint(projetId, s);
+        vue.afficherSprint(s);
     }
 
+    /**
+     * Affiche un sprint spécifique d'un projet donné via la vue.
+     *
+     * @param projetId  l'identifiant du projet
+     * @param sprintId  l'identifiant du sprint à afficher
+     */
+    @Override
     public void afficherSprint(String projetId, String sprintId) {
-        try {
-            Sprint sprintTrouve = sprintImpl.getSprint(projetId, sprintId);
-
-            if (sprintTrouve != null) {
-                vue.afficherSprint(sprintTrouve);
-            } else {
-                System.out.println("Aucun sprint trouvé pour le projet " + projetId + " avec l'ID " + sprintId);
-            }
-        } catch (IllegalArgumentException e) {
-            System.out.println("Erreur dans les paramètres : " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Erreur inattendue lors de l'affichage du sprint : " + e.getMessage());
-        }
+        Sprint s = sprintImpl.getSprint(projetId, sprintId);
+        vue.afficherSprint(s); // La vue gère le cas null
     }
 
-
+    /**
+     * Affiche tous les sprints associés à un projet donné via la vue.
+     *
+     * @param projetId  l'identifiant du projet
+     */
+    @Override
     public void afficherSprints(String projetId) {
-        try {
-            List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
-
-            if (sprints.isEmpty()) {
-                System.out.println("Aucun sprint trouvé pour ce projet.");
-            } else {
-                System.out.println("==== Liste des sprints pour le projet " + projetId + " ====");
-                for (Sprint sprint : sprints) {
-                    vue.afficherSprint(sprint);
-                }
-            }
-        } catch (IllegalArgumentException e) {
-            System.out.println("Erreur dans les paramètres : " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Erreur lors de l'affichage des sprints : " + e.getMessage());
-        }
+        vue.afficherSprints(sprintImpl.getSprintsParProjet(projetId));
     }
 
+    /* ==========
+       Tâches
+       ========== */
+
+    /**
+     * Ajoute une nouvelle tâche à un sprint d’un projet donné, puis l’affiche.
+     * Cette méthode vérifie d’abord l’existence du projet et du sprint.
+     * Si l’un des deux est introuvable, une exception est levée.
+     * Une fois la tâche créée et ajoutée via tacheImpl, elle est immédiatement
+     * affichée à l’aide de la vue.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant unique de la tâche
+     * @param titre titre de la tâche
+     * @param description description détaillée de la tâche
+     * @param statut statut initial de la tâche
+     * @param assigneA nom de l’utilisateur à qui la tâche est assignée
+     * @throws IllegalArgumentException si le projet ou le sprint est introuvable
+     */
+    @Override
     public void ajouterTache(String projetId, String sprintId,
                              String tacheId, String titre, String description,
                              String statut, String assigneA) {
-        try {
-            Tache t = new Tache(tacheId, titre, description, statut, assigneA);
-            tacheImpl.ajouterTache(projetId, sprintId, t);
-            System.out.print(" Tâche '" + titre + "' créée avec succès !\n");
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de la création de la tâche : " + e.getMessage() + "\n");
+        if (projetImpl.getProjet(projetId) == null) {
+            throw new IllegalArgumentException("Projet introuvable: " + projetId);
         }
+        if (sprintImpl.getSprint(projetId, sprintId) == null) {
+            throw new IllegalArgumentException("Sprint introuvable: " + sprintId + " (projet " + projetId + ")");
+        }
+
+        Tache t = new Tache(tacheId, titre, description, statut, assigneA);
+        tacheImpl.ajouterTache(projetId, sprintId, t);
+        vue.afficherTache(t);
     }
 
+    /**
+     * Affiche une tâche précise identifiée par son ID dans un sprint et un projet.
+     * La vue prend en charge le cas où la tâche est null, et affichera
+     * un message approprié si la tâche n’existe pas.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche
+     */
+    @Override
     public void afficherTache(String projetId, String sprintId, String tacheId) {
-        try {
-            Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
-            if (t != null) {
-                vue.afficherTache(t);
-            } else {
-                System.out.print(" Tâche introuvable : " + tacheId + "\n");
-            }
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de l'affichage de la tâche : " + e.getMessage() + "\n");
-        }
+        Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
+        vue.afficherTache(t);
     }
 
+    /**
+     * Affiche toutes les tâches d’un sprint d’un projet donné.
+     * La récupération des tâches est effectuée via tacheImpl, et
+     * l’affichage est confié à la vue.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     */
+    @Override
     public void afficherTaches(String projetId, String sprintId) {
-        try {
-            List<Tache> taches = tacheImpl.getTachesParSprint(projetId, sprintId);
-            System.out.print("=== Tâches du sprint " + sprintId + " (projet " + projetId + ") ===\n");
-            vue.afficherTaches(taches);
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de l'affichage des tâches : " + e.getMessage() + "\n");
-        }
+        vue.afficherTaches(tacheImpl.getTachesParSprint(projetId, sprintId));
     }
 
+    /**
+     * Assigne une tâche à un utilisateur existant et l’affiche.
+     * Cette méthode vérifie que l’utilisateur existe via {@code utilisateurImpl}.
+     * Si l’utilisateur est introuvable, une exception est levée. Sinon, la tâche
+     * est mise à jour et réaffichée.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche à assigner
+     * @param utilisateurNom nom de l’utilisateur auquel assigner la tâche
+     * @throws IllegalArgumentException si l’utilisateur est introuvable
+     */
+    @Override
     public void assignerTache(String projetId, String sprintId, String tacheId, String utilisateurNom) {
-        try {
-            tacheImpl.assignerTache(projetId, sprintId, tacheId, utilisateurNom);
-            System.out.print(" Tâche " + tacheId + " assignée à " + utilisateurNom + " avec succès !\n");
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de l'assignation : " + e.getMessage() + "\n");
+        Utilisateur u = utilisateurImpl.getUtilisateur(utilisateurNom);
+        if (u == null) {
+            // L'utilisateur n'existe pas encore : on le crée avec un rôle par défaut
+            try {
+                this.ajouterUtilisateur(utilisateurNom, "Membre");
+            } catch (IllegalArgumentException e) {
+                // Si une autre thread l'a créé entre-temps, on ignore
+            }
+            u = utilisateurImpl.getUtilisateur(utilisateurNom);
+            if (u == null) {
+                throw new IllegalStateException("Impossible de créer l'utilisateur: " + utilisateurNom);
+            }
         }
+
+        // Maintenant, on peut assigner la tâche
+        tacheImpl.assignerTache(projetId, sprintId, tacheId, utilisateurNom);
+        vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
     }
 
+
+    /**
+     * Modifie le statut d’une tâche existante et met à jour son affichage.
+     * La modification est déléguée à tacheImpl, qui effectue le changement
+     * du statut. Ensuite, la tâche mise à jour est récupérée et affichée via la vue.
+     * Si la tâche est introuvable, tacheImpl lèvera une IllegalArgumentException.
+     * @param projetId identifiant du projet
+     * @param sprintId identifiant du sprint
+     * @param tacheId identifiant de la tâche dont le statut doit être modifié
+     * @param nouveauStatut nouveau statut à appliquer (ex. "À faire", "En cours", "Terminée")
+     * @throws IllegalArgumentException si la tâche n’existe pas
+     */
+    @Override
     public void modifierStatutTache(String projetId, String sprintId, String tacheId, String nouveauStatut) {
-        try {
-            tacheImpl.changerStatut(projetId, sprintId, tacheId, nouveauStatut);
-            System.out.print(" Statut de la tâche " + tacheId + " modifié vers '" + nouveauStatut + "' !\n");
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de la modification du statut : " + e.getMessage() + "\n");
-        }
+        tacheImpl.changerStatut(projetId, sprintId, tacheId, nouveauStatut);
+        vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
     }
 
+
+    @Override
     public void supprimerTache(String projetId, String sprintId, String tacheId) {
-        try {
-            // Vérifier que la tâche existe avant de la supprimer
-            Tache t = tacheImpl.getTache(projetId, sprintId, tacheId);
-            if (t == null) {
-                System.out.print(" Tâche introuvable : " + tacheId + "\n");
-                return;
+        tacheImpl.supprimerTache(projetId, sprintId, tacheId);
+        // Après suppression, on ré-affiche la liste des tâches du sprint pour feedback
+        vue.afficherTaches(tacheImpl.getTachesParSprint(projetId, sprintId));
+    }
+
+    /* ==========
+       Utilisateurs
+       ========== */
+
+    @Override
+    public void ajouterUtilisateur(String nom, String role) {
+        boolean ajoute = utilisateurImpl.ajouterUtilisateur(new Utilisateur(nom, role));
+        if (!ajoute) {
+            // à toi de voir : lever une exception, ou juste ré-afficher l'utilisateur existant
+            throw new IllegalArgumentException("Un utilisateur avec ce nom existe déjà: " + nom);
+        }
+        vue.afficherUtilisateur(utilisateurImpl.getUtilisateur(nom));
+    }
+
+    @Override
+    public void afficherUtilisateur(String nom) {
+        vue.afficherUtilisateur(utilisateurImpl.getUtilisateur(nom));
+    }
+
+    @Override
+    public void afficherUtilisateurs() {
+        // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la Vue, utilise-la.
+        // Ici on affiche un par un (au besoin, ajoute une méthode dédiée dans la Vue).
+        List<Utilisateur> users = utilisateurImpl.getUtilisateurs();
+        if (users == null || users.isEmpty()) {
+            vue.afficherUtilisateur(null);
+            return;
+        }
+        for (Utilisateur u : users) {
+            vue.afficherUtilisateur(u);
+        }
+    }
+
+    /* ==========
+       Utilitaires / Menu / Statistiques
+       ========== */
+
+    @Override
+    public void afficherMenu() {
+        vue.afficherMenu();
+    }
+
+    @Override
+    public void afficherStatistiques(String projetId) {
+        Projet p = projetImpl.getProjet(projetId);
+        if (p == null) {
+            throw new IllegalArgumentException("Projet introuvable: " + projetId);
+        }
+
+        List<Sprint> sprints = sprintImpl.getSprintsParProjet(projetId);
+        int nbSprints = sprints.size();
+
+        // Compter les tâches totales & par statut
+        int totalTaches = 0;
+        Map<String, Integer> parStatut = new LinkedHashMap<>();
+        for (Sprint s : sprints) {
+            List<Tache> taches = tacheImpl.getTachesParSprint(projetId, s.getId());
+            totalTaches += taches.size();
+            for (Tache t : taches) {
+                String statut = t.getStatut() == null ? "(sans statut)" : t.getStatut();
+                parStatut.merge(statut, 1, Integer::sum);
             }
-
-            tacheImpl.supprimerTache(projetId, sprintId, tacheId);
-            System.out.print(" Tâche " + tacheId + " supprimée avec succès !\n");
-        } catch (Exception e) {
-            System.out.print(" Erreur lors de la suppression : " + e.getMessage() + "\n");
         }
-    }
 
-@Override
- public void ajouterUtilisateur(String nom, String role) {
-    try {
-        // 1 Créer un nouvel utilisateur avec le nom et le rôle
-        Utilisateur utilisateur = new Utilisateur(nom, role);
-        
-        // 2 Ajouter l'utilisateur via la classe UtilisateurImpl
-        utilisateurImpl.ajouterUtilisateur(utilisateur);
-        
-        // 3️ Message de confirmation
-        System.out.println("Utilisateur '" + nom + "' ajouté avec succès !");
-    } catch (IllegalArgumentException e) {
-        System.out.println("Erreur : " + e.getMessage());
-    } catch (Exception e) {
-        System.out.println("Erreur inattendue lors de l'ajout de l'utilisateur : " + e.getMessage());
+        // On affiche via la Vue : comme on n’a pas de méthode dédiée,
+        vue.afficherStatistiques( p, nbSprints, totalTaches, parStatut );
     }
- }
-
-@Override
- public void afficherUtilisateur(String nom) {
-    try {
-        // 1 Récupérer l'utilisateur par son nom
-        Utilisateur utilisateur = utilisateurImpl.getUtilisateur(nom);
-        
-        // 2️ Vérifier s'il existe
-        if (utilisateur != null) {
-            vue.afficherUtilisateur(utilisateur);
-        } else {
-            System.out.println("Aucun utilisateur trouvé avec le nom : " + nom);
-        }
-    } catch (Exception e) {
-        System.out.println("Erreur lors de l'affichage de l'utilisateur : " + e.getMessage());
-    }
- }
-
-@Override
- public void afficherUtilisateurs() {
-    try {
-        // 1️ Récupérer tous les utilisateurs
-        List<Utilisateur> utilisateurs = utilisateurImpl.getUtilisateurs();
-        
-        // 2️ Vérifier si la liste est vide
-        if (utilisateurs.isEmpty()) {
-            System.out.println("Aucun utilisateur disponible.");
-        } else {
-            System.out.println("Liste des utilisateurs :");
-            for (Utilisateur u : utilisateurs) {
-                vue.afficherUtilisateur(u);
-            }
-        }
-    } catch (Exception e) {
-        System.out.println("Erreur lors de l'affichage des utilisateurs : " + e.getMessage());
-    }
- }
-
 }

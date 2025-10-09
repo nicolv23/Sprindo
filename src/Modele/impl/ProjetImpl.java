@@ -4,41 +4,72 @@ import Modele.Projet;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implémentation de la gestion des projets dans l’application.
+ * Cette classe permet d’ajouter, de rechercher et de lister les projets,
+ * avec vérification des doublons basée sur l’identifiant (insensible à la casse).
+ */
+
 public class ProjetImpl {
-  //Liste pour stocker les projets
-  private List<Projet> projets;
 
-  // Constructeur : initialise la liste vide
-  public ProjetImpl() {
-    projets = new ArrayList<>();
-  }
+  /**
+   * Liste interne contenant tous les projets ajoutés.
+   *
+   * Cette liste est initialisée vide et ne doit pas être manipulée directement
+   * depuis l'extérieur de la classe.
+   *
+   */
+  private List<Projet> projets = new ArrayList<>();
 
-  // Ajouter un projet (vérifie qu'il n'est pas null et que l'id est unique)
+  /**
+   * Ajoute un projet à la liste après avoir validé ses informations.
+   *
+   * @param p le projet à ajouter
+   * @throws IllegalArgumentException si le projet est nul, si son identifiant est vide
+   *                                  ou s'il existe déjà un projet avec le même identifiant
+   */
   public void ajouterProjet(Projet p) {
-    if (p == null || p.getId() == null) {
-      throw new IllegalArgumentException("Projet ou id null");
+    if (p == null) {
+      throw new IllegalArgumentException("Le projet ne peut pas être nul");
     }
-    // Vérifie si un projet avec le même id existe déjà
-    for (Projet pr : projets) {
-      if (pr.getId().equals(p.getId())) {
-        throw new IllegalArgumentException("Id déjà utilisé");
+    if (p.getId() == null || p.getId().trim().isEmpty()) {
+      throw new IllegalArgumentException("L'identifiant du projet ne peut pas être nul ou vide");
+    }
+
+    // Vérification de l'unicité (insensible à la casse si tu veux)
+    for (Projet existant : projets) {
+      if (existant.getId().equalsIgnoreCase(p.getId())) {
+        throw new IllegalArgumentException("Un projet avec cet identifiant existe déjà");
       }
     }
+
     projets.add(p);
   }
 
-  // Récupérer un projet par son id
+  /**
+   * Recherche et retourne un projet en fonction de son identifiant.
+   *
+   * @param id l'identifiant du projet recherché
+   * @return le projet correspondant, ou {@code null} si aucun projet ne correspond
+   */
   public Projet getProjet(String id) {
+    if (id == null) return null;
     for (Projet p : projets) {
-      if (p.getId().equals(id)) {
+      if (id.equalsIgnoreCase(p.getId())) {
         return p;
       }
     }
-    return null; // si aucun projet trouvé
+    return null;
   }
 
-  // Récupérer tous les projets
+  /**
+   * Retourne une copie de la liste de tous les projets.
+   *
+   * La copie défensive empêche les modifications externes de la liste interne.
+   *
+   * @return une nouvelle liste contenant tous les projets
+   */
   public List<Projet> getProjets() {
-    return projets;
+    return new ArrayList<>(projets); // copie défensive
   }
 }
