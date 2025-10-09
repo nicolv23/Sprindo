@@ -1,0 +1,374 @@
+# Récits Utilisateurs Complétés
+
+## Iteration-01 : Création de la structure du projet selon le modèle MVC
+Le récit utilisateur est considéré comme terminé lorsque :
+- Les dossiers principaux `Modele`, `Vue` et `Controleur` ont été créés à l'intérieur du projet.
+- Chaque package contient au moins une classe ou interface correspondant à son rôle 
+- (Exemple : `Projet`, `Sprint` dans `Modele`, `SprindoVue` dans `Vue` et `SprindoController` dans `Controleur`).
+- Les conventions de nommage Java sont respectées pour les classes, interfaces et packages.
+- Le projet peut être compilé sans erreur avec cette structure de packages.
+- La structure du projet a été intégrée à la branche principale de l’application.
+- La structure a été vérifiée manuellement et répond à tous les critères d’acceptation.
+- La mise en place a été évaluée par les pairs et approuvée.
+- La documentation expliquant la structure et le rôle de chaque package a été ajoutée.
+
+---
+
+## Itération-18 : Création du modèle Projet.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe Projet a été écrit avec les attributs id, nom, description.
+- Tous les getters, setters et un constructeur complet ont été implémentés.
+- La méthode toString() affiche toutes les informations du projet de façon claire.
+- L’unicité de l’identifiant est garantie au niveau de la création de l’objet.
+- Le code compile sans erreur et passe les tests unitaires (constructeur, getters/setters, toString).
+- La fonctionnalité a été intégrée à la branche principale du projet.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d’acceptation.
+- Le code a été relu, évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-2 : Implémentation de ProjetImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe ProjetImpl a été créée dans le package Modele.impl.
+- Les méthodes ajouterProjet(Projet p), getProjet(String projetId) et getProjets() ont été implémentées.
+- Chaque méthode a été testée avec des cas normaux et des cas d’erreur (ID déjà existant, projet null, etc.).
+- Les validations sont effectuées : projet non null, id non null, unicité respectée.
+- Les tests unitaires couvrent les scénarios d’ajout, de récupération et de liste des projets.
+- Le code compile sans erreur et la couverture de test est satisfaisante.
+- La fonctionnalité a été intégrée à la branche principale.
+- La fonctionnalité a été testée manuellement et répond aux critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
+## Itération-4 : Ajouter un projet
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’ajouter un projet via saisie utilisateur a été écrit.
+- Les champs obligatoires (id, nom, description) sont validés.
+- Si l’id existe déjà, un message d’erreur s’affiche.
+- Si le nom ou la description sont vides, un message d’erreur s’affiche.
+- Le projet est correctement enregistré dans la liste après validation.
+- Après ajout, le projet apparaît immédiatement dans la liste des projets.
+- Tous les tests unitaires (cas normal, ID existant, champs manquants) ont été créés et réussis.
+- La fonctionnalité a été testée manuellement et intégrée à la branche principale.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
+## Itération-5 : Afficher les projets
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’afficher tous les projets a été écrit.
+- Chaque projet affiche au minimum : id, nom, description.
+- Si aucun projet n’existe, un message clair est affiché.
+- La méthode afficherProjet(String id) permet d’afficher un projet individuel.
+- Tous les tests unitaires (liste vide, liste remplie, projet inexistant) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale.
+- Le code a été testé manuellement et répond aux critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés.
+
+---
+
+## Iteration-22 : Développement de la classe SprindoVue
+Le récit utilisateur est considéré comme terminé lorsque :
+- L’interface `SprindoVue` a été créée avec toutes les méthodes nécessaires pour l’affichage :
+    - `void afficherMenu()`
+    - `void afficherProjet(Projet projet)` / `void afficherProjets(List<Projet> projets)`
+    - `void afficherSprint(Sprint sprint)` / `void afficherSprints(List<Sprint> sprints)`
+    - `void afficherTache(Tache tache)` / `void afficherTaches(List<Tache> taches)`
+    - `void afficherUtilisateur(Utilisateur utilisateur)`
+- La classe `SprindoVueImpl` implémente correctement l’interface `SprindoVue`.
+- Toutes les méthodes d’affichage présentent les informations de manière claire et lisible dans la console.
+- La Vue ne contient aucune logique métier, uniquement l’affichage des informations.
+- La classe et l’interface peuvent être utilisées par le contrôleur (`SprindoControllerImpl`) pour l’affichage des données.
+- Le code compile sans erreur et a été intégré à la branche principale de l’application.
+- Les fonctionnalités ont été testées manuellement pour s’assurer que les informations s’affichent correctement.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 19 : Création du modèle Sprint.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe `Sprint` est écrit avec les attributs : `id`, `numero`, `objectif`, `dateDebut`, `dateFin`.
+- Tous les getters et setters pour chaque attribut sont implémentés.
+- Un constructeur complet est disponible pour initialiser tous les attributs.
+- La méthode `toString()` affiche toutes les informations du sprint de manière lisible.
+- Le code compile sans erreur et passe les tests unitaires (`constructeur`, `getters/setters`, `toString`).
+- La classe `Sprint` est intégrée à la branche principale de l’application.
+- La fonctionnalité a été testée manuellement pour vérifier l’affichage et l’intégrité des données.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 15 : Implémentation de SprintImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe `SprintImpl` est créée dans le package `Modele.impl`.
+- Les méthodes suivantes sont implémentées correctement :
+    - `ajouterSprint(String projetId, Sprint s)` : ajoute un sprint à un projet donné.
+    - `getSprint(String projetId, String sprintId)` : récupère un sprint spécifique.
+    - `getSprintsParProjet(String projetId)` : retourne la liste de tous les sprints d’un projet.
+- Les entrées sont vérifiées pour garantir que `projetId` et `Sprint` ne sont pas nuls lors de l’ajout d’un sprint.
+- Les méthodes gèrent correctement les cas où un projet n’existe pas ou n’a pas de sprints.
+- La classe peut être utilisée par le contrôleur (`SprindoControllerImpl`) pour manipuler les sprints.
+- Le code compile sans erreur et passe les tests unitaires pour toutes les méthodes.
+- Le code a été intégré à la branche principale de l’application.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 29 : Documenter le fichier Équipe.md (Rôles, membres et charte de l'équipe)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `Équipe.md` existe à la racine du projet.
+- Le fichier contient la liste des membres de l’équipe avec leur rôle (ex. : `développeur`, `scrum master`, etc.).
+- La charte de l’équipe est clairement décrite, incluant les bonnes pratiques et les règles de collaboration.
+- Le contenu est structuré avec des titres et sous-titres pour faciliter la lecture.
+- Les informations sont lisibles et compréhensibles par tous les membres du projet.
+- Le fichier a été validé par les membres de l’équipe et répond aux critères d’acceptation.
+- La documentation peut être utilisée comme référence par tous les membres du projet.
+
+---
+
+## Itération 11 : Développer le programme principal (menu interactif)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le menu principal est affiché à l’exécution de l’application (`Main.java`).
+- Toutes les options spécifiées dans les critères d’acceptation sont présentes et fonctionnelles :
+  - Ajouter un projet
+  - Afficher la liste des projets
+  - Ajouter un sprint à un projet
+  - Afficher les sprints d’un projet
+  - Ajouter une tâche à un sprint
+  - Afficher les tâches d’un sprint
+  - Assigner une tâche à un utilisateur
+  - Modifier le statut d’une tâche
+  - Supprimer une tâche
+  - Quitter l’application
+- La saisie utilisateur est correctement gérée avec validation et gestion des erreurs.
+- Les choix du menu déclenchent les appels appropriés vers le contrôleur (`SprindoControllerImpl`).
+- Les boucles et conditions (switch/case) fonctionnent correctement et permettent de répéter le menu jusqu’à ce que l’utilisateur quitte.
+- Le code compile sans erreur.
+- Le comportement a été testé manuellement pour chaque option.
+- Le code est lisible, respecte les conventions de nommage et la structure du projet.
+- La documentation ou les commentaires nécessaires pour comprendre le menu sont ajoutés dans le code.
+
+---
+
+## Itération 6 : Ajouter un sprint à un projet
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe `SprintImpl` contient la méthode `ajouterSprint(String projetId, Sprint s)`.
+- La méthode vérifie que `projetId` et le `Sprint` ne sont pas nuls avant l’ajout.
+- Si le projet n’existe pas, une nouvelle liste de sprints est créée automatiquement.
+- Le sprint est ajouté correctement à la liste du projet.
+- La fonctionnalité a été testée pour différents cas (`projet existant`, `projet inexistant`, `entrée invalide`).
+- Le code compile sans erreur et passe tous les tests unitaires.
+- La fonctionnalité est intégrée dans la branche principale et testée manuellement via le `contrôleur`.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 7 : Afficher les sprints d'un projet
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe `SprintImpl` contient la méthode `getSprintsParProjet(String projetId)`.
+- La méthode retourne correctement tous les sprints associés au projet spécifié.
+- Si le projet n’existe pas ou ne contient aucun sprint, une liste vide est retournée ou un message approprié est affiché.
+- La méthode est utilisée par le contrôleur (`SprindoControllerImpl`) pour l’affichage via la vue (`SprindoVueImpl`).
+- Les sprints sont affichés de manière lisible avec toutes les informations principales (`id`, `numéro`, `objectif`, `dates`).
+- Le code compile sans erreur et passe tous les tests unitaires.
+- La fonctionnalité a été testée manuellement et validée dans le menu interactif.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 14 : Quitter l'application
+Le récit utilisateur est considéré comme terminé lorsque :
+- L’option de menu `"Quitter"` ferme correctement l’application.
+- Toutes les ressources (`scanners`, `flux`) sont fermées ou libérées.
+- Aucune action ou processus ne reste actif après la fermeture.
+- En cas d’erreur lors de la fermeture, un message explicite est affiché à l’utilisateur.
+- Le code compile sans erreur et a été testé manuellement.
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération 36 : Faire la documentation du fichier Style.md (Guide de style de codage)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `Style.md` est présent à la racine du projet.
+- Le fichier contient les sections suivantes clairement structurées :
+    - Indentation et gestion des espaces
+    - Conventions de nommage (`classes`, `méthodes`, `variables`, `constantes`)
+    - Organisation des classes
+    - Règles de documentation `JavaDo`c
+    - Bonnes pratiques générales (noms explicites, lignes limitées à 100 caractères, etc.)
+- Le contenu est clair, lisible et cohérent avec les autres fichiers `Markdown` du projet.
+- Le fichier peut être utilisé comme référence par tous les membres de l’équipe technique.
+- Le document a été relu et validé par l’équipe pour cohérence et clarté.
+
+---
+
+## Itération 37 : Compléter le rapport de synthèse en intégrant les captures d’écran des fonctionnalités
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le rapport de synthèse contient toutes les sections obligatoires : informations générales, objectifs du sprint, captures d’écran avec descriptions et conclusion.
+- Chaque fonctionnalité implémentée (ajout projet, affichage projets, ajout sprint, affichage sprints, ajout tâche, affichage tâches, assignation, modification de statut, suppression de tâche, quitter l’application) est illustrée par au moins une capture d’écran.
+- Chaque capture d’écran est accompagnée d’une description expliquant ce que fait la fonctionnalité.
+- Les captures d’écran sont lisibles et correctement intégrées dans le rapport.
+- Le rapport est structuré et cohérent avec le reste de la documentation du projet.
+- Le rapport a été validé par l’équipe et relu pour correction des fautes et cohérence des descriptions.
+- Le rapport de synthèse est converti en PDF et prêt à être compressé avec le code source pour dépôt sur Moodle.
+
+---
+
+## Iteration-20 : Création du modèle Tache.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe Tache a été écrit avec les attributs id, titre, description, statut, assigneA.
+- Tous les getters, setters et le constructeur complet sont implémentés.
+- La méthode toString() affiche toutes les informations de la tâche.
+- Le code compile sans erreur et passe les tests unitaires (constructeur, getters/setters, toString).
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Iteration-16 : Implémentation de TacheImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe TacheImpl a été écrit avec les méthodes ajouterTache, getTache, getTachesParSprint, assignerTache, changerStatut, supprimerTache.
+- Chaque méthode a été testée avec un cas normal et un cas d’erreur.
+- Les tests unitaires couvrent les cas d’ajout, de suppression, de modification et d’assignation.
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d’acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Iteration-8 : Ajouter une tâche à un sprint
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’ajouter une tâche à un sprint a été écrit.
+- Les champs obligatoires (id, titre, description, statut initial) sont validés.
+- Si l’id existe déjà dans le sprint, un message d’erreur est affiché.
+- La tâche est correctement enregistrée et rattachée au sprint choisi.
+- Après ajout, la tâche apparaît dans la liste des tâches du sprint.
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- Tous les tests unitaires (cas normal, id existant, champs manquants) ont été créés et réussis.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Iteration-9 : Afficher les tâches d’un sprint
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d’afficher la liste des tâches d’un sprint a été écrit.
+- Les informations affichées pour chaque tâche sont : id, titre, description, statut, assigné.
+- Si le sprint n’a aucune tâche, le message « Aucune tâche trouvée » est affiché.
+- Si l’ID du projet ou du sprint est invalide, un message d’erreur s’affiche.
+- Tous les tests unitaires (sprint avec tâches, sprint vide, id invalide) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Iteration-12 Modifier le statut d’une tâche
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant de modifier le statut d’une tâche a été écrit.
+- Le statut ne peut prendre que les valeurs TODO, EN_COURS, TERMINE.
+- Si l’ID de la tâche n’existe pas, un message d’erreur s’affiche.
+- Si une valeur vide ou invalide est fournie, un message d’erreur s’affiche.
+- Le changement de statut est immédiatement visible dans l’affichage de la liste des tâches.
+- Tous les tests unitaires (changement valide, tâche inexistante, statut invalide) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l’application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-21 : Création du modèle Utilisateur.java
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code de la classe Utilisateur a été écrit avec les attributs nom et rôle.
+- Tous les getters et setters pour chaque attribut sont implémentés.
+- Un constructeur complet est disponible pour initialiser tous les attributs.
+- La méthode toString() affiche toutes les informations de l'utilisateur de manière lisible.
+- Le code compile sans erreur et passe les tests unitaires (constructeur, getters/setters, toString).
+- La classe Utilisateur est intégrée à la branche principale de l'application.
+- La fonctionnalité a été testée manuellement pour vérifier l'affichage et l'intégrité des données.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-17 : Implémentation de UtilisateurImpl
+Le récit utilisateur est considéré comme terminé lorsque :
+- La classe UtilisateurImpl est créée dans le package Modele.impl.
+- Les méthodes suivantes sont implémentées correctement :
+- ajouterUtilisateur(Utilisateur u) : ajoute un utilisateur s'il n'existe pas déjà.
+- getUtilisateur(String nom) : récupère un utilisateur spécifique.
+- getUtilisateurs() : retourne la liste de tous les utilisateurs.
+- Les entrées sont vérifiées pour garantir qu'un utilisateur avec le même nom n'est pas ajouté deux fois.
+- Les méthodes gèrent correctement les cas où un utilisateur n'existe pas.
+- La classe peut être utilisée par le contrôleur (SprindoControllerImpl) pour manipuler les utilisateurs.
+- Le code compile sans erreur et passe les tests unitaires pour toutes les méthodes.
+- Le code a été intégré à la branche principale de l'application.
+- La fonctionnalité a été testée manuellement et répond à tous les critères d'acceptation.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-10 : Assigner une tâche à un utilisateur
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant d'assigner une tâche à un utilisateur a été écrit.
+- La méthode vérifie que l'utilisateur existe avant l'assignation.
+- La méthode vérifie que la tâche existe avant l'assignation.
+- Si l'utilisateur n'existe pas, un message d'erreur approprié est affiché.
+- Si la tâche n'existe pas, un message d'erreur approprié est affiché.
+- L'assignation est correctement enregistrée et visible lors de l'affichage de la tâche.
+- Tous les tests unitaires (assignation valide, utilisateur inexistant, tâche inexistante) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l'application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-13 : Supprimer une tâche
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le code permettant de supprimer une tâche d'un sprint a été écrit.
+- La méthode vérifie que la tâche existe avant la suppression.
+- Si la tâche n'existe pas, un message d'erreur approprié est affiché.
+- La suppression est confirmée par un message de succès.
+- Après suppression, la tâche n'apparaît plus dans la liste des tâches du sprint.
+- La suppression est définitive et irréversible.
+- Tous les tests unitaires (suppression valide, tâche inexistante) ont été créés et réussis.
+- La fonctionnalité a été intégrée à la branche principale de l'application.
+- Le code a été évalué par les pairs et approuvé.
+- La documentation et les commentaires nécessaires ont été ajoutés au code.
+
+---
+
+## Itération-24 : Documenter le fichier DoR.md (Definition of Ready)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `DoR.md` est créé à la racine du projet avec tous les récits utilisateurs des itérations 1 à 37.
+- Chaque récit utilisateur documenté contient les sections : `Description`, `Critères d'acceptation`, `Priorité et Points d'histoire`.
+- La structure du document est claire avec des titres et sections organisés de manière cohérente.
+- Le contenu est vérifié et sans erreur de syntaxe Markdown.
+- Toutes les informations des récits utilisateurs sont exactes et à jour.
+- Le fichier est commit et push dans le dépôt principal du projet.
+- La documentation a été relue et validée par au moins un autre membre de l'équipe.
+- Le fichier peut être consulté et utilisé comme référence par tous les membres de l'équipe.
+
+---
+
+## Itération-25 : Documenter le fichier DoD.md (Definition of Done)
+Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier `DoD.md` est créé à la racine du projet avec la Definition of Done standard.
+- Les DoD spécifiques pour au moins 5 itérations clés sont documentés.
+- Tous les critères de validation sont spécifiques, mesurables et testables.
+- Le fichier est commit et push dans le dépôt principal du projet.
+- La documentation a été relue et validée par au moins un autre membre de l'équipe.
+- Le fichier peut être consulté et utilisé comme référence pour les validations futures.
