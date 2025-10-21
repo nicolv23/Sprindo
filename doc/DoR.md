@@ -1,4 +1,4 @@
-# Récits Utilisateurs
+# Récits Utilisateurs (Sprint #1)
 
 ## Itération-01 : Créer la structure du projet selon le modèle MVC
 
@@ -536,6 +536,7 @@ afin de maintenir la liste des tâches à jour et supprimer les entrées obsolè
 ---
 
 ## Itération-24 : Faire la documentation du fichier DoR.md (Definition of Ready)
+
 ### Description
 En tant que développeur,
 je veux documenter le fichier  avec la Definition of Ready,
@@ -556,6 +557,7 @@ afin de garantir que chaque récit utilisateur est suffisamment défini et peut 
 ---
 
 ## Itération-25 : Faire la documentation du fichier DoD.md (Definition of Done)
+
 ## Description
 En tant que développeur,
 je veux documenter le fichier DoD.md avec la Definition of Done,
@@ -570,5 +572,99 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 - Le fichier peut être utilisé comme référence par tous les membres de l'équipe.
 
 **Priorité** : Moyenne
+
+**Story Points** : 3
+
+------
+
+# Récits Utilisateurs (Sprint #2)
+
+## Itération-38 : Création du fichier pom.xml
+
+## Description
+En tant que développeur, je veux créer un fichier pom.xml correctement configuré à la racine du projet 
+afin d’automatiser la construction du projet avec Maven et d’intégrer 
+les outils de qualité logicielle requis pour Sprindo.
+
+## Critères d'acceptation
+Le fichier pom.xml est présent à la racine du projet sprindo/.
+
+Le fichier contient les balises essentielles : groupId, artifactId, version, packaging.
+
+Les dépendances suivantes sont ajoutées :
+- JUnit 4 pour les tests unitaires
+- Checkstyle avec le profil Google
+- JaCoCo pour la couverture de code
+
+Les plugins Maven nécessaires sont configurés :
+- maven-compiler-plugin pour la compilation
+- checkstyle-maven-plugin pour l’analyse statique
+- jacoco-maven-plugin pour la couverture de code
+
+La structure du projet respecte le modèle Maven standard :
+- `src/main/java/ca/uqam/sprindo/`
+- `src/test/java/ca/uqam/sprindo/`
+
+Les commandes suivantes s’exécutent sans erreur :
+- mvn clean compile
+- mvn test
+- mvn checkstyle:checkstyle
+- mvn jacoco:report
+
+Le fichier pom.xml est documenté dans `doc/build.md` avec les instructions de compilation et d’exécution.
+
+**Priorité** : Medium  
+
+**Story Points** : 5
+
+---
+
+## Itération-39 : Configuration de la structure du projet avec Maven
+
+## Description
+En tant que développeur, je veux configurer la structure standard du projet avec Maven 
+afin de garantir la compatibilité avec les outils de build, 
+de test et d’analyse de qualité utilisés dans Sprindo.
+
+## Critères d'acceptation
+La structure du projet respecte l’arborescence Maven attendue :
+
+- `src/main/java/ca/uqam/sprindo/`
+  - contient les sous-packages `modele/`, `vue/`, `controleur/`, ainsi que le fichier `Main.java`
+- `src/test/java/ca/uqam/sprindo/`
+  - contient les classes de test telles que `ProjetImplTest.java`, `SprintImplTest.java`, etc.
+- Le fichier `pom.xml` est présent à la racine du projet.
+- Le projet peut être compilé avec la commande: mvn clean compile.
+- Les packages Java sont correctement nommés selon la convention `ca.uqam.sprindo`.
+- Le projet est compatible avec les outils Maven suivants :
+  - JUnit 4 pour les tests
+  - Checkstyle (profil Google)
+  - JaCoCo pour la couverture de code
+- La structure est documentée dans le fichier `doc/build.md`.
+
+**Priorité** : High  
+
+**Story Points** : 8
+
+---
+
+## Itération-40 : Documentation du fichier build.md
+
+## Description
+En tant que développeur,  
+je veux documenter le fichier `build.md` dans le dossier `/doc/`,  
+afin d’expliquer la configuration Maven du projet et faciliter la compilation, l’exécution et l’analyse de qualité du code dans Sprindo.
+
+## Critères d'acceptation
+- Le fichier `build.md` est présent dans le dossier `doc/` du projet.
+- Le fichier contient une description claire de l’outil de build utilisé (Maven).
+- La structure du projet est décrite conformément à l’arborescence Maven et à l’architecture MVC.
+- Les instructions suivantes sont incluses et testées comme mvn clean compile, mvn test, etc..
+- Les emplacements des rapports générés (Checkstyle, JaCoCo) sont précisés.
+- L’intégration des plugins Maven (`compiler`, `checkstyle`, `jacoco`) est expliquée.
+- Le contenu est structuré, rédigé en français et compréhensible par tous les membres de l’équipe.
+- Le fichier est mis à jour en fonction des évolutions du projet durant le sprint.
+
+**Priorité** : Low  
 
 **Story Points** : 3
