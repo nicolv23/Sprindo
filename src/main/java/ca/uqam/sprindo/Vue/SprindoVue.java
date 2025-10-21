@@ -1,9 +1,9 @@
-package Vue;
+package main.java.ca.uqam.sprindo.Vue;
 
-import Modele.Projet;
-import Modele.Sprint;
-import Modele.Tache;
-import Modele.Utilisateur;
+import main.java.ca.uqam.sprindo.Modele.Projet;
+import main.java.ca.uqam.sprindo.Modele.Sprint;
+import main.java.ca.uqam.sprindo.Modele.Tache;
+import main.java.ca.uqam.sprindo.Modele.Utilisateur;
 
 import java.util.List;
 import java.util.Map;

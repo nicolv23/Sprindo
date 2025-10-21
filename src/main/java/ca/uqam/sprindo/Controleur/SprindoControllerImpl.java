@@ -1,22 +1,21 @@
-package Controleur;
+package main.java.ca.uqam.sprindo.Controleur;
 
-import Modele.Projet;
-import Modele.Sprint;
-import Modele.Tache;
-import Modele.Utilisateur;
-import Modele.impl.ProjetImpl;
-import Modele.impl.SprintImpl;
-import Modele.impl.TacheImpl;
-import Modele.impl.UtilisateurImpl;
-import Vue.SprindoVue;
+import main.java.ca.uqam.sprindo.Modele.Projet;
+import main.java.ca.uqam.sprindo.Modele.Sprint;
+import main.java.ca.uqam.sprindo.Modele.Tache;
+import main.java.ca.uqam.sprindo.Modele.Utilisateur;
+import main.java.ca.uqam.sprindo.Modele.impl.ProjetImpl;
+import main.java.ca.uqam.sprindo.Modele.impl.SprintImpl;
+import main.java.ca.uqam.sprindo.Modele.impl.TacheImpl;
+import main.java.ca.uqam.sprindo.Modele.impl.UtilisateurImpl;
+import main.java.ca.uqam.sprindo.Vue.SprindoVue;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
- * Contrôleur central : coordonne Modèle <-> Vue.
- * - Pas d'affichage direct ici (on délègue à la Vue).
+ * Contrôleur central : coordonne Modèle <-> main.java.ca.uqam.sprindo.Vue.
+ * - Pas d'affichage direct ici (on délègue à la main.java.ca.uqam.sprindo.Vue).
  * - Valide l'existence des entités avant opérations.
  */
 public class SprindoControllerImpl implements SprindoController {
@@ -78,7 +77,7 @@ public class SprindoControllerImpl implements SprindoController {
     @Override
     public void afficherProjet(String id) {
         Projet p = projetImpl.getProjet(id);
-        vue.afficherProjet(p); // la Vue gère le cas null
+        vue.afficherProjet(p); // la main.java.ca.uqam.sprindo.Vue gère le cas null
     }
 
     @Override
@@ -275,8 +274,8 @@ public class SprindoControllerImpl implements SprindoController {
 
     @Override
     public void afficherUtilisateurs() {
-        // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la Vue, utilise-la.
-        // Ici on affiche un par un (au besoin, ajoute une méthode dédiée dans la Vue).
+        // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la main.java.ca.uqam.sprindo.Vue, utilise-la.
+        // Ici on affiche un par un (au besoin, ajoute une méthode dédiée dans la main.java.ca.uqam.sprindo.Vue).
         List<Utilisateur> users = utilisateurImpl.getUtilisateurs();
         if (users == null || users.isEmpty()) {
             vue.afficherUtilisateur(null);
@@ -318,7 +317,7 @@ public class SprindoControllerImpl implements SprindoController {
             }
         }
 
-        // On affiche via la Vue : comme on n’a pas de méthode dédiée,
+        // On affiche via la main.java.ca.uqam.sprindo.Vue : comme on n’a pas de méthode dédiée,
         vue.afficherStatistiques( p, nbSprints, totalTaches, parStatut );
     }
 }

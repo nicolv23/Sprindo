@@ -1,6 +1,6 @@
-package Modele.impl;
+package main.java.ca.uqam.sprindo.Modele.impl;
 
-import Modele.Projet;
+import main.java.ca.uqam.sprindo.Modele.Projet;
 import java.util.ArrayList;
 import java.util.List;
 

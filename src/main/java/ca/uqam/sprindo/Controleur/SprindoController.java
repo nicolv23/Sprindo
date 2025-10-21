@@ -1,4 +1,4 @@
-package Controleur;
+package main.java.ca.uqam.sprindo.Controleur;
 
 import java.time.LocalDate;
 
