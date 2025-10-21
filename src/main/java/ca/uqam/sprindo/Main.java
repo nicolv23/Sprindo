@@ -1,7 +1,7 @@
-import main.java.ca.uqam.sprindo.Controleur.SprindoController;
-import main.java.ca.uqam.sprindo.Controleur.SprindoControllerImpl;
-import main.java.ca.uqam.sprindo.Vue.SprindoVue;
-import main.java.ca.uqam.sprindo.Vue.SprindoVueImpl;
+package ca.uqam.sprindo;
+
+import ca.uqam.sprindo.Vue.*;
+import ca.uqam.sprindo.Controleur.*;
 
 import java.time.LocalDate;
 import java.util.Scanner;
