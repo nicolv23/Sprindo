@@ -1,6 +1,6 @@
-package ca.uqam.sprindo.Vue;
+package main.java.ca.uqam.sprindo.Vue;
 
-import ca.uqam.sprindo.Modele.*;
+import main.java.ca.uqam.sprindo.Modele.*;
 
 import java.util.List;
 import java.util.Map;
