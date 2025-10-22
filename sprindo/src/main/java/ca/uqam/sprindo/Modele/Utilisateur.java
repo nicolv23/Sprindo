@@ -1,4 +1,4 @@
-package ca.uqam.sprindo.Modele;
+package main.java.ca.uqam.sprindo.Modele;
 
 /**
  * Représente un utilisateur dans le système de gestion.
@@ -19,7 +19,7 @@ public class Utilisateur {
     /**
      * Construit un nouvel utilisateur avec tous ses attributs.
      * @param nom nom unique de l'utilisateur
-     * @param rôle rôle de l'utilisateur dans le système
+     * @param role rôle de l'utilisateur dans le système
      */
     public Utilisateur(String nom, String role) {
         this.nom = nom;

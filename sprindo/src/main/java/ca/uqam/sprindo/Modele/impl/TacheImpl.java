@@ -1,8 +1,6 @@
-package ca.uqam.sprindo.Modele.impl;
+package main.java.ca.uqam.sprindo.Modele.impl;
 
-import ca.uqam.sprindo.Modele.Projet;
-import ca.uqam.sprindo.Modele.Sprint;
-import ca.uqam.sprindo.Modele.Tache;
+import main.java.ca.uqam.sprindo.Modele.*;
 
 import java.util.List;
 import java.util.ArrayList;

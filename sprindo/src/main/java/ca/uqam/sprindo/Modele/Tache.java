@@ -1,4 +1,4 @@
-package ca.uqam.sprindo.Modele;
+package main.java.ca.uqam.sprindo.Modele;
 
 /**
  * Représente une tâche dans le système de gestion.

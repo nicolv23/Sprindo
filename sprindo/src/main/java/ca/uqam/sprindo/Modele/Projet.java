@@ -1,4 +1,4 @@
-package ca.uqam.sprindo.Modele;
+package main.java.ca.uqam.sprindo.Modele;
 
 /**
  * Représente un projet dans l'application de gestion agile Sprindo.
