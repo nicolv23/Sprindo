@@ -668,3 +668,29 @@ afin d’expliquer la configuration Maven du projet et faciliter la compilation,
 **Priorité** : Low  
 
 **Story Points** : 3
+
+---
+
+## Itération-41   – Installation et configuration du plugin Checkstyle
+
+## Description
+En tant que développeur,
+
+Je veux installer et configurer le plugin Checkstyle avec le profil Google
+
+Afin de garantir le respect des conventions de style et d’améliorer la qualité du code dans le projet Sprindo.
+
+## Critères d'acceptation
+
+- Le plugin Checkstyle est intégré dans le fichier pom.xml.
+- Le profil Google est utilisé comme configuration (`google_checks.xml`).
+- La commande (mvn checkstyle:checkstyle) exécute l’analyse statique sans erreur bloquante.
+- Un rapport HTML est généré dans `target/site/checkstyle.html`.
+- Les violations majeures sont identifiées et corrigées.
+- Les captures d’écran avant/après correction sont incluses dans `doc/qualite.md`.
+- La configuration est documentée dans le fichier `doc/qualite.md`.
+- Le projet reste compatible avec Maven, JUnit 4 et JaCoCo.
+
+**Priorité** : Medium
+
+**Story Points** : 7
