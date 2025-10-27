@@ -15,7 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- JUnit 4 pour les tests unitaires -->
+        <!-- Dépendance JUnit 4 pour les tests unitaires -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
