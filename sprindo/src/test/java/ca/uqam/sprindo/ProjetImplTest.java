@@ -1,7 +1,8 @@
 package ca.uqam.sprindo;
 
-import main.java.ca.uqam.sprindo.Modele.Projet;
-import main.java.ca.uqam.sprindo.Modele.impl.ProjetImpl;
+import ca.uqam.sprindo.Modele.Projet;
+import ca.uqam.sprindo.Modele.impl.ProjetImpl;
+import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -53,6 +54,18 @@ public class ProjetImplTest {
   }
 
   @Test
+  public void testAjouterProjetIdentifiantNull() {
+    // Vérifie qu'une exception est lancée si l'identifiant du projet est null
+    Projet projet = new Projet(null, "Projet C", "Description C");
+    try {
+      projetImpl.ajouterProjet(projet);
+      fail("Une exception devrait être lancée");
+    } catch (IllegalArgumentException e) {
+      // Test réussi si l'exception est lancée
+    }
+  }
+
+  @Test
   public void testAjouterProjetDoublon() {
     Projet projet1 = new Projet("1", "Projet A", "Description A");
     Projet projet2 = new Projet("1", "Projet B", "Description B");
@@ -77,5 +90,44 @@ public class ProjetImplTest {
     Projet projetRetourne = projetImpl.getProjet("1");
     assertNotNull(projetRetourne);
     assertEquals(projet.getId(), projetRetourne.getId());
+  }
+
+  @Test
+  public void testGetProjetInexistant() {
+    // Vérifie qu'aucun projet n'est trouvé avec un id inexistant
+    Projet projetRetourne = projetImpl.getProjet("999");
+    assertNull(projetRetourne);
+  }
+
+  @Test
+  public void testGetProjets() {
+    // Vérifie que la méthode getProjets retourne bien une copie des projets
+    Projet projet1 = new Projet("1", "Projet A", "Description A");
+    Projet projet2 = new Projet("2", "Projet B", "Description B");
+
+    projetImpl.ajouterProjet(projet1);
+    projetImpl.ajouterProjet(projet2);
+
+    // Vérifie que la taille de la liste retournée est correcte
+    assertEquals(2, projetImpl.getProjets().size());
+
+    // Vérifie que les projets sont bien présents dans la liste retournée
+    assertTrue(projetImpl.getProjets().contains(projet1));
+    assertTrue(projetImpl.getProjets().contains(projet2));
+  }
+
+  @Test
+  public void testGetProjetsListeIndependante() {
+    // Vérifie que la méthode getProjets retourne une nouvelle liste indépendante de l'originale
+    Projet projet1 = new Projet("1", "Projet A", "Description A");
+    projetImpl.ajouterProjet(projet1);
+
+    // Récupère la liste des projets
+    List<Projet> projetsRetournes = projetImpl.getProjets();
+    projetsRetournes.remove(0);  // Supprime le projet de la liste retournée
+
+    // Vérifie que le projet original est toujours dans la liste interne de ProjetImpl
+    assertEquals(1, projetImpl.getProjets().size());
+    assertTrue(projetImpl.getProjets().contains(projet1));
   }
 }
