@@ -64,6 +64,12 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- Plugin JXR pour la génération des rapports -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jxr-plugin</artifactId>
+                <version>3.3.0</version>
+            </plugin>
         </plugins>
     </build>
 </project>
