@@ -1,8 +1,8 @@
-package main.java.ca.uqam.sprindo.Controleur;
+package ca.uqam.sprindo.Controleur;
 
-import main.java.ca.uqam.sprindo.Modele.*;
-import main.java.ca.uqam.sprindo.Modele.impl.*;
-import main.java.ca.uqam.sprindo.Vue.*;
+import ca.uqam.sprindo.Modele.*;
+import ca.uqam.sprindo.Modele.impl.*;
+import ca.uqam.sprindo.Vue.*;
 
 import java.time.LocalDate;
 import java.util.*;
