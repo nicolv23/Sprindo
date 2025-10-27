@@ -1,4 +1,4 @@
-package java.ca.uqam.sprindo;
+package ca.uqam.sprindo;
 
 public class ProjetImplTest {
 }
