@@ -1,4 +1,4 @@
-package java.ca.uqam.sprindo;
+package ca.uqam.sprindo;
 
 import main.java.ca.uqam.sprindo.Modele.Projet;
 import main.java.ca.uqam.sprindo.Modele.impl.ProjetImpl;
