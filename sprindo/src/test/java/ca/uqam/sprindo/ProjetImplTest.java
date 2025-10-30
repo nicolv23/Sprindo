@@ -130,4 +130,48 @@ public class ProjetImplTest {
     assertEquals(1, projetImpl.getProjets().size());
     assertTrue(projetImpl.getProjets().contains(projet1));
   }
+
+
+   @Test
+   public void testAjouterProjetIdentifiantInsensibleCasse() {
+      Projet projet1 = new Projet("ABC", "Projet A", "Description A");
+      Projet projet2 = new Projet("abc", "Projet B", "Description B");
+
+      projetImpl.ajouterProjet(projet1);
+
+      try {
+         projetImpl.ajouterProjet(projet2);
+         fail("Une exception devrait être lancée pour doublon insensible à la casse");
+      } catch (IllegalArgumentException e) {
+         assertEquals("Un projet avec cet identifiant existe déjà", e.getMessage());
+      }
+   }
+
+   @Test
+   public void testGetProjetInsensibleCasse() {
+      Projet projet = new Projet("ProjetX", "Nom X", "Desc X");
+      projetImpl.ajouterProjet(projet);
+
+      Projet projetRetourne = projetImpl.getProjet("projetx");
+      assertNotNull(projetRetourne);
+      assertEquals("ProjetX", projetRetourne.getId());
+   }
+
+   @Test
+   public void testGetProjetAvecIdNull() {
+      Projet projetRetourne = projetImpl.getProjet(null);
+      assertNull(projetRetourne);
+   }
+
+   @Test
+   public void testGetProjetsModificationExterneNeModifiePasInterne() {
+      Projet projet = new Projet("1", "Projet A", "Description A");
+      projetImpl.ajouterProjet(projet);
+
+      List<Projet> copie = projetImpl.getProjets();
+      copie.clear(); // tentative de suppression externe
+
+      // La liste interne ne doit pas être affectée
+      assertEquals(1, projetImpl.getProjets().size());
+   }
 }
