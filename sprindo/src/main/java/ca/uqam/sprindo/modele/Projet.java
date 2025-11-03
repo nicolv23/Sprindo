@@ -1,12 +1,12 @@
-package ca.uqam.sprindo.Modele;
+package ca.uqam.sprindo.modele;
 
 /**
- * Représente un projet dans l'application de gestion agile Sprindo.
- * Cette classe modélise les informations essentielles d’un projet,
- * telles que son identifiant unique, son nom et sa description.
+ * Représente un projet dans l'application de gestion agile Sprindo. Cette classe modélise les
+ * informations essentielles d’un projet, telles que son identifiant unique, son nom et sa
+ * description.
  *
- * Elle sert de structure de base pour manipuler les projets
- * dans les différentes fonctionnalités de l’application (ajout, affichage, etc.).
+ * <p>Elle sert de structure de base pour manipuler les projets dans les différentes fonctionnalités
+ * de l’application (ajout, affichage, etc.).
  */
 public class Projet {
   /** Identifiant unique du projet. */
@@ -19,14 +19,13 @@ public class Projet {
   private String description;
 
   /**
-   * Constructeur par défaut.
-   * Permet de créer un projet sans initialiser ses attributs immédiatement.
+   * Constructeur par défaut. Permet de créer un projet sans initialiser ses attributs
+   * immédiatement.
    */
   public Projet() {}
 
   /**
-   * Constructeur complet.
-   * Initialise un projet avec un identifiant, un nom et une description.
+   * Constructeur complet. Initialise un projet avec un identifiant, un nom et une description.
    *
    * @param id identifiant unique du projet
    * @param nom nom du projet
@@ -43,42 +42,54 @@ public class Projet {
    *
    * @return l’identifiant du projet
    */
-  public String getId() { return id; }
+  public String getId() {
+    return id;
+  }
 
   /**
    * Définit l’identifiant unique du projet.
    *
    * @param id nouvel identifiant du projet
    */
-  public void setId(String id) { this.id = id; }
+  public void setId(String id) {
+    this.id = id;
+  }
 
   /**
    * Retourne le nom du projet.
    *
    * @return le nom du projet
    */
-  public String getNom() { return nom; }
+  public String getNom() {
+    return nom;
+  }
 
   /**
    * Définit le nom du projet.
    *
    * @param nom nouveau nom du projet
    */
-  public void setNom(String nom) { this.nom = nom; }
+  public void setNom(String nom) {
+    this.nom = nom;
+  }
 
   /**
    * Retourne la description du projet.
    *
    * @return la description du projet
    */
-  public String getDescription() { return description; }
+  public String getDescription() {
+    return description;
+  }
 
   /**
    * Définit la description du projet.
    *
    * @param description nouvelle description du projet
    */
-  public void setDescription(String description) { this.description = description; }
+  public void setDescription(String description) {
+    this.description = description;
+  }
 
   /**
    * Retourne une représentation textuelle du projet.
