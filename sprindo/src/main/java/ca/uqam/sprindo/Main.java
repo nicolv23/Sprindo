@@ -7,8 +7,17 @@ import ca.uqam.sprindo.vue.SprindoVueImpl;
 import java.time.LocalDate;
 import java.util.Scanner;
 
+/**
+ * Classe principale de l'application Sprindo.
+ * Elle lance l'application et gère le menu interactif dans la console.
+ */
 public class Main {
 
+   /**
+    * Point d'entrée principal du programme.
+    *
+    * @param args arguments passés à la ligne de commande.
+    */
   public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
 

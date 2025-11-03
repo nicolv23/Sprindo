@@ -1,10 +1,17 @@
 package ca.uqam.sprindo.vue;
 
-import ca.uqam.sprindo.modele.*;
+import ca.uqam.sprindo.modele.Projet;
+import ca.uqam.sprindo.modele.Sprint;
+import ca.uqam.sprindo.modele.Tache;
+import ca.uqam.sprindo.modele.Utilisateur;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Implémentation de l'interface SprindoVue.
+ * Gère l'affichage des informations et des menus à l'utilisateur.
+ */
 public class SprindoVueImpl implements SprindoVue {
 
   // ====== MENU ======
