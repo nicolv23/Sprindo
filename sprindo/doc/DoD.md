@@ -516,3 +516,17 @@ sprint avec tâches de statuts variés, statistiques globales avec plusieurs pro
 -Le rapport de couverture JaCoCo est généré (target/site/jacoco/index.html).
 -Le taux de couverture minimal attendu est atteint (≥ 80 % sur les classes statistiques).
 -Les résultats sont documentés dans test.md du dossier /doc/.
+
+---
+
+## Itération-22 : Mise à jour du fichier Equipe.md
+
+-Le récit utilisateur est considéré comme terminé lorsque :
+-Le fichier /doc/Equipe.md est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
+Collaboration et Validation).
+-Les responsabilités de chaque membre (Product Owner, Scrum Master, Développeurs) sont décrites avec exactitude.
+-Le format Markdown est valide et la mise en page est uniforme.
+-Le contenu a été revu et approuvé par le Scrum Master.
+-Le fichier a été ajouté, commité et poussé sur GitLab (git add sprindo/doc/Equipe.md → git commit → git push origin
+sprindo2_statistique).
+-L’itération 22 est marquée comme terminée dans Jira.
