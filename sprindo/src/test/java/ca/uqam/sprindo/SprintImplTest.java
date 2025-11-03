@@ -1,9 +1,9 @@
 package ca.uqam.sprindo;
 
-import ca.uqam.sprindo.Modele.Projet;
-import ca.uqam.sprindo.Modele.Sprint;
-import ca.uqam.sprindo.Modele.impl.ProjetImpl;
-import ca.uqam.sprindo.Modele.impl.SprintImpl;
+import ca.uqam.sprindo.modele.Projet;
+import ca.uqam.sprindo.modele.Sprint;
+import ca.uqam.sprindo.modele.impl.ProjetImpl;
+import ca.uqam.sprindo.modele.impl.SprintImpl;
 import org.junit.Before;
 import org.junit.Test;
 
