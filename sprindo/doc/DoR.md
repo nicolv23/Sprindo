@@ -890,7 +890,7 @@ afin de documenter les critères de complétion et de validation des récits uti
 -Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
 -Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
 
-**Priorité** : High
+**Priorité** : low
 
 **Story Points** : 3
 
@@ -920,3 +920,28 @@ afin de garantir la fiabilité et la stabilité du module de statistiques.
 **Priorité** : High
 
 **Story Points** : 8
+
+---
+
+Itération-22 : Mise à jour du fichier Equipe.md
+
+## Description
+
+En tant que membre de l’équipe,
+je veux mettre à jour le fichier Equipe.md,
+afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet Sprindo.
+
+## Critères d'acceptation
+
+-Le fichier Equipe.md du dossier /doc/ contient :
+-la section Objectif du Sprint 2 ;
+-la section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
+-la sous-section Collaboration et Validation résumant la fin du sprint.
+-Le contenu reprend les informations validées sur Jira.
+-Le format Markdown est clair, cohérent et conforme aux standards du projet.
+-Le fichier est ajouté, commité et poussé dans la branche sprindo2_statistique.
+-Le document est validé par le Scrum Master avant la revue de sprint.
+
+**Priorité** : low
+
+**Story Points** : 3
