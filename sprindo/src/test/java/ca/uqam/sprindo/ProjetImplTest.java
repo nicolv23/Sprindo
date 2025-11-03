@@ -22,8 +22,6 @@ public class ProjetImplTest {
       projetImpl = new ProjetImpl();
    }
 
-   // --- TESTS AJOUT DE PROJETS ---
-
    @Test
    public void testAjouterProjetValide() {
       Projet projet = new Projet("1", "Projet A", "Description A");
@@ -69,8 +67,6 @@ public class ProjetImplTest {
       projetImpl.ajouterProjet(projet2);
    }
 
-   // --- TESTS GETPROJET ---
-
    @Test
    public void testGetProjetRetourneBonProjet() {
       Projet projet = new Projet("P1", "Nom", "Desc");
@@ -109,8 +105,6 @@ public class ProjetImplTest {
       assertNull(resultat);
    }
 
-   // --- TESTS GETPROJETS ---
-
    @Test
    public void testGetProjetsRetourneCopieIndependante() {
       Projet p1 = new Projet("1", "Nom1", "Desc1");
@@ -143,8 +137,6 @@ public class ProjetImplTest {
       assertTrue(projets.contains(p1));
       assertTrue(projets.contains(p2));
    }
-
-   // --- TESTS DIVERS SUPPLÉMENTAIRES POUR COUVERTURE MAXIMALE ---
 
    @Test
    public void testAjoutEtRecuperationMultiplesProjets() {
