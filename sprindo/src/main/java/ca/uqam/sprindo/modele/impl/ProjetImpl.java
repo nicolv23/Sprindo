@@ -1,32 +1,28 @@
-package ca.uqam.sprindo.Modele.impl;
+package ca.uqam.sprindo.modele.impl;
 
-import ca.uqam.sprindo.Modele.Projet;
+import ca.uqam.sprindo.modele.Projet;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Implémentation de la gestion des projets dans l’application.
- * Cette classe permet d’ajouter, de rechercher et de lister les projets,
- * avec vérification des doublons basée sur l’identifiant (insensible à la casse).
+ * Implémentation de la gestion des projets dans l’application. Cette classe permet d’ajouter, de
+ * rechercher et de lister les projets, avec vérification des doublons basée sur l’identifiant
+ * (insensible à la casse).
  */
-
 public class ProjetImpl {
 
   /**
-   * Liste interne contenant tous les projets ajoutés.
-   *
-   * Cette liste est initialisée vide et ne doit pas être manipulée directement
-   * depuis l'extérieur de la classe.
-   *
+   * Liste interne contenant tous les projets ajoutés. Cette liste est initialisée vide et ne doit
+   * pas être manipulée directement depuis l'extérieur de la classe.
    */
-  private List<Projet> projets = new ArrayList<>();
+  private final List<Projet> projets = new ArrayList<>();
 
   /**
    * Ajoute un projet à la liste après avoir validé ses informations.
    *
    * @param p le projet à ajouter
-   * @throws IllegalArgumentException si le projet est nul, si son identifiant est vide
-   *                                  ou s'il existe déjà un projet avec le même identifiant
+   * @throws IllegalArgumentException si le projet est nul, si son identifiant est vide ou s'il
+   *     existe déjà un projet avec le même identifiant
    */
   public void ajouterProjet(Projet p) {
     if (p == null) {
@@ -63,9 +59,8 @@ public class ProjetImpl {
   }
 
   /**
-   * Retourne une copie de la liste de tous les projets.
-   *
-   * La copie défensive empêche les modifications externes de la liste interne.
+   * Retourne une copie de la liste de tous les projets. La copie défensive empêche les
+   * modifications externes de la liste interne.
    *
    * @return une nouvelle liste contenant tous les projets
    */
