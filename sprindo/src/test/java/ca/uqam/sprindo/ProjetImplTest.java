@@ -2,7 +2,6 @@ package ca.uqam.sprindo;
 
 import ca.uqam.sprindo.modele.Projet;
 import ca.uqam.sprindo.modele.impl.ProjetImpl;
-import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -11,7 +10,7 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Tests unitaires améliorés pour ProjetImpl afin d'assurer une couverture maximale du code.
+ * Tests unitaires améliorés pour ProjetImpl pour une couverture maximale.
  */
 public class ProjetImplTest {
 
@@ -24,9 +23,8 @@ public class ProjetImplTest {
 
    @Test
    public void testAjouterProjetValide() {
-      Projet projet = new Projet("1", "Projet A", "Description A");
+      Projet projet = new Projet("1", "Projet A", "Desc A");
       projetImpl.ajouterProjet(projet);
-
       List<Projet> projets = projetImpl.getProjets();
       assertEquals(1, projets.size());
       assertTrue(projets.contains(projet));
@@ -38,114 +36,61 @@ public class ProjetImplTest {
    }
 
    @Test(expected = IllegalArgumentException.class)
-   public void testAjouterProjetIdentifiantNullDoitLeverException() {
-      Projet projet = new Projet(null, "Nom", "Desc");
-      projetImpl.ajouterProjet(projet);
+   public void testAjouterProjetIdNullDoitLeverException() {
+      projetImpl.ajouterProjet(new Projet(null, "Nom", "Desc"));
    }
 
    @Test(expected = IllegalArgumentException.class)
-   public void testAjouterProjetIdentifiantVideDoitLeverException() {
-      Projet projet = new Projet("   ", "Nom", "Desc");
-      projetImpl.ajouterProjet(projet);
+   public void testAjouterProjetIdVideDoitLeverException() {
+      projetImpl.ajouterProjet(new Projet("  ", "Nom", "Desc"));
    }
 
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetDoublonExactDoitLeverException() {
-      Projet projet1 = new Projet("A1", "Nom", "Desc");
-      Projet projet2 = new Projet("A1", "Nom2", "Desc2");
-
-      projetImpl.ajouterProjet(projet1);
-      projetImpl.ajouterProjet(projet2);
+      projetImpl.ajouterProjet(new Projet("A", "Nom1", "Desc1"));
+      projetImpl.ajouterProjet(new Projet("A", "Nom2", "Desc2"));
    }
 
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetDoublonInsensibleCasseDoitLeverException() {
-      Projet projet1 = new Projet("ABC", "Nom", "Desc");
-      Projet projet2 = new Projet("abc", "Nom2", "Desc2");
-
-      projetImpl.ajouterProjet(projet1);
-      projetImpl.ajouterProjet(projet2);
+      projetImpl.ajouterProjet(new Projet("ABC", "Nom1", "Desc1"));
+      projetImpl.ajouterProjet(new Projet("abc", "Nom2", "Desc2"));
    }
 
    @Test
-   public void testGetProjetRetourneBonProjet() {
-      Projet projet = new Projet("P1", "Nom", "Desc");
-      projetImpl.ajouterProjet(projet);
-
-      Projet resultat = projetImpl.getProjet("P1");
-      assertNotNull(resultat);
-      assertEquals("P1", resultat.getId());
+   public void testGetProjet() {
+      Projet p = new Projet("P1", "Nom", "Desc");
+      projetImpl.ajouterProjet(p);
+      assertEquals(p, projetImpl.getProjet("P1"));
+      assertEquals(p, projetImpl.getProjet("p1")); // insensible à la casse
+      assertNull(projetImpl.getProjet("ZZZ"));
+      assertNull(projetImpl.getProjet(null));
+      assertNull(projetImpl.getProjet(""));
    }
 
    @Test
-   public void testGetProjetInsensibleCasse() {
-      Projet projet = new Projet("ProjetX", "Nom", "Desc");
-      projetImpl.ajouterProjet(projet);
-
-      Projet resultat = projetImpl.getProjet("projetx");
-      assertNotNull(resultat);
-      assertEquals("ProjetX", resultat.getId());
-   }
-
-   @Test
-   public void testGetProjetAvecIdInexistantRetourneNull() {
-      Projet resultat = projetImpl.getProjet("ZZZ");
-      assertNull(resultat);
-   }
-
-   @Test
-   public void testGetProjetAvecIdNullRetourneNull() {
-      Projet resultat = projetImpl.getProjet(null);
-      assertNull(resultat);
-   }
-
-   @Test
-   public void testGetProjetAvecIdVideRetourneNull() {
-      Projet resultat = projetImpl.getProjet("");
-      assertNull(resultat);
-   }
-
-   @Test
-   public void testGetProjetsRetourneCopieIndependante() {
+   public void testGetProjetsCopieIndependante() {
       Projet p1 = new Projet("1", "Nom1", "Desc1");
       projetImpl.ajouterProjet(p1);
-
       List<Projet> copie = projetImpl.getProjets();
-      copie.clear(); // on vide la copie
-
+      copie.clear(); // ne doit pas affecter la liste originale
       assertEquals(1, projetImpl.getProjets().size());
       assertTrue(projetImpl.getProjets().contains(p1));
    }
 
    @Test
-   public void testGetProjetsVideRetourneListeVideNonNull() {
+   public void testGetProjetsVide() {
       List<Projet> projets = projetImpl.getProjets();
       assertNotNull(projets);
       assertTrue(projets.isEmpty());
    }
 
    @Test
-   public void testGetProjetsContientTousLesProjetsAjoutes() {
-      Projet p1 = new Projet("1", "Nom1", "Desc1");
-      Projet p2 = new Projet("2", "Nom2", "Desc2");
-
-      projetImpl.ajouterProjet(p1);
-      projetImpl.ajouterProjet(p2);
-
-      List<Projet> projets = projetImpl.getProjets();
-      assertEquals(2, projets.size());
-      assertTrue(projets.contains(p1));
-      assertTrue(projets.contains(p2));
-   }
-
-   @Test
-   public void testAjoutEtRecuperationMultiplesProjets() {
+   public void testAjouterMultiplesProjets() {
       for (int i = 1; i <= 5; i++) {
          projetImpl.ajouterProjet(new Projet(String.valueOf(i), "Nom" + i, "Desc" + i));
       }
-
       assertEquals(5, projetImpl.getProjets().size());
       assertNotNull(projetImpl.getProjet("3"));
    }
-
 }
