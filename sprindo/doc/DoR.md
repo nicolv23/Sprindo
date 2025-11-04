@@ -640,190 +640,223 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 
 **Story Points** : 3
 
-------
-
-# Récits Utilisateurs (Sprint #2)
-
-## Itération-38 : Création du fichier pom.xml
-
-## Description
-
-En tant que développeur, je veux créer un fichier pom.xml correctement configuré à la racine du projet
-afin d’automatiser la construction du projet avec Maven et d’intégrer
-les outils de qualité logicielle requis pour Sprindo.
-
-## Critères d'acceptation
-
-Le fichier pom.xml est présent à la racine du projet sprindo/.
-
-Le fichier contient les balises essentielles : groupId, artifactId, version, packaging.
-
-Les dépendances suivantes sont ajoutées :
-
-- JUnit 4 pour les tests unitaires
-- Checkstyle avec le profil Google
-- JaCoCo pour la couverture de code
-
-Les plugins Maven nécessaires sont configurés :
-
-- maven-compiler-plugin pour la compilation
-- checkstyle-maven-plugin pour l’analyse statique
-- jacoco-maven-plugin pour la couverture de code
-
-La structure du projet respecte le modèle Maven standard :
-
-- `src/main/java/ca/uqam/sprindo/`
-- `src/test/java/ca/uqam/sprindo/`
-
-Les commandes suivantes s’exécutent sans erreur :
-
-- mvn clean compile
-- mvn test
-- mvn checkstyle:checkstyle
-- mvn jacoco:report
-
-Le fichier pom.xml est documenté dans `doc/build.md` avec les instructions de compilation et d’exécution.
-
-**Priorité** : Medium
-
-**Story Points** : 5
-
----
-
-## Itération-39 : Configuration de la structure du projet avec Maven
-
-## Description
-
-En tant que développeur, je veux configurer la structure standard du projet avec Maven
-afin de garantir la compatibilité avec les outils de build,
-de test et d’analyse de qualité utilisés dans Sprindo.
-
-## Critères d'acceptation
-
-La structure du projet respecte l’arborescence Maven attendue :
-
-- `src/main/java/ca/uqam/sprindo/`
-    - contient les sous-packages `modele/`, `vue/`, `controleur/`, ainsi que le fichier `Main.java`
-- `src/test/java/ca/uqam/sprindo/`
-    - contient les classes de test telles que `ProjetImplTest.java`, `SprintImplTest.java`, etc.
-- Le fichier `pom.xml` est présent à la racine du projet.
-- Le projet peut être compilé avec la commande: mvn clean compile.
-- Les packages Java sont correctement nommés selon la convention `ca.uqam.sprindo`.
-- Le projet est compatible avec les outils Maven suivants :
-    - JUnit 4 pour les tests
-    - Checkstyle (profil Google)
-    - JaCoCo pour la couverture de code
-- La structure est documentée dans le fichier `doc/build.md`.
-
-**Priorité** : High
-
-**Story Points** : 8
-
----
-
-## Itération-40 : Documentation du fichier build.md
-
-## Description
-
-En tant que développeur,  
-je veux documenter le fichier `build.md` dans le dossier `/doc/`,  
-afin d’expliquer la configuration Maven du projet et faciliter la compilation, l’exécution et l’analyse de qualité du
-code dans Sprindo.
-
-## Critères d'acceptation
-
-- Le fichier `build.md` est présent dans le dossier `doc/` du projet.
-- Le fichier contient une description claire de l’outil de build utilisé (Maven).
-- La structure du projet est décrite conformément à l’arborescence Maven et à l’architecture MVC.
-- Les instructions suivantes sont incluses et testées comme mvn clean compile, mvn test, etc..
-- Les emplacements des rapports générés (Checkstyle, JaCoCo) sont précisés.
-- L’intégration des plugins Maven (`compiler`, `checkstyle`, `jacoco`) est expliquée.
-- Le contenu est structuré, rédigé en français et compréhensible par tous les membres de l’équipe.
-- Le fichier est mis à jour en fonction des évolutions du projet durant le sprint.
-
-**Priorité** : Low
-
-**Story Points** : 3
-
----
-
-## Itération-41 – Installation et configuration du plugin Checkstyle
-
-## Description
-
-En tant que développeur,
-
-Je veux installer et configurer le plugin Checkstyle avec le profil Google
-
-Afin de garantir le respect des conventions de style et d’améliorer la qualité du code dans le projet Sprindo.
-
-## Critères d'acceptation
-
-- Le plugin Checkstyle est intégré dans le fichier pom.xml.
-- Le profil Google est utilisé comme configuration (`google_checks.xml`).
-- La commande (mvn checkstyle:checkstyle) exécute l’analyse statique sans erreur bloquante.
-- Un rapport HTML est généré dans `target/site/checkstyle.html`.
-- Les violations majeures sont identifiées et corrigées.
-- Les captures d’écran avant/après correction sont incluses dans `doc/qualite.md`.
-- La configuration est documentée dans le fichier `doc/qualite.md`.
-- Le projet reste compatible avec Maven, JUnit 4 et JaCoCo.
-
-**Priorité** : Medium
-
-**Story Points** : 7
-
 ## ----------------------------------------------------------------------------------------------------------
 
 # Récits Utilisateurs (Sprint #2)
 
-## Itération-8 : Fonctionnement des statistiques globales du projet
+## Itération-01 : Création du fichier `pom.xml`
 
-## Description
+### Description
 
-En tant que développeur,
-je veux implémenter une fonctionnalité permettant d’afficher les statistiques globales de tous les projets
-afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (projets, sprints, tâches, utilisateurs).
+En tant que développeur,  
+Je veux créer un fichier `pom.xml` conforme aux standards Maven  
+Afin de pouvoir automatiser la compilation, l'exécution, les tests et le contrôle qualité du projet Java
 
-## Critères d'acceptation
+### Critères d’acceptation
 
--La méthode afficherStatistiquesGlobales() du contrôleur calcule :
--le nombre total de projets (ProjetImpl) ;
--le nombre total de sprints (SprintImpl) ;
--le nombre total de tâches (TacheImpl) ;
--le nombre total d’utilisateurs (UtilisateurImpl).
--Les résultats sont affichés dans la console via SprindoVueImpl.
--Les valeurs sont correctement comptabilisées même si certains projets n’ont pas encore de sprint.
--L’appel de la méthode est intégré au menu principal (option 11).
--Les tests unitaires de base passent avec succès (StatistiquesTest.java).
+- Le fichier `pom.xml` doit être placé à la racine du projet.
+- Il doit inclure les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`.
+- Il doit définir les propriétés de compilation : version Java 1.8, encodage UTF-8.
+- Il doit inclure les dépendances nécessaires, notamment JUnit 4 pour les tests unitaires.
+- Il doit intégrer les plugins Maven suivants :
+    - `maven-compiler-plugin` pour la compilation
+    - `exec-maven-plugin` pour l’exécution de la classe principale
+    - `maven-checkstyle-plugin` avec le profil Google pour le style de code
+- Le fichier doit permettre l’exécution des commandes suivantes sans erreur :
+    - mvn compile
+    - mvn exec:java
+    - mvn test
+    - mvn checkstyle:check
+- Le fichier `google_checks.xml` doit être présent dans le projet et référencé correctement.
+- Le projet doit être documenté dans le fichier **DoR.md** pour expliquer la configuration Maven.
 
-**Priorité** : Medium
+**Story Points** : 5  
 
-**Story Points** : 5
+**Priorité** : Moyenne
 
 ---
 
-## Itération-9 : Fonctionnement des statistiques d’un sprint spécifique
+## Itération-02 : Configuration de la structure du projet avec Maven
+
+### Description
+
+En tant que développeur,  
+Je veux configurer la structure du projet avec Maven  
+Afin de faciliter le développement, l’intégration continue et la maintenance du projet dans un environnement cohérent
+
+### Critères d’acceptation
+
+- Le projet doit suivre l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests.
+- Le fichier `pom.xml` doit être présent à la racine du projet.
+- Le `pom.xml` doit inclure :
+    - Les métadonnées du projet (`groupId`, `artifactId`, `version`, `packaging`)
+    - Les propriétés de compilation (`maven.compiler.source`, `maven.compiler.target`, `project.build.sourceEncoding`)
+    - Les dépendances nécessaires (JUnit 4 pour les tests unitaires)
+    - Les plugins Maven suivants :
+        - `maven-compiler-plugin` pour la compilation
+        - `exec-maven-plugin` pour l’exécution
+        - `maven-checkstyle-plugin` pour le style de code avec le profil Google
+- Le projet doit être compilable avec la commande mvn compile.
+- Le projet doit être exécutable avec mvn exec:java.
+- Les tests doivent être exécutables avec mvn test
+- Le style de code doit être vérifiable avec mvn checkstyle:check
+- Le fichier `google_checks.xml` doit être inclus dans le projet et correctement référencé
+- La configuration doit être documentée dans le fichier **DoR.md**
+
+**Story Points** : 8
+
+**Priorité** : Haute
+
+---
+
+## Itération-03 : Documentation du fichier `build.md`
+
+### Description
+
+En tant que développeur,  
+Je veux documenter le fichier `build.md`  
+Afin de faciliter la prise en main du projet, la compilation, l’exécution et l’accès aux modules techniques comme les statistiques
+
+Permettre à l’utilisateur de comprendre comment compiler, exécuter et 
+tester le projet grâce à une documentation claire dans le fichier `build.md`, incluant les outils de build utilisés,
+la structure Maven du projet et les instructions d’accès aux modules spécifiques comme les statistiques.
+
+### Critères d’acceptation
+
+- Le fichier `build.md` doit être présent dans le dossier `/doc`.
+- Il doit expliquer l’outil de build utilisé (Maven) et sa configuration.
+- Il doit décrire la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests.
+- Il doit inclure les instructions pour :
+    - Compiler le projet (mvn compile)
+    - Exécuter l’application (mvn exec:java)
+    - Lancer les tests unitaires (mvn test)
+    - Vérifier le style de code (mvn checkstyle:check)
+- Il doit mentionner les plugins Maven utilisés (`compiler`, `exec`, `checkstyle`) et les dépendances principales (`JUnit`).
+- Il doit indiquer comment accéder au module de statistiques si celui-ci est intégré au projet.
+- Le fichier doit être clair, structuré et rédigé en Markdown.
+- La documentation doit être testée en suivant les instructions pour s’assurer qu’elles fonctionnent correctement.
+
+**Story Points** : 3
+
+**Priorité** : Basse
+
+---
+
+## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
+
+### Description
+
+En tant que développeur,  
+Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
+Afin de garantir la fiabilité du code, détecter les régressions et valider les comportements attendus
+
+Permettre à l’utilisateur de valider le bon fonctionnement de la classe `ProjetImpl` en implémentant des tests unitaires avec JUnit4.
+Ces tests doivent couvrir les cas d’ajout, de récupération et de gestion des erreurs liés aux projets.
+
+### Critères d’acceptation
+
+- Les tests doivent être écrits avec JUnit4 et placés dans le répertoire `src/test/java`.
+- Les cas suivants doivent être testés :
+    - Ajout d’un projet valide
+    - Ajout d’un projet avec identifiant vide ou null
+    - Ajout d’un projet null
+    - Ajout d’un projet avec identifiant déjà existant (doublon)
+    - Récupération d’un projet existant par identifiant
+    - Récupération d’un projet inexistant
+    - Vérification que la liste retournée par `getProjets()` est une copie indépendante
+- Les assertions doivent valider les comportements attendus et les exceptions levées.
+- Tous les tests doivent s’exécuter avec succès via la commande mvn test.
+- La couverture de test doit être visible dans le rapport JaCoCo (si configuré).
+- La documentation des tests doit être ajoutée dans le fichier `build.md`.
+
+**Story Points** : 8
+
+**Priorité** : Haute
+
+---
+
+## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
+
+### Description
+
+En tant que développeur,  
+Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
+Afin de garantir la fiabilité de la gestion des sprints par projet et détecter les erreurs ou régressions
+
+Permettre à l’utilisateur de valider le bon fonctionnement de la classe `SprintImpl` en implémentant des tests unitaires avec JUnit4. 
+Ces tests doivent couvrir les cas d’ajout, de récupération et de gestion des erreurs liés aux sprints associés à un projet.
+
+### Critères d’acceptation
+
+- Les tests doivent être écrits avec JUnit4 et placés dans le répertoire `src/test/java`.
+- Les cas suivants doivent être testés :
+    - Ajout d’un sprint valide à un projet
+    - Ajout avec identifiant de projet null ou vide
+    - Ajout d’un sprint null ou avec identifiant vide
+    - Ajout d’un sprint avec identifiant déjà existant (doublon)
+    - Ajout avec validation de l’existence du projet via `ProjetImpl`
+    - Récupération d’un sprint existant par `projetId` et `sprintId`
+    - Récupération d’un sprint inexistant ou avec identifiants null
+    - Vérification que la liste retournée par `getSprintsParProjet()` est une copie indépendante
+- Les assertions doivent valider les comportements attendus et les exceptions levées.
+- Tous les tests doivent s’exécuter avec succès via la commande mvn test.
+- La couverture de test doit être visible dans le rapport JaCoCo (si configuré).
+- La documentation des tests doit être ajoutée dans le fichier `build.md`.
+
+**Story Points** : 6  
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-08 : Fonctionnement des statistiques globales du projet
 
 ## Description
 
 En tant que développeur,
-je veux afficher les statistiques détaillées d’un sprint spécifique d’un projet,
-afin de suivre précisément la répartition des tâches et l’implication des développeurs dans ce sprint.
+Je veux implémenter une fonctionnalité permettant d’afficher les statistiques globales de tous les projets
+Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (projets, sprints, tâches, utilisateurs).
 
 ## Critères d'acceptation
 
--La méthode afficherStatistiquesSprint(String projetId, String sprintId) affiche :
--le nombre total de tâches du sprint ;
--le nombre de développeurs actifs distincts ;
--la répartition des tâches par statut (À faire, En cours, Terminée, etc.).
--Si l’identifiant du projet ou du sprint est invalide, un message d’erreur est généré.
--Si le sprint n’a aucune tâche, un message “Aucune tâche” s’affiche.
--Les données s’affichent dans la console via SprindoVueImpl.
--L’appel de cette méthode est accessible via l’option 12 du menu principal.
+- La méthode afficherStatistiquesGlobales() du contrôleur calcule 
+- Le nombre total de projets (ProjetImpl) 
+- Le nombre total de sprints (SprintImpl) 
+- Le nombre total de tâches (TacheImpl) 
+- Le nombre total d’utilisateurs (UtilisateurImpl).
+- Les résultats sont affichés dans la console via SprindoVueImpl.
+- Les valeurs sont correctement comptabilisées même si certains projets n’ont pas encore de sprint.
+- L’appel de la méthode est intégré au menu principal (option 11).
+- Les tests unitaires de base passent avec succès (StatistiquesTest.java).
 
-**Priorité** : Medium
+**Story Points** : 5
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
+
+## Description
+
+En tant que développeur,
+Je veux afficher les statistiques détaillées d’un sprint spécifique d’un projet,
+Afin de suivre précisément la répartition des tâches et l’implication des développeurs dans ce sprint.
+
+## Critères d'acceptation
+
+- La méthode afficherStatistiquesSprint(String projetId, String sprintId) affiche 
+- Le nombre total de tâches du sprint  
+- Le nombre de développeurs actifs distincts 
+- La répartition des tâches par statut (À faire, En cours, Terminée, etc.).
+- Si l’identifiant du projet ou du sprint est invalide, un message d’erreur est généré.
+- Si le sprint n’a aucune tâche, un message “Aucune tâche” s’affiche.
+- Les données s’affichent dans la console via SprindoVueImpl.
+- L’appel de cette méthode est accessible via l’option 12 du menu principal.
 
 **Story Points** : 6
+
+**Priorité** : Moyenne
 
 ---
 
@@ -845,9 +878,10 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
     Le menu s’affiche correctement après exécution de l’application.
     Aucun conflit ou duplication d’option avec les menus précédents.
 
-**Priorité** : Low
+**Story Points** : 8
 
-**Story Points** : 3
+**Priorité** : Haute
+
 
 ---
 
@@ -856,21 +890,21 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
 ## Description
 
 En tant que membre de l’équipe,
-je veux rédiger et documenter le fichier DoR.md
-afin de formaliser les conditions d’acceptation initiales de chaque récit utilisateur du Sprint 2.
+Je veux rédiger et documenter le fichier DoR.md
+Afin de formaliser les conditions d’acceptation initiales de chaque récit utilisateur du Sprint 2.
 
 ## Critères d'acceptation
 
--Le fichier DoR.md est mis à jour avec toutes les nouvelles itérations du Sprint 2.
--Chaque récit utilisateur contient les sections :
--Description, Critères d’acceptation, Priorité, et Story Points.
--Le format Markdown est respecté et lisible.
--Les récits sont numérotés et classés par ordre d’itération.
--Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
+- Le fichier DoR.md est mis à jour avec toutes les nouvelles itérations du Sprint 2.
+- Chaque récit utilisateur contient les sections :
+- Description, Critères d’acceptation, Priorité, et Story Points.
+- Le format Markdown est respecté et lisible.
+- Les récits sont numérotés et classés par ordre d’itération.
+- Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
 
-**Priorité** : Low
+**Story Points** : 4
 
-**Story Points** :3
+**Priorité** : Basse
 
 ---
 
@@ -879,20 +913,21 @@ afin de formaliser les conditions d’acceptation initiales de chaque récit uti
 ## Description
 
 En tant que membre de l’équipe,
-je veux rédiger le fichier DoD.md
-afin de documenter les critères de complétion et de validation des récits utilisateurs réalisés dans le Sprint 2.
+Je veux rédiger le fichier `DoD.md`
+Afin de documenter les critères de complétion et de validation des récits utilisateurs réalisés dans le Sprint 2.
 
 ## Critères d'acceptation
 
--Le fichier DoD.md est créé ou mis à jour avec tous les récits terminés du Sprint 2.
--Chaque itération documentée indique les critères de validation, les tests passés, et les livrables associés.
--Le contenu est complet, sans erreur de syntaxe Markdown.
--Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
--Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
+- Le fichier DoD.md est créé ou mis à jour avec tous les récits terminés du Sprint 2.
+- Chaque itération documentée indique les critères de validation, les tests passés, et les livrables associés.
+- Le contenu est complet, sans erreur de syntaxe Markdown.
+- Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
+- Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
 
-**Priorité** : low
+**Story Points** : 4
 
-**Story Points** : 3
+**Priorité** : Basse
+
 
 ---
 
@@ -901,29 +936,142 @@ afin de documenter les critères de complétion et de validation des récits uti
 ## Description
 
 En tant que développeur,
-je veux rédiger les tests unitaires JUnit 4 couvrant les fonctionnalités de statistiques globales et de sprint
+Je veux rédiger les tests unitaires JUnit 4 couvrant les fonctionnalités de statistiques globales et de sprint
 spécifique,
-afin de garantir la fiabilité et la stabilité du module de statistiques.
+Afin de garantir la fiabilité et la stabilité du module de statistiques.
 
 ## Critères d'acceptation
 
--Le fichier StatistiquesTest.java est créé dans src/test/java/ca/uqam/sprindo/.
--Les cas suivants sont testés :
--Projet sans sprint ;
--Sprint sans tâche ;
--Plusieurs tâches d’un même statut ;
--Sprint avec tâches de statuts variés ;
--Statistiques globales avec plusieurs projets.
--Tous les tests passent avec succès (mvn test).
--La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
-
-**Priorité** : High
+- Le fichier StatistiquesTest.java est créé dans src/test/java/ca/uqam/sprindo/.
+- Les cas suivants sont testés:
+  - Projet sans sprint 
+  - Sprint sans tâche 
+  - Plusieurs tâches d’un même statut 
+  - Sprint avec tâches de statuts variés 
+  - Statistiques globales avec plusieurs projets.
+- Tous les tests passent avec succès (mvn test).
+- La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
 
 **Story Points** : 8
 
+**Priorité** : Haute
+
 ---
 
-Itération-22 : Mise à jour du fichier Equipe.md
+## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
+
+### Description
+
+En tant que développeur,  
+Je veux intégrer l’outil JaCoCo dans le projet Maven  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
+
+Permettre à l’utilisateur de mesurer la couverture des tests unitaires en intégrant JaCoCo dans le cycle de build Maven.
+Le rapport généré doit permettre d’identifier les classes, méthodes et lignes non couvertes,
+afin d’orienter les efforts de test et renforcer la fiabilité du projet.
+
+### Critères d’acceptation
+
+- Le plugin `jacoco-maven-plugin` doit être ajouté au fichier `pom.xml`.
+- Le plugin doit être configuré pour générer un rapport de couverture après l’exécution des tests (`mvn test`).
+- Le rapport doit être généré dans le répertoire `target/site/jacoco`.
+- Le rapport doit inclure les métriques de couverture par classe, méthode et ligne.
+- La commande `mvn test` doit produire le rapport sans erreur.
+- Le rapport doit être consultable via un navigateur (fichier `index.html`).
+- La documentation de l’intégration doit être ajoutée dans le fichier `build.md`.
+- L’équipe doit pouvoir utiliser ce rapport pour identifier les zones du code non couvertes par les tests.
+
+**Story Points** : 7  
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
+
+### Description
+
+En tant que développeur,  
+Je veux configurer le plugin JaCoCo dans le fichier `pom.xml`  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
+
+Permettre à l’utilisateur de générer automatiquement un rapport de couverture de tests unitaires en configurant le plugin JaCoCo dans le fichier `pom.xml`. 
+Cette configuration doit s’intégrer au cycle de build Maven et produire un rapport lisible après l’exécution des tests.
+
+### Critères d’acceptation
+
+- Le plugin `jacoco-maven-plugin` doit être ajouté dans la section `<plugins>` du fichier `pom.xml`.
+- Le plugin doit être configuré pour s’exécuter lors des phases `prepare-agent` et `report`.
+- Le rapport de couverture doit être généré automatiquement après l’exécution des tests avec la commande mvn test.
+- Le rapport doit être accessible dans le répertoire `target/site/jacoco/index.html`.
+- Le rapport doit inclure les métriques de couverture par classe, méthode et ligne.
+- La configuration doit être compatible avec Java 1.8 et l’encodage UTF-8.
+- La documentation de cette configuration doit être ajoutée dans le fichier `build.md`.
+- La configuration doit être testée pour s’assurer que le rapport est bien généré et lisible.
+
+**Story Points** : 4  
+
+**Priorité** : Basse
+
+---
+
+## Itération-20 : Documentation du fichier `test.md` pour l’analyse des tests unitaires
+
+### Description
+
+En tant que développeur,  
+Je veux documenter le fichier `test.md` pour décrire la stratégie et les résultats des tests unitaires  
+Afin de faciliter la compréhension, la maintenance et l’amélioration continue de la qualité du code
+
+Permettre à l’utilisateur de comprendre la logique de test du projet Java en détaillant la stratégie adoptée, 
+les outils utilisés, la structure des tests, les objectifs de couverture et les résultats obtenus. 
+Le fichier doit également inclure des cas spécifiques liés au module de statistiques et un lien vers la documentation officielle de JaCoCo.
+
+### Critères d’acceptation
+
+- Le fichier `test.md` doit être présent à la racine du projet ou dans un dossier `docs/`.
+- Il doit décrire la stratégie de test adoptée (tests unitaires avec JUnit4, couverture ciblée, validation des comportements attendus).
+- Il doit expliquer la structure des tests : répertoire `src/test/java`, organisation par classe testée, conventions de nommage.
+- Il doit lister les outils utilisés : JUnit4 pour les tests, JaCoCo pour la couverture.
+- Il doit préciser les objectifs de couverture (ex. : 80 % de lignes, 100 % des classes critiques).
+- Il doit inclure un résumé des résultats de couverture (générés par JaCoCo) avec interprétation : classes bien couvertes, zones à améliorer.
+- Il doit documenter les cas de test spécifiques au module de statistiques (ex. : agrégation, calculs, affichage).
+- Il doit inclure un lien vers la documentation officielle de JaCoCo.
+- Le fichier doit être clair, structuré et rédigé en Markdown.
+- La documentation doit être validée par un membre de l’équipe pour garantir sa cohérence avec les tests existants.
+
+**Story Points** : 4  
+
+**Priorité** : Basse
+
+---
+
+## Itération-21 : Correction des erreurs majeures avec CheckStyle
+
+### Description
+
+En tant que développeur,  
+Je veux corriger les erreurs majeures identifiées par Checkstyle  
+Afin de garantir un code propre, cohérent et conforme aux standards définis par le profil Google
+
+Permettre à l’équipe de maintenir un code lisible et standardisé en corrigeant les violations critiques détectées par Checkstyle. Ces corrections doivent être appliquées sans altérer le comportement fonctionnel du projet, tout en respectant les règles définies dans le fichier `google_checks.xml`.
+
+### Critères d’acceptation
+
+- Les erreurs de style détectées par la commande (mvn checkstyle:check) doivent être analysées et classées par gravité.
+- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) doivent être corrigées dans l’ensemble du projet.
+- Les fichiers modifiés doivent être revus pour s’assurer que les corrections n’altèrent pas le comportement fonctionnel.
+- La commande (mvn checkstyle:check) doit s’exécuter sans générer d’erreurs majeures.
+- Les corrections doivent respecter le profil Google (`google_checks.xml`).
+- Les modifications doivent être documentées dans le fichier `build.md` ou `test.md` si elles concernent les classes de test.
+
+**Story Points** : 6  
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-22 : Mise à jour du fichier Equipe.md
 
 ## Description
 
@@ -933,15 +1081,15 @@ afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 
 ## Critères d'acceptation
 
--Le fichier Equipe.md du dossier /doc/ contient :
--la section Objectif du Sprint 2 ;
--la section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
--la sous-section Collaboration et Validation résumant la fin du sprint.
--Le contenu reprend les informations validées sur Jira.
--Le format Markdown est clair, cohérent et conforme aux standards du projet.
--Le fichier est ajouté, commité et poussé dans la branche sprindo2_statistique.
--Le document est validé par le Scrum Master avant la revue de sprint.
-
-**Priorité** : low
+- Le fichier Equipe.md du dossier `/doc/` contient :
+  - La section Objectif du Sprint 2 ;
+  - La section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
+  - La sous-section Collaboration et Validation résumant la fin du sprint.
+- Le contenu reprend les informations validées sur Jira.
+- Le format Markdown est clair, cohérent et conforme aux standards du projet.
+- Le fichier est ajouté, commité et poussé dans la branche `sprindo2_statistique`.
+- Le document est validé par le Scrum Master avant la revue de sprint.
 
 **Story Points** : 3
+
+**Priorité** : Basse
