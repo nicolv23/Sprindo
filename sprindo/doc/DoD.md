@@ -438,31 +438,109 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 # Récits Utilisateurs Complétés (Sprint #2)
 
-## Itération-8 : Fonctionnement des statistiques globales du projet
+## Itération-01 : Création du fichier `pom.xml`
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--Les méthodes afficherStatistiquesGlobales() sont implémentées et fonctionnelles dans SprindoControllerImpl.java.
--La vue SprindoVueImpl affiche correctement le total :des projets, des sprints, des tâches, des utilisateurs.
--Les résultats s’affichent proprement dans la console sans erreur d’exécution.
--Les tests unitaires associés passent avec succès (StatistiquesTest.java).
--La couverture JaCoCo montre que la méthode est testée.
--Le projet se compile sans erreur avec mvn clean test et mvn verify.
--Les commits correspondants sont poussés sur la branche du sprint.
+- Le fichier `pom.xml` est présent à la racine du projet.
+- Il contient les métadonnées du projet (`groupId`, `artifactId`, `version`, `packaging`).
+- Il définit les propriétés de compilation (Java 1.8, UTF-8).
+- Il inclut les dépendances nécessaires (JUnit4).
+- Il intègre les plugins Maven : `compiler`, `exec`, `checkstyle`.
+- Les commandes comme mvn compile, mvn exec:java, mvn test et mvn checkstyle:check s’exécutent sans erreur.
+- Le fichier `google_checks.xml` est référencé correctement.
+- La configuration est documentée dans `DoR.md`.
+- Les commits correspondants sont poussés sur la branche du sprint.
 
 ---
 
-## Itération-9 : Fonctionnement des statistiques d’un sprint spécifique
+## Itération-02 : Configuration de la structure du projet avec Maven
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--La méthode afficherStatistiquesSprint(String projetId,String sprintId) est implémentée dans SprindoControllerImpl.java.
--Les statistiques d’un sprint spécifique affichent : le nombre total de tâches, le nombre de développeurs actifs
+- Le projet suit l’arborescence standard Maven (`src/main/java`, `src/test/java`).
+- Le fichier `pom.xml` est présent et correctement configuré.
+- Les métadonnées, propriétés de compilation, dépendances et plugins sont définis.
+- Les commandes Maven (`compile`, `exec:java`, `test`, `checkstyle:check`) fonctionnent sans erreur.
+- Le fichier `google_checks.xml` est inclus et référencé.
+- La configuration est documentée dans `DoR.md`.
+- Le projet se compile et s’exécute correctement.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-03 : Documentation du fichier `build.md`
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `build.md` est présent dans le dossier `/doc`.
+- Il explique l’outil de build Maven et sa configuration.
+- Il décrit la structure du projet (`src/main/java`, `src/test/java`).
+- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style.
+- Il mentionne les plugins Maven utilisés et les dépendances principales.
+- Il indique comment accéder au module de statistiques.
+- Le fichier est structuré en Markdown et validé par l’équipe.
+- Les instructions sont testées pour garantir leur exactitude.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+--- 
+
+## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les tests unitaires JUnit4 sont implémentés dans `ProjetImplTest.java` et couvrent tous les cas définis.
+- Les cas d’ajout, de récupération et de gestion des erreurs sont correctement testés.
+- Les assertions valident les comportements attendus et les exceptions levées.
+- Les tests s’exécutent avec succès via la commande mvn test.
+- Le rapport JaCoCo montre une couverture effective des méthodes testées.
+- La documentation des tests est ajoutée dans le fichier `build.md`.
+- Le projet se compile sans erreur avec la commande mvn clean test et mvn verify.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+
+## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les tests unitaires JUnit4 sont implémentés dans `SprintImplTest.java` et couvrent tous les cas définis.
+- Les cas d’ajout, de récupération et de validation de projet sont correctement testés.
+- Les assertions valident les comportements attendus et les exceptions levées.
+- Les tests s’exécutent avec succès via la commande mvn test.
+- Le rapport JaCoCo montre une couverture effective des méthodes testées.
+- La documentation des tests est ajoutée dans le fichier `build.md`.
+- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-08 : Fonctionnement des statistiques globales du projet
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les méthodes afficherStatistiquesGlobales() sont implémentées et fonctionnelles dans SprindoControllerImpl.java.
+- La vue SprindoVueImpl affiche correctement le total :des projets, des sprints, des tâches, des utilisateurs.
+- Les résultats s’affichent proprement dans la console sans erreur d’exécution.
+- Les tests unitaires associés passent avec succès (StatistiquesTest.java).
+- La couverture JaCoCo montre que la méthode est testée.
+- Le projet se compile sans erreur avec mvn clean test et mvn verify.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- La méthode afficherStatistiquesSprint(String projetId,String sprintId) est implémentée dans SprindoControllerImpl.java.
+- Les statistiques d’un sprint spécifique affichent : le nombre total de tâches, le nombre de développeurs actifs
 distincts, la répartition par statut (À faire, En cours, Terminée, etc.).
--La méthode gère les cas particuliers : sprint vide, ID invalide, aucun statut attribué.
--L’affichage en console via SprindoVueImpl correspond au format prévu.
--Tous les tests JUnit liés à cette fonctionnalité passent avec succès.
--Les commits sont revus et validés dans la merge request du sprint.
+- La méthode gère les cas particuliers : sprint vide, ID invalide, aucun statut attribué.
+- L’affichage en console via SprindoVueImpl correspond au format prévu.
+- Tous les tests JUnit liés à cette fonctionnalité passent avec succès.
+- Les commits sont revus et validés dans la merge request du sprint.
 
 ---
 
@@ -470,13 +548,13 @@ distincts, la répartition par statut (À faire, En cours, Terminée, etc.).
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--Les options 11 et 12 sont ajoutées dans SprindoVueImpl.afficherMenu().
--Les cas correspondants sont gérés dans le switch de Main.java.
--Le menu principal s’affiche correctement avec les nouvelles options visibles.
-Les méthodes du contrôleur (afficherStatistiquesGlobales, afficherStatistiquesSprint) se lancent depuis le menu
+- Les options 11 et 12 sont ajoutées dans SprindoVueImpl.afficherMenu().
+- Les cas correspondants sont gérés dans le switch de Main.java.
+- Le menu principal s’affiche correctement avec les nouvelles options visibles.
+- Les méthodes du contrôleur (afficherStatistiquesGlobales, afficherStatistiquesSprint) se lancent depuis le menu
 sans erreur.
--Un test manuel de navigation a confirmé le bon comportement en exécution.
--Le commit final inclut les modifications de Main.java et SprindoVueImpl.java.
+- Un test manuel de navigation a confirmé le bon comportement en exécution.
+- Le commit final inclut les modifications de Main.java et SprindoVueImpl.java.
 
 ---
 
@@ -484,11 +562,11 @@ sans erreur.
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--Le fichier DoR.md est complet et à jour avec toutes les itérations du Sprint 2 (8, 9, 10, 15, 16, 17, 22).
--Chaque récit comprend les sections : Description, Critères d’acceptation, Priorité, et Story Points.
--Le fichier est formaté en Markdown sans erreur de structure.
--Le contenu est validé par le Scrum Master avant le commit final.
--Le document est versionné et push sur GitLab.
+- Le fichier DoR.md est complet et à jour avec toutes les itérations du Sprint 2 (8, 9, 10, 15, 16, 17, 22).
+- Chaque récit comprend les sections : Description, Critères d’acceptation, Priorité, et Story Points.
+- Le fichier est formaté en Markdown sans erreur de structure.
+- Le contenu est validé par le Scrum Master avant le commit final.
+- Le document est versionné et push sur GitLab.
 
 ---
 
@@ -496,12 +574,12 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--Le fichier DoD.md contient toutes les itérations terminées du Sprint 2.
--Chaque itération indique : les conditions de complétion, les tests exécutés, les validations réalisées,
+- Le fichier DoD.md contient toutes les itérations terminées du Sprint 2.
+- Chaque itération indique : les conditions de complétion, les tests exécutés, les validations réalisées,
 les fichiers modifiés.
--Les critères sont clairs, mesurables et conformes au format du Sprint 1.
--Le document est revu par un membre de l’équipe avant validation finale.
--Le commit final est intégré à la branche principale du sprint.
+- Les critères sont clairs, mesurables et conformes au format du Sprint 1.
+- Le document est revu par un membre de l’équipe avant validation finale.
+- Le commit final est intégré à la branche principale du sprint.
 
 ---
 
@@ -509,24 +587,83 @@ les fichiers modifiés.
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
--Le fichier StatistiquesTest.java est présent dans src/test/java/ca/uqam/sprindo/.
--Les cas suivants sont validés : projet sans sprint, sprint sans tâche, plusieurs tâches du même statut,
+- Le fichier StatistiquesTest.java est présent dans src/test/java/ca/uqam/sprindo/.
+- Les cas suivants sont validés : projet sans sprint, sprint sans tâche, plusieurs tâches du même statut,
 sprint avec tâches de statuts variés, statistiques globales avec plusieurs projets.
--Tous les tests passent avec succès via mvn test.
--Le rapport de couverture JaCoCo est généré (target/site/jacoco/index.html).
--Le taux de couverture minimal attendu est atteint (≥ 80 % sur les classes statistiques).
--Les résultats sont documentés dans test.md du dossier /doc/.
+- Tous les tests passent avec succès via mvn test.
+- Le rapport de couverture JaCoCo est généré (target/site/jacoco/index.html).
+- Le taux de couverture minimal attendu est atteint (≥ 80 % sur les classes statistiques).
+- Les résultats sont documentés dans test.md du dossier /doc/.
+
+---
+
+
+## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`.
+- Le rapport de couverture est généré automatiquement après la commande mvn test.
+- Le rapport est accessible dans `target/site/jacoco/index.html`.
+- Les métriques de couverture par classe, méthode et ligne sont visibles.
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`.
+- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin `jacoco-maven-plugin` est configuré dans la section `<plugins>` du `pom.xml`.
+- Les phases `prepare-agent` et `report` sont correctement définies.
+- Le rapport est généré automatiquement après mvn test.
+- Le rapport est consultable dans `target/site/jacoco/index.html`.
+- La configuration est compatible avec Java 1.8 et l’encodage UTF-8.
+- La documentation est ajoutée dans le fichier `build.md`.
+- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-20 : Documentation du fichier `test.md` pour l’analyse des tests unitaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `test.md` est présent à la racine ou dans le dossier `docs/`.
+- La stratégie de test, la structure, les outils et les objectifs de couverture sont clairement décrits.
+- Les résultats de couverture JaCoCo sont interprétés et commentés.
+- Les cas de test spécifiques au module de statistiques sont documentés.
+- Un lien vers la documentation officielle de JaCoCo est inclus.
+- Le fichier est structuré en Markdown et validé par un membre de l’équipe.
+- Les instructions sont testées pour garantir leur exactitude.
+- Les commits correspondants sont poussés sur la branche du sprint.
+
+---
+
+## Itération-21 : Correction des erreurs majeures avec CheckStyle
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les erreurs majeures détectées par la commande (mvn checkstyle:check) sont identifiées et corrigées.
+- Les violations critiques (indentation, nommage, complexité) sont résolues dans tout le projet.
+- Les fichiers modifiés sont revus pour garantir l’intégrité fonctionnelle.
+- La commande (mvn checkstyle:check) s’exécute sans erreur.
+- Les corrections respectent le profil Google (`google_checks.xml`).
+- Les modifications sont documentées dans `build.md` ou `test.md`.
+- Les commits correspondants sont poussés sur la branche du sprint.
 
 ---
 
 ## Itération-22 : Mise à jour du fichier Equipe.md
 
--Le récit utilisateur est considéré comme terminé lorsque :
--Le fichier /doc/Equipe.md est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
+- Le récit utilisateur est considéré comme terminé lorsque :
+- Le fichier /doc/Equipe.md est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
 Collaboration et Validation).
--Les responsabilités de chaque membre (Product Owner, Scrum Master, Développeurs) sont décrites avec exactitude.
--Le format Markdown est valide et la mise en page est uniforme.
--Le contenu a été revu et approuvé par le Scrum Master.
--Le fichier a été ajouté, commité et poussé sur GitLab (git add sprindo/doc/Equipe.md → git commit → git push origin
+- Les responsabilités de chaque membre (Product Owner, Scrum Master, Développeurs) sont décrites avec exactitude.
+- Le format Markdown est valide et la mise en page est uniforme.
+- Le contenu a été revu et approuvé par le Scrum Master.
+- Le fichier a été ajouté, commité et poussé sur GitLab (git add sprindo/doc/Equipe.md → git commit → git push origin
 sprindo2_statistique).
--L’itération 22 est marquée comme terminée dans Jira.
+- L’itération 22 est marquée comme terminée dans Jira.
