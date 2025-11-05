@@ -659,6 +659,7 @@ Le récit utilisateur est considéré comme terminé lorsque :
 ## Itération-22 : Mise à jour du fichier Equipe.md
 
 - Le récit utilisateur est considéré comme terminé lorsque :
+
 - Le fichier /doc/Equipe.md est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
 Collaboration et Validation).
 - Les responsabilités de chaque membre (Product Owner, Scrum Master, Développeurs) sont décrites avec exactitude.
@@ -667,3 +668,20 @@ Collaboration et Validation).
 - Le fichier a été ajouté, commité et poussé sur GitLab (git add sprindo/doc/Equipe.md → git commit → git push origin
 sprindo2_statistique).
 - L’itération 22 est marquée comme terminée dans Jira.
+
+---
+
+## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
+
+- Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` affichent des données à jour immédiatement après toute modification :
+    - Ajout, suppression ou modification d’un projet, sprint ou tâche ;
+    - Changement de statut d’une tâche ;
+    - Assignation ou désassignation d’un utilisateur.
+- Les appels aux méthodes de recalcul des statistiques sont intégrés dans le contrôleur de manière centralisée, sans duplication ni impact sur les performances.
+- Des tests unitaires et d’intégration valident que les statistiques sont bien recalculées après chaque opération.
+- Les fichiers modifiés ont été revus pour garantir que le comportement fonctionnel de l’application reste correct.
+- Les modifications apportées sont documentées dans `build.md` ou `test.md` selon leur nature.
+- Le code respecte les règles du profil Checkstyle (`google_checks.xml`) et la commande (mvn checkstyle:check) ne génère aucune erreur.
+- Les commits sont poussés dans la branche `sprindo2_statistique`.
