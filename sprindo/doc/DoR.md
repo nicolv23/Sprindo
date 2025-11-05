@@ -1076,8 +1076,8 @@ Permettre à l’équipe de maintenir un code lisible et standardisé en corrige
 ## Description
 
 En tant que membre de l’équipe,
-je veux mettre à jour le fichier Equipe.md,
-afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet Sprindo.
+Je veux mettre à jour le fichier `Equipe.md`,
+Afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet `Sprindo`.
 
 ## Critères d'acceptation
 
@@ -1093,3 +1093,37 @@ afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 **Story Points** : 3
 
 **Priorité** : Basse
+
+---
+
+## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
+
+## Description
+
+En tant que développeur,  
+je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données,  
+afin d’assurer que les indicateurs affichés dans l’application sont toujours fiables, cohérents et à jour.
+
+## Critères d'acceptation
+
+- Les statistiques globales et par sprint sont recalculées immédiatement après :
+    - L’ajout, la suppression ou la modification d’un projet, sprint ou tâche ;
+    - Le changement de statut d’une tâche ;
+    - L’assignation ou désassignation d’un utilisateur.
+
+- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées sans action manuelle supplémentaire.
+
+- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances.
+
+- Des tests unitaires et d’intégration valident que les statistiques sont bien mises à jour après chaque opération.
+
+- Les fichiers modifiés sont revus pour s’assurer que les statistiques ne sont jamais obsolètes ou désynchronisées.
+
+- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests.
+
+- Le code respecte les standards du projet et passe les vérifications Checkstyle.
+
+**Story Points** : 7  
+
+**Priorité** : Moyenne
+
