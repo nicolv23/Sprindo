@@ -14,6 +14,16 @@ import java.util.Scanner;
 public class Main {
 
    /**
+    * Initialise l'application Sprindo en créant une instance de la vue et du contrôleur.
+    *
+    * @return une instance de SprindoController initialisée avec la vue par défaut.
+    */
+   public static SprindoController initialiserApplication() {
+      SprindoVue vue = new SprindoVueImpl();
+      return new SprindoControllerImpl(vue);
+   }
+
+   /**
     * Point d'entrée principal du programme.
     *
     * @param args arguments passés à la ligne de commande.
