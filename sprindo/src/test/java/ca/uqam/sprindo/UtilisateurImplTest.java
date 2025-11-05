@@ -1,7 +1,19 @@
 package ca.uqam.sprindo;
 
+import ca.uqam.sprindo.controleur.SprindoControllerImpl;
+import ca.uqam.sprindo.modele.Projet;
+import ca.uqam.sprindo.modele.Sprint;
+import ca.uqam.sprindo.modele.Tache;
 import ca.uqam.sprindo.modele.Utilisateur;
+import ca.uqam.sprindo.modele.impl.ProjetImpl;
+import ca.uqam.sprindo.modele.impl.SprintImpl;
+import ca.uqam.sprindo.modele.impl.TacheImpl;
 import ca.uqam.sprindo.modele.impl.UtilisateurImpl;
+import ca.uqam.sprindo.vue.SprindoVue;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -174,4 +186,71 @@ public class UtilisateurImplTest {
         
         assertEquals("Chef de projet", utilisateurRecupere.getRole());
     }
+
+   /**
+    * Vérifie que afficherUtilisateur appelle la vue avec l'utilisateur correspondant.
+    */
+   @Test
+   public void testAfficherUtilisateurDepuisControleur() {
+      Utilisateur utilisateur = new Utilisateur("Diane", "Designer");
+      utilisateurImpl.ajouterUtilisateur(utilisateur);
+
+      // Vue mockée
+      SprindoVue vue = new SprindoVue() {
+         @Override public void afficherUtilisateur(Utilisateur u) {
+            assertNotNull(u);
+            assertEquals("Diane", u.getNom());
+         }
+         @Override public void afficherProjets(List<Projet> projets) {}
+         @Override public void afficherProjet(Projet p) {}
+         @Override public void afficherMenu() {}
+         @Override public void afficherSprint(Sprint sprint) {}
+         @Override public void afficherSprints(List<Sprint> sprints) {}
+         @Override public void afficherTache(Tache tache) {}
+         @Override public void afficherTaches(List<Tache> taches) {}
+         @Override public void afficherStatistiques(Projet projet, int nbSprints, int totalTaches, Map<String, Integer> parStatut) {}
+         @Override public void afficherStatistiquesGlobales(int totalProjets, int totalSprints, int totalTaches, int totalUtilisateurs) {}
+         @Override public void afficherStatistiquesSprint(Sprint sprint, int nbTaches, int nbDeveloppeurs, Map<String, Integer> parStatut) {}
+      };
+
+      SprindoControllerImpl controller = new SprindoControllerImpl(vue, new ProjetImpl(), new SprintImpl(new HashMap<>(), new ProjetImpl()), new TacheImpl(new ProjetImpl(), new SprintImpl(new HashMap<>(), new ProjetImpl())), utilisateurImpl);
+      controller.afficherUtilisateur("Diane");
+   }
+
+   /**
+    * Vérifie que afficherUtilisateurs affiche tous les utilisateurs via la vue.
+    */
+   @Test
+   public void testAfficherUtilisateursDepuisControleur() {
+      Utilisateur u1 = new Utilisateur("Eve", "Dev");
+      Utilisateur u2 = new Utilisateur("Frank", "PO");
+      utilisateurImpl.ajouterUtilisateur(u1);
+      utilisateurImpl.ajouterUtilisateur(u2);
+
+      Set<String> nomsAffiches = new HashSet<>();
+
+      SprindoVue vue = new SprindoVue() {
+         @Override public void afficherUtilisateur(Utilisateur u) {
+            if (u != null) nomsAffiches.add(u.getNom());
+         }
+         @Override public void afficherProjets(List<Projet> projets) {}
+         @Override public void afficherProjet(Projet p) {}
+         @Override public void afficherMenu() {}
+         @Override public void afficherSprint(Sprint sprint) {}
+         @Override public void afficherSprints(List<Sprint> sprints) {}
+         @Override public void afficherTache(Tache tache) {}
+         @Override public void afficherTaches(List<Tache> taches) {}
+         @Override public void afficherStatistiques(Projet projet, int nbSprints, int totalTaches, Map<String, Integer> parStatut) {}
+         @Override public void afficherStatistiquesGlobales(int totalProjets, int totalSprints, int totalTaches, int totalUtilisateurs) {}
+         @Override public void afficherStatistiquesSprint(Sprint sprint, int nbTaches, int nbDeveloppeurs, Map<String, Integer> parStatut) {}
+      };
+
+      SprindoControllerImpl controller = new SprindoControllerImpl(vue, new ProjetImpl(), new SprintImpl(new HashMap<>(), new ProjetImpl()), new TacheImpl(new ProjetImpl(), new SprintImpl(new HashMap<>(), new ProjetImpl())), utilisateurImpl);
+      controller.afficherUtilisateurs();
+
+      assertTrue(nomsAffiches.contains("Eve"));
+      assertTrue(nomsAffiches.contains("Frank"));
+      assertEquals(2, nomsAffiches.size());
+   }
+
 }
