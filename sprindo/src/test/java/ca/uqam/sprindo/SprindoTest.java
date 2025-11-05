@@ -4,6 +4,8 @@ import ca.uqam.sprindo.controleur.SprindoController;
 import ca.uqam.sprindo.controleur.SprindoControllerImpl;
 import ca.uqam.sprindo.vue.SprindoVue;
 import ca.uqam.sprindo.vue.SprindoVueImpl;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import org.junit.Test;
 
 import java.time.LocalDate;
@@ -17,6 +19,126 @@ public class SprindoTest {
       SprindoVue vue = new SprindoVueImpl();
       SprindoController controller = new SprindoControllerImpl(vue);
       assertNotNull(controller);
+   }
+
+   @Test
+   public void testInitialiserApplicationDepuisMain() {
+      SprindoController controller = Main.initialiserApplication();
+      assertNotNull(controller);
+      controller.ajouterProjet("P7", "Projet Main", "Test depuis main");
+      controller.afficherProjet("P7");
+   }
+
+   @Test
+   public void testMainAjouterProjet() {
+      String input = "1\nP1\nNom projet\nDescription\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAfficherProjets() {
+      String input = "2\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAjouterSprint() {
+      String input = "1\nP3\nNom\nDesc\n" +
+          "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n" +
+          "10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAfficherSprints() {
+      String input = "4\nP3\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAfficherTaches() {
+      String input = "6\nP3\nS1\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAssignerTache() {
+      String input = "1\nP9\nProjet Assignation\nDesc\n" +
+          "3\nP9\nS9\n1\nSprint objectif\n2025-01-01\n2025-01-15\n" +
+          "5\nP9\nS9\nT9\nTitre\nDesc\nÀ faire\n" +
+          "7\nP9\nS9\nT9\nCharlie\n" +
+          "10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainModifierStatutTache() {
+      String input = "1\nP10\nProjet Statut\nDesc\n" +
+          "3\nP10\nS10\n1\nSprint objectif\n2025-01-01\n2025-01-15\n" +
+          "5\nP10\nS10\nT10\nTitre\nDesc\nÀ faire\n" +
+          "8\nP10\nS10\nT10\nTerminée\n" +
+          "10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainSupprimerTache() {
+      String input = "9\nP3\nS1\nT1\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainExecutionAvecChoixQuitter() {
+      String input = "10\n";
+      InputStream in = new ByteArrayInputStream(input.getBytes());
+      System.setIn(in);
+
+      Main.main(new String[]{});
+
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAfficherStatistiquesGlobales() {
+      String input = "11\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainAfficherStatistiquesSprint() {
+      String input = "1\nP8\nProjet Stat\nDesc\n" +
+          "3\nP8\nS8\n1\nObjectif\n2025-01-01\n2025-01-15\n" +
+          "5\nP8\nS8\nT8\nTitre\nDesc\nÀ faire\n" +
+          "12\nP8\nS8\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
+   }
+
+   @Test
+   public void testMainChoixInvalide() {
+      String input = "99\n10\n";
+      System.setIn(new ByteArrayInputStream(input.getBytes()));
+      Main.main(new String[]{});
+      System.setIn(System.in);
    }
 
    @Test
