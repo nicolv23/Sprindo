@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import ca.uqam.sprindo.controleur.*;
 import ca.uqam.sprindo.modele.Sprint;
+import ca.uqam.sprindo.modele.Tache;
 import ca.uqam.sprindo.modele.impl.*;
 import ca.uqam.sprindo.vue.*;
 import java.time.LocalDate;
@@ -15,18 +16,20 @@ import org.junit.Test;
 public class StatistiquesTest {
 
   private SprindoControllerImpl controller;
+  private ProjetImpl projetImpl;
   private SprintImpl sprintImpl;
   private TacheImpl tacheImpl;
+  private UtilisateurImpl utilisateurImpl;
 
   @Before
   public void setUp() {
     SprindoVue vue = new SprindoVueImpl();
-    ProjetImpl projetImpl = new ProjetImpl();
+    projetImpl = new ProjetImpl();
     Map<String, List<Sprint>> sprintsMap = new HashMap<>();
     sprintImpl = new SprintImpl(sprintsMap, projetImpl);
     tacheImpl = new TacheImpl(projetImpl, sprintImpl);
-    UtilisateurImpl u = new UtilisateurImpl();
-    controller = new SprindoControllerImpl(vue, projetImpl, sprintImpl, tacheImpl, u);
+    utilisateurImpl = new UtilisateurImpl();
+    controller = new SprindoControllerImpl(vue, projetImpl, sprintImpl, tacheImpl, utilisateurImpl);
   }
 
   /** Test 1 - Statistiques globales simples */
@@ -119,4 +122,144 @@ public class StatistiquesTest {
     controller.afficherStatistiques("P6"); // global
     // (quand tu ajouteras la méthode afficherStatistiquesSprint, tu l’appelleras ici)
   }
+
+   /** Test 7 - Tâches avec statut null ou vide */
+   @Test
+   public void testTachesAvecStatutNullOuVide() {
+      controller.ajouterProjet("P7", "Projet StatutVide", "Tâches sans statut");
+      controller.ajouterSprint("P7", "S1", 1, "Sprint test", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P7", "S1", "T1", "Tâche A", "Desc", null, "User1");
+      controller.ajouterTache("P7", "S1", "T2", "Tâche B", "Desc", "", "User2");
+
+      controller.afficherStatistiques("P7");
+
+      List<Tache> taches = tacheImpl.getTachesParSprint("P7", "S1");
+      assertEquals(2, taches.size());
+      assertNull(taches.get(0).getStatut());
+      assertEquals("", taches.get(1).getStatut());
+   }
+
+   /** Test 8 - Tâches sans utilisateur assigné */
+   @Test
+   public void testTachesSansUtilisateur() {
+      controller.ajouterProjet("P8", "Projet SansUtilisateur", "Tâches non assignées");
+      controller.ajouterSprint("P8", "S1", 1, "Sprint test", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P8", "S1", "T1", "Tâche A", "Desc", "À faire", null);
+      controller.ajouterTache("P8", "S1", "T2", "Tâche B", "Desc", "En cours", "");
+
+      controller.afficherStatistiques("P8");
+
+      List<Tache> taches = tacheImpl.getTachesParSprint("P8", "S1");
+      assertEquals(2, taches.size());
+      assertNull(taches.get(0).getAssigneA());
+      assertEquals("", taches.get(1).getAssigneA());
+   }
+
+   /** Test 9 - Sprint avec identifiants invalides */
+   @Test
+   public void testSprintAvecIdentifiantsInvalides() {
+      controller.ajouterProjet("P9", "Projet Invalide", "Sprint mal formé");
+
+      try {
+         controller.ajouterSprint("P9", null, 1, "Sprint", LocalDate.now(), LocalDate.now().plusDays(7));
+         fail("Exception attendue pour sprintId null");
+      } catch (IllegalArgumentException e) {
+         // attendu
+      }
+
+      try {
+         controller.ajouterSprint("P9", "", 1, "Sprint", LocalDate.now(), LocalDate.now().plusDays(7));
+         fail("Exception attendue pour sprintId vide");
+      } catch (IllegalArgumentException e) {
+         // attendu
+      }
+   }
+
+   /** Test 10 - Tâche avec identifiant dupliqué dans le même sprint */
+   @Test
+   public void testTacheDoublonDansSprint() {
+      controller.ajouterProjet("P10", "Projet Doublon", "Test doublon tâche");
+      controller.ajouterSprint("P10", "S1", 1, "Sprint test", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P10", "S1", "T1", "Tâche A", "Desc", "À faire", "User1");
+
+      try {
+         controller.ajouterTache("P10", "S1", "T1", "Tâche B", "Desc", "En cours", "User2");
+         fail("Exception attendue pour identifiant de tâche dupliqué");
+      } catch (IllegalArgumentException e) {
+         // attendu
+      }
+   }
+
+   /** Test 11 - Statistiques avec plusieurs sprints et tâches réparties */
+   @Test
+   public void testStatistiquesMultiplesSprintsEtTaches() {
+      controller.ajouterProjet("P11", "Projet Multi", "Plusieurs sprints et tâches");
+      controller.ajouterSprint("P11", "S1", 1, "Sprint 1", LocalDate.now(), LocalDate.now().plusDays(7));
+      controller.ajouterSprint("P11", "S2", 2, "Sprint 2", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P11", "S1", "T1", "Tâche 1", "Desc", "À faire", "User1");
+      controller.ajouterTache("P11", "S2", "T2", "Tâche 2", "Desc", "En cours", "User2");
+      controller.ajouterTache("P11", "S2", "T3", "Tâche 3", "Desc", "Terminée", "User3");
+
+      controller.afficherStatistiques("P11");
+
+      assertEquals(2, sprintImpl.getSprintsParProjet("P11").size());
+      assertEquals(1, tacheImpl.getTachesParSprint("P11", "S1").size());
+      assertEquals(2, tacheImpl.getTachesParSprint("P11", "S2").size());
+   }
+
+   /** Test 12 - Statistiques globales avec plusieurs projets, sprints, tâches et utilisateurs */
+   @Test
+   public void testStatistiquesGlobales() {
+      // Préparation
+      controller.ajouterProjet("P12", "Projet Global", "Statistiques globales");
+      controller.ajouterSprint("P12", "S1", 1, "Sprint 1", LocalDate.now(), LocalDate.now().plusDays(7));
+      controller.ajouterSprint("P12", "S2", 2, "Sprint 2", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P12", "S1", "T1", "Tâche 1", "Desc", "À faire", "User1");
+      controller.ajouterTache("P12", "S2", "T2", "Tâche 2", "Desc", "En cours", "User2");
+
+      controller.ajouterUtilisateur("User1", "Dev");
+      controller.ajouterUtilisateur("User2", "Dev");
+
+      // Appel
+      controller.afficherStatistiquesGlobales();
+
+      // Vérifications internes
+      assertEquals(1, projetImpl.getProjets().size());
+      assertEquals(2, sprintImpl.getSprintsParProjet("P12").size());
+      assertEquals(2, tacheImpl.getTachesParSprint("P12", "S1").size() + tacheImpl.getTachesParSprint("P12", "S2").size());
+      assertEquals(2, utilisateurImpl.getUtilisateurs().size());
+   }
+
+   /** Test 13 - Statistiques détaillées d’un sprint spécifique */
+   @Test
+   public void testStatistiquesSprintSpecifique() {
+      controller.ajouterProjet("P13", "Projet SprintStats", "Statistiques par sprint");
+      controller.ajouterSprint("P13", "S1", 1, "Sprint unique", LocalDate.now(), LocalDate.now().plusDays(7));
+
+      controller.ajouterTache("P13", "S1", "T1", "Tâche A", "Desc", "À faire", "DevA");
+      controller.ajouterTache("P13", "S1", "T2", "Tâche B", "Desc", "En cours", "DevB");
+      controller.ajouterTache("P13", "S1", "T3", "Tâche C", "Desc", "", ""); // sans statut ni assigné
+      controller.ajouterTache("P13", "S1", "T4", "Tâche D", "Desc", null, null); // nulls
+
+      // Appel
+      controller.afficherStatistiquesSprint("P13", "S1");
+
+      // Vérifications internes
+      List<Tache> taches = tacheImpl.getTachesParSprint("P13", "S1");
+      assertEquals(4, taches.size());
+
+      long avecStatut = taches.stream().filter(t -> t.getStatut() != null && !t.getStatut().trim().isEmpty()).count();
+      long sansStatut = taches.stream().filter(t -> t.getStatut() == null || t.getStatut().trim().isEmpty()).count();
+      long avecDev = taches.stream().filter(t -> t.getAssigneA() != null && !t.getAssigneA().trim().isEmpty()).map(Tache::getAssigneA).distinct().count();
+
+      assertEquals(2, avecStatut);
+      assertEquals(2, sansStatut);
+      assertEquals(2, avecDev);
+   }
+
 }
