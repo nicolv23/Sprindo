@@ -122,26 +122,4 @@ public class Sprint {
     this.dateFin = dateFin;
   }
 
-  /**
-   * Retourne une représentation textuelle du sprint.
-   *
-   * @return Une chaîne décrivant les attributs du sprint.
-   */
-  @Override
-  public String toString() {
-    return "Sprint{"
-        + "id='"
-        + id
-        + '\''
-        + ", numero="
-        + numero
-        + ", objectif='"
-        + objectif
-        + '\''
-        + ", dateDebut="
-        + dateDebut
-        + ", dateFin="
-        + dateFin
-        + '}';
-  }
 }
