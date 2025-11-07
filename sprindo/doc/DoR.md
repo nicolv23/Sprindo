@@ -646,39 +646,38 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 
 ## Itération-01 : Création du fichier `pom.xml`
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux créer un fichier `pom.xml` conforme aux standards Maven  
-Afin de pouvoir automatiser la compilation, l'exécution, les tests et le contrôle qualité du projet Java
+Afin d’automatiser la compilation, l’exécution, les tests et le contrôle qualité du projet Java
 
 ### Critères d’acceptation
 
-- Le fichier `pom.xml` doit être placé à la racine du projet.
-- Il doit inclure les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`.
-- Il doit définir les propriétés de compilation : version Java 1.8, encodage UTF-8.
-- Il doit inclure les dépendances nécessaires, notamment JUnit 4 pour les tests unitaires.
-- Il doit intégrer les plugins Maven suivants :
-    - `maven-compiler-plugin` pour la compilation
-    - `exec-maven-plugin` pour l’exécution de la classe principale
-    - `maven-checkstyle-plugin` avec le profil Google pour le style de code
-- Le fichier doit permettre l’exécution des commandes suivantes sans erreur :
-    - mvn compile
-    - mvn exec:java
-    - mvn test
-    - mvn checkstyle:check
-- Le fichier `google_checks.xml` doit être présent dans le projet et référencé correctement.
-- Le projet doit être documenté dans le fichier **DoR.md** pour expliquer la configuration Maven.
+- Le fichier `pom.xml` est placé à la racine du projet
+- Il contient les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`
+- Il intègre les plugins Maven nécessaires : `compiler`, `exec`, `checkstyle` (profil Google)
+- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
+- La configuration est documentée dans le fichier `DoR.md`
 
-**Story Points** : 5  
+### Story Points (estimation en jours)
 
-**Priorité** : Moyenne
+**5**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les plugins et dépendances nécessaires sont identifiés
+- [x] Le fichier `google_checks.xml` est disponible ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
 ## Itération-02 : Configuration de la structure du projet avec Maven
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux configurer la structure du projet avec Maven  
@@ -686,126 +685,117 @@ Afin de faciliter le développement, l’intégration continue et la maintenance
 
 ### Critères d’acceptation
 
-- Le projet doit suivre l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests.
-- Le fichier `pom.xml` doit être présent à la racine du projet.
-- Le `pom.xml` doit inclure :
-    - Les métadonnées du projet (`groupId`, `artifactId`, `version`, `packaging`)
-    - Les propriétés de compilation (`maven.compiler.source`, `maven.compiler.target`, `project.build.sourceEncoding`)
-    - Les dépendances nécessaires (JUnit 4 pour les tests unitaires)
-    - Les plugins Maven suivants :
-        - `maven-compiler-plugin` pour la compilation
-        - `exec-maven-plugin` pour l’exécution
-        - `maven-checkstyle-plugin` pour le style de code avec le profil Google
-- Le projet doit être compilable avec la commande mvn compile.
-- Le projet doit être exécutable avec mvn exec:java.
-- Les tests doivent être exécutables avec mvn test
-- Le style de code doit être vérifiable avec mvn checkstyle:check
-- Le fichier `google_checks.xml` doit être inclus dans le projet et correctement référencé
-- La configuration doit être documentée dans le fichier **DoR.md**
+- Le projet suit l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests
+- Le fichier `pom.xml` est présent à la racine du projet
+- Il contient les métadonnées, propriétés de compilation, dépendances (JUnit 4) et plugins (`compiler`, `exec`, `checkstyle`)
+- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
+- La configuration est documentée dans le fichier `DoR.md`
 
-**Story Points** : 8
+### Story Points (estimation en jours)
 
-**Priorité** : Haute
+**8**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les plugins, dépendances et arborescence attendue sont identifiés
+- [x] Le fichier `google_checks.xml` est disponible ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product
 
 ---
 
 ## Itération-03 : Documentation du fichier `build.md`
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux documenter le fichier `build.md`  
 Afin de faciliter la prise en main du projet, la compilation, l’exécution et l’accès aux modules techniques comme les statistiques
 
-Permettre à l’utilisateur de comprendre comment compiler, exécuter et 
-tester le projet grâce à une documentation claire dans le fichier `build.md`, incluant les outils de build utilisés,
-la structure Maven du projet et les instructions d’accès aux modules spécifiques comme les statistiques.
-
 ### Critères d’acceptation
 
-- Le fichier `build.md` doit être présent dans le dossier `/doc`.
-- Il doit expliquer l’outil de build utilisé (Maven) et sa configuration.
-- Il doit décrire la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests.
-- Il doit inclure les instructions pour :
-    - Compiler le projet (mvn compile)
-    - Exécuter l’application (mvn exec:java)
-    - Lancer les tests unitaires (mvn test)
-    - Vérifier le style de code (mvn checkstyle:check)
-- Il doit mentionner les plugins Maven utilisés (`compiler`, `exec`, `checkstyle`) et les dépendances principales (`JUnit`).
-- Il doit indiquer comment accéder au module de statistiques si celui-ci est intégré au projet.
-- Le fichier doit être clair, structuré et rédigé en Markdown.
-- La documentation doit être testée en suivant les instructions pour s’assurer qu’elles fonctionnent correctement.
+- Le fichier `build.md` est présent dans le dossier `/doc`
+- Il explique l’outil de build utilisé (Maven) et sa configuration
+- Il décrit la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests
+- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style de code avec Maven
+- Il mentionne les plugins Maven utilisés et les dépendances principales (JUnit)
 
-**Story Points** : 3
+### Story Points (estimation en jours)
 
-**Priorité** : Basse
+**3**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les outils, plugins et dépendances à documenter sont identifiés
+- [x] Le module de statistiques est intégré ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
 ## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
 Afin de garantir la fiabilité du code, détecter les régressions et valider les comportements attendus
 
-Permettre à l’utilisateur de valider le bon fonctionnement de la classe `ProjetImpl` en implémentant des tests unitaires avec JUnit4.
-Ces tests doivent couvrir les cas d’ajout, de récupération et de gestion des erreurs liés aux projets.
-
 ### Critères d’acceptation
 
-- Les tests doivent être écrits avec JUnit4 et placés dans le répertoire `src/test/java`.
-- Les cas suivants doivent être testés :
-    - Ajout d’un projet valide
-    - Ajout d’un projet avec identifiant vide ou null
-    - Ajout d’un projet null
-    - Ajout d’un projet avec identifiant déjà existant (doublon)
-    - Récupération d’un projet existant par identifiant
-    - Récupération d’un projet inexistant
-    - Vérification que la liste retournée par `getProjets()` est une copie indépendante
-- Les assertions doivent valider les comportements attendus et les exceptions levées.
-- Tous les tests doivent s’exécuter avec succès via la commande mvn test.
-- La couverture de test doit être visible dans le rapport JaCoCo (si configuré).
-- La documentation des tests doit être ajoutée dans le fichier `build.md`.
+- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
+- Les cas d’ajout, de récupération et de gestion des erreurs sont couverts, y compris les doublons et les identifiants invalides
+- Les assertions valident les comportements attendus et les exceptions levées
+- Tous les tests s’exécutent avec succès via `mvn test`
+- La documentation des tests est ajoutée dans le fichier `build.md`
 
-**Story Points** : 8
+### Story Points (estimation en jours)
 
-**Priorité** : Haute
+**8**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework de test (JUnit4) est intégré au projet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product
 
 ---
 
 ## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
 Afin de garantir la fiabilité de la gestion des sprints par projet et détecter les erreurs ou régressions
 
-Permettre à l’utilisateur de valider le bon fonctionnement de la classe `SprintImpl` en implémentant des tests unitaires avec JUnit4. 
-Ces tests doivent couvrir les cas d’ajout, de récupération et de gestion des erreurs liés aux sprints associés à un projet.
-
 ### Critères d’acceptation
 
-- Les tests doivent être écrits avec JUnit4 et placés dans le répertoire `src/test/java`.
-- Les cas suivants doivent être testés :
-    - Ajout d’un sprint valide à un projet
-    - Ajout avec identifiant de projet null ou vide
-    - Ajout d’un sprint null ou avec identifiant vide
-    - Ajout d’un sprint avec identifiant déjà existant (doublon)
-    - Ajout avec validation de l’existence du projet via `ProjetImpl`
-    - Récupération d’un sprint existant par `projetId` et `sprintId`
-    - Récupération d’un sprint inexistant ou avec identifiants null
-    - Vérification que la liste retournée par `getSprintsParProjet()` est une copie indépendante
-- Les assertions doivent valider les comportements attendus et les exceptions levées.
-- Tous les tests doivent s’exécuter avec succès via la commande mvn test.
-- La couverture de test doit être visible dans le rapport JaCoCo (si configuré).
-- La documentation des tests doit être ajoutée dans le fichier `build.md`.
+- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
+- Les cas d’ajout, de récupération et de validation de projet sont couverts, y compris les doublons et les identifiants invalides
+- Les assertions valident les comportements attendus et les exceptions levées
+- Tous les tests s’exécutent avec succès via `mvn test`
+- La documentation des tests est ajoutée dans le fichier `build.md`
 
-**Story Points** : 6  
+### Story Points (estimation en jours)
 
-**Priorité** : Moyenne
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework de test (JUnit4) est intégré au projet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -885,6 +875,99 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
 
 ---
 
+## Itération-11 : Installation et configuration du plugin Checkstyle
+
+### User Story
+
+En tant que développeur,  
+Je veux installer et configurer le plugin Checkstyle dans le projet Maven  
+Afin d’automatiser le contrôle du style de code et garantir la conformité aux bonnes pratiques Java
+
+### Critères d’acceptation
+
+- Le plugin `maven-checkstyle-plugin` est ajouté au fichier `pom.xml`
+- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé
+- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
+- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
+- La configuration est documentée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**7**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-12 : Intégration du Checkstyle dans IntelliJ
+
+### User Story
+
+En tant que développeur,  
+Je veux intégrer le plugin Checkstyle dans IntelliJ  
+Afin de visualiser les erreurs de style en temps réel et améliorer la qualité du code dès l’écriture
+
+### Critères d’acceptation
+
+- Le plugin Checkstyle est installé dans IntelliJ via le marketplace ou les paramètres
+- Le fichier `google_checks.xml` est référencé dans les paramètres du plugin
+- Le plugin est configuré pour analyser automatiquement le code à l’ouverture ou à la sauvegarde des fichiers
+- Les violations de style sont visibles dans l’éditeur (soulignement, panneau de problèmes)
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement IntelliJ est utilisé par l’équipe de développement
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
+
+### User Story
+
+En tant que développeur,  
+Je veux configurer le fichier `pom.xml` avec le plugin Checkstyle  
+Afin d’automatiser le contrôle du style de code et assurer la conformité aux bonnes pratiques Java
+
+### Critères d’acceptation
+
+- Le plugin `maven-checkstyle-plugin` est ajouté dans le fichier `pom.xml`
+- Le fichier `google_checks.xml` est référencé correctement dans la configuration du plugin
+- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
+- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
 ## Itération-15 : Faire la documentation du DoR des récits utilisateurs
 
 ## Description
@@ -960,114 +1043,134 @@ Afin de garantir la fiabilité et la stabilité du module de statistiques.
 
 ## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux intégrer l’outil JaCoCo dans le projet Maven  
 Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
 
-Permettre à l’utilisateur de mesurer la couverture des tests unitaires en intégrant JaCoCo dans le cycle de build Maven.
-Le rapport généré doit permettre d’identifier les classes, méthodes et lignes non couvertes,
-afin d’orienter les efforts de test et renforcer la fiabilité du projet.
-
 ### Critères d’acceptation
 
-- Le plugin `jacoco-maven-plugin` doit être ajouté au fichier `pom.xml`.
-- Le plugin doit être configuré pour générer un rapport de couverture après l’exécution des tests (`mvn test`).
-- Le rapport doit être généré dans le répertoire `target/site/jacoco`.
-- Le rapport doit inclure les métriques de couverture par classe, méthode et ligne.
-- La commande `mvn test` doit produire le rapport sans erreur.
-- Le rapport doit être consultable via un navigateur (fichier `index.html`).
-- La documentation de l’intégration doit être ajoutée dans le fichier `build.md`.
-- L’équipe doit pouvoir utiliser ce rapport pour identifier les zones du code non couvertes par les tests.
+- Le plugin `jacoco-maven-plugin` est ajouté au fichier `pom.xml`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco` et consultable via un navigateur (`index.html`)
+- Il inclut les métriques de couverture par classe, méthode et ligne
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`
 
-**Story Points** : 7  
+### Story Points (estimation en jours)
 
-**Priorité** : Moyenne
+**7**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo est identifié et compatible avec le projet Maven
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+### Definition of Done (DoD)
+
+- [x] Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`
+- [x] Le rapport de couverture est généré sans erreur après `mvn test`
+- [x] Le rapport est accessible via le fichier `index.html` dans `target/site/jacoco`
+- [x] Les métriques de couverture sont visibles par classe, méthode et ligne
+- [x] La documentation est ajoutée dans `build.md`
+- [x] Le code est validé par les pairs
+- [x] Les commits sont poussés sur la branche du sprint
 
 ---
 
 ## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
 
-### Description
+### User Story
 
 En tant que développeur,  
-Je veux configurer le plugin JaCoCo dans le fichier `pom.xml`  
+Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
 Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-Permettre à l’utilisateur de générer automatiquement un rapport de couverture de tests unitaires en configurant le plugin JaCoCo dans le fichier `pom.xml`. 
-Cette configuration doit s’intégrer au cycle de build Maven et produire un rapport lisible après l’exécution des tests.
 
 ### Critères d’acceptation
 
-- Le plugin `jacoco-maven-plugin` doit être ajouté dans la section `<plugins>` du fichier `pom.xml`.
-- Le plugin doit être configuré pour s’exécuter lors des phases `prepare-agent` et `report`.
-- Le rapport de couverture doit être généré automatiquement après l’exécution des tests avec la commande mvn test.
-- Le rapport doit être accessible dans le répertoire `target/site/jacoco/index.html`.
-- Le rapport doit inclure les métriques de couverture par classe, méthode et ligne.
-- La configuration doit être compatible avec Java 1.8 et l’encodage UTF-8.
-- La documentation de cette configuration doit être ajoutée dans le fichier `build.md`.
-- La configuration doit être testée pour s’assurer que le rapport est bien généré et lisible.
+- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
+- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
 
-**Story Points** : 4  
+### Story Points (estimation en jours)
 
-**Priorité** : Basse
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
-## Itération-20 : Documentation du fichier `test.md` pour l’analyse des tests unitaires
+## Itération-20 : Documentation du fichier test.md pour l’analyse des tests unitaires
 
-### Description
+### User Story
 
 En tant que développeur,  
-Je veux documenter le fichier `test.md` pour décrire la stratégie et les résultats des tests unitaires  
-Afin de faciliter la compréhension, la maintenance et l’amélioration continue de la qualité du code
-
-Permettre à l’utilisateur de comprendre la logique de test du projet Java en détaillant la stratégie adoptée, 
-les outils utilisés, la structure des tests, les objectifs de couverture et les résultats obtenus. 
-Le fichier doit également inclure des cas spécifiques liés au module de statistiques et un lien vers la documentation officielle de JaCoCo.
+Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
 
 ### Critères d’acceptation
 
-- Le fichier `test.md` doit être présent à la racine du projet ou dans un dossier `docs/`.
-- Il doit décrire la stratégie de test adoptée (tests unitaires avec JUnit4, couverture ciblée, validation des comportements attendus).
-- Il doit expliquer la structure des tests : répertoire `src/test/java`, organisation par classe testée, conventions de nommage.
-- Il doit lister les outils utilisés : JUnit4 pour les tests, JaCoCo pour la couverture.
-- Il doit préciser les objectifs de couverture (ex. : 80 % de lignes, 100 % des classes critiques).
-- Il doit inclure un résumé des résultats de couverture (générés par JaCoCo) avec interprétation : classes bien couvertes, zones à améliorer.
-- Il doit documenter les cas de test spécifiques au module de statistiques (ex. : agrégation, calculs, affichage).
-- Il doit inclure un lien vers la documentation officielle de JaCoCo.
-- Le fichier doit être clair, structuré et rédigé en Markdown.
-- La documentation doit être validée par un membre de l’équipe pour garantir sa cohérence avec les tests existants.
+- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
+- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
 
-**Story Points** : 4  
+### Story Points (estimation en jours)
 
-**Priorité** : Basse
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
 ## Itération-21 : Correction des erreurs majeures avec CheckStyle
 
-### Description
+### User Story
 
 En tant que développeur,  
 Je veux corriger les erreurs majeures identifiées par Checkstyle  
 Afin de garantir un code propre, cohérent et conforme aux standards définis par le profil Google
 
-Permettre à l’équipe de maintenir un code lisible et standardisé en corrigeant les violations critiques détectées par Checkstyle. Ces corrections doivent être appliquées sans altérer le comportement fonctionnel du projet, tout en respectant les règles définies dans le fichier `google_checks.xml`.
-
 ### Critères d’acceptation
 
-- Les erreurs de style détectées par la commande (mvn checkstyle:check) doivent être analysées et classées par gravité.
-- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) doivent être corrigées dans l’ensemble du projet.
-- Les fichiers modifiés doivent être revus pour s’assurer que les corrections n’altèrent pas le comportement fonctionnel.
-- La commande (mvn checkstyle:check) doit s’exécuter sans générer d’erreurs majeures.
-- Les corrections doivent respecter le profil Google (`google_checks.xml`).
-- Les modifications doivent être documentées dans le fichier `build.md` ou `test.md` si elles concernent les classes de test.
+- Les erreurs de style détectées par `mvn checkstyle:check` sont analysées et classées par gravité
+- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) sont corrigées dans l’ensemble du projet
+- Les fichiers modifiés sont revus pour garantir l’absence d’impact fonctionnel
+- La commande `mvn checkstyle:check` s’exécute sans générer d’erreurs majeures
+- Les modifications sont documentées dans `build.md` ou `test.md` selon les fichiers concernés
 
-**Story Points** : 6  
+### Story Points (estimation en jours)
 
-**Priorité** : Moyenne
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le profil Google (`google_checks.xml`) est disponible et intégré
+- [x] Les erreurs majeures sont identifiées via `mvn checkstyle:check`
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -1098,32 +1201,30 @@ Afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 
 ## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
 
-## Description
+### User Story
 
 En tant que développeur,  
-je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données,  
-afin d’assurer que les indicateurs affichés dans l’application sont toujours fiables, cohérents et à jour.
+Je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données  
+Afin de fournir aux utilisateurs des indicateurs fiables, cohérents et toujours à jour
 
-## Critères d'acceptation
+### Critères d’acceptation
 
-- Les statistiques globales et par sprint sont recalculées immédiatement après :
-    - L’ajout, la suppression ou la modification d’un projet, sprint ou tâche ;
-    - Le changement de statut d’une tâche ;
-    - L’assignation ou désassignation d’un utilisateur.
+- Les opérations sur les projets, sprints, tâches et utilisateurs déclenchent une mise à jour des statistiques
+- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées immédiatement
+- Les tests unitaires et d’intégration valident le recalcul des statistiques après chaque opération
+- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances
+- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests
 
-- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées sans action manuelle supplémentaire.
+### Story Points (estimation en jours)
 
-- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances.
+**7**
 
-- Des tests unitaires et d’intégration valident que les statistiques sont bien mises à jour après chaque opération.
+### Definition of Ready (DoR)
 
-- Les fichiers modifiés sont revus pour s’assurer que les statistiques ne sont jamais obsolètes ou désynchronisées.
-
-- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests.
-
-- Le code respecte les standards du projet et passe les vérifications Checkstyle.
-
-**Story Points** : 7  
-
-**Priorité** : Moyenne
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les opérations déclencheuses et les méthodes de calcul sont identifiées
+- [x] L’environnement de test est prêt pour valider les mises à jour
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product 
 
