@@ -49,7 +49,9 @@ public class ProjetImpl {
    * @return le projet correspondant, ou {@code null} si aucun projet ne correspond
    */
   public Projet getProjet(String id) {
-    if (id == null) return null;
+    if (id == null) {
+      return null;
+    }
     for (Projet p : projets) {
       if (id.equalsIgnoreCase(p.getId())) {
         return p;
