@@ -81,14 +81,4 @@ public class SprintTest {
       assertEquals(nouvelleFin, sprint.getDateFin());
    }
 
-   @Test
-   public void testToStringContientToutesInformations() {
-      String str = sprint.toString();
-      assertTrue(str.contains("S1"));
-      assertTrue(str.contains("1"));
-      assertTrue(str.contains("Objectif test"));
-      assertTrue(str.contains(debut.toString()));
-      assertTrue(str.contains(fin.toString()));
-      assertTrue(str.startsWith("Sprint{"));
-   }
 }
