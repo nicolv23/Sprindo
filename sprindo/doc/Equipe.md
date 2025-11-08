@@ -87,7 +87,7 @@ Les principales tâches réalisées sont :
 
   - Documentation qualité** :
     - Rédaction de `qualite.md` avec configuration outils et bonnes pratiques
-    - Mise à jour de `DoR.md` et `DoD.md` pour les tests implémentés
+    - Mise à jour de `DoR.md` et `DoD.md` pour les tests implémentés `UtilisateurImplTest.java` et `TacheImplTest.java`.
 
   - Rapport de synthèse** :
     - Rédaction du rapport Word complet du Sprint 2
