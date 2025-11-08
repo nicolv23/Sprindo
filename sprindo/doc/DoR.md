@@ -175,10 +175,16 @@ Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (p
 - L’appel de la méthode est intégré au menu principal (option 11).
 - Les tests unitaires de base passent avec succès (StatistiquesTest.java).
 
-**Story Points** : 5
+### Story Points (estimation en jours)
+**5**
 
-**Priorité** : Moyenne
-
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les classes et méthodes concernées sont identifiées
+- [x] Le contrôleur et la vue sont déjà fonctionnels
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 ---
 
 ## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
@@ -200,9 +206,16 @@ Afin de suivre précisément la répartition des tâches et l’implication des 
 - Les données s’affichent dans la console via SprindoVueImpl.
 - L’appel de cette méthode est accessible via l’option 12 du menu principal.
 
-**Story Points** : 6
+### Story Points (estimation en jours)
+**6**
 
-**Priorité** : Moyenne
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les identifiants projet et sprint sont gérés dans le contrôleur
+- [x] Les cas d’erreur et de sprint vide sont prévus
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -224,10 +237,16 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
     Le menu s’affiche correctement après exécution de l’application.
     Aucun conflit ou duplication d’option avec les menus précédents.
 
-**Story Points** : 8
+### Story Points (estimation en jours)
+**8**
 
-**Priorité** : Haute
-
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les nouvelles options sont définies et testées dans le menu principal
+- [x] Les liens vers le contrôleur sont établis
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -324,7 +343,7 @@ Afin d’automatiser le contrôle du style de code et assurer la conformité aux
 
 ---
 
-## Itération-15 : Faire la documentation du DoR des récits utilisateurs
+## Itération-15 : Documentation du DoR des récits utilisateurs
 
 ## Description
 
@@ -341,13 +360,19 @@ Afin de formaliser les conditions d’acceptation initiales de chaque récit uti
 - Les récits sont numérotés et classés par ordre d’itération.
 - Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
 
-**Story Points** : 4
+### Story Points (estimation en jours)
+**4**
 
-**Priorité** : Basse
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard
+- [x] Les critères d’acceptation sont validés
+- [x] Le contenu à documenter est complet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
-## Itération-16 : Faire la documentation du DoD des récits utilisateurs complétés (Definition of Done)
+## Itération-16 : Documentation du DoD des récits utilisateurs complétés (Definition of Done)
 
 ## Description
 
@@ -363,10 +388,15 @@ Afin de documenter les critères de complétion et de validation des récits uti
 - Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
 - Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
 
-**Story Points** : 4
+### Story Points (estimation en jours)
+**4** 
 
-**Priorité** : Basse
-
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les sections DoD sont définies et prêtes à être remplies
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -391,9 +421,16 @@ Afin de garantir la fiabilité et la stabilité du module de statistiques.
 - Tous les tests passent avec succès (mvn test).
 - La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
 
-**Story Points** : 8
+### Story Points (estimation en jours)
+**8** 
 
-**Priorité** : Haute
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les classes de test et cas de test sont identifiés
+- [x] Le framework JUnit4 est intégré au projet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 
@@ -549,9 +586,15 @@ Afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 - Le fichier est ajouté, commité et poussé dans la branche `sprindo2_statistique`.
 - Le document est validé par le Scrum Master avant la revue de sprint.
 
-**Story Points** : 3
+### Story Points (estimation en jours)
+**3**
 
-**Priorité** : Basse
+### Definition of Ready (DoR)
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les sections et rôles à documenter sont identifiés
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 ---
 

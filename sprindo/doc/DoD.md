@@ -100,12 +100,12 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les méthodes afficherStatistiquesGlobales() sont implémentées et fonctionnelles dans SprindoControllerImpl.java.
-- La vue SprindoVueImpl affiche correctement le total :des projets, des sprints, des tâches, des utilisateurs.
+- Les méthodes `afficherStatistiquesGlobales()` sont implémentées et fonctionnelles dans `SprindoControllerImpl.java`.
+- La vue `SprindoVueImpl` affiche correctement le total :des projets, des sprints, des tâches, des utilisateurs.
 - Les résultats s’affichent proprement dans la console sans erreur d’exécution.
-- Les tests unitaires associés passent avec succès (StatistiquesTest.java).
+- Les tests unitaires associés passent avec succès (`StatistiquesTest.java`).
 - La couverture JaCoCo montre que la méthode est testée.
-- Le projet se compile sans erreur avec mvn clean test et mvn verify.
+- Le projet se compile sans erreur avec `mvn clean test` et `mvn verify`.
 - Les commits correspondants sont poussés sur la branche du sprint.
 
 ---
@@ -114,12 +114,12 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- La méthode afficherStatistiquesSprint(String projetId,String sprintId) est implémentée
-  dans SprindoControllerImpl.java.
+- La méthode `afficherStatistiquesSprint`(String projetId,String sprintId) est implémentée
+  dans `SprindoControllerImpl.java`.
 - Les statistiques d’un sprint spécifique affichent : le nombre total de tâches, le nombre de développeurs actifs
-  distincts, la répartition par statut (À faire, En cours, Terminée, etc.).
+  distincts, la répartition par statut (`À faire`, `En cours`, `Terminée`).
 - La méthode gère les cas particuliers : sprint vide, ID invalide, aucun statut attribué.
-- L’affichage en console via SprindoVueImpl correspond au format prévu.
+- L’affichage en console via `SprindoVueImpl` correspond au format prévu.
 - Tous les tests JUnit liés à cette fonctionnalité passent avec succès.
 - Les commits sont revus et validés dans la merge request du sprint.
 
@@ -129,13 +129,13 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les options 11 et 12 sont ajoutées dans SprindoVueImpl.afficherMenu().
-- Les cas correspondants sont gérés dans le switch de Main.java.
+- Les options 11 et 12 sont ajoutées dans `SprindoVueImpl.afficherMenu()`.
+- Les cas correspondants sont gérés dans le `switch` de `Main.java`.
 - Le menu principal s’affiche correctement avec les nouvelles options visibles.
-- Les méthodes du contrôleur (afficherStatistiquesGlobales, afficherStatistiquesSprint) se lancent depuis le menu
+- Les méthodes du contrôleur (`afficherStatistiquesGlobales`, `afficherStatistiquesSprint`) se lancent depuis le menu
   sans erreur.
 - Un test manuel de navigation a confirmé le bon comportement en exécution.
-- Le commit final inclut les modifications de Main.java et SprindoVueImpl.java.
+- Le commit final inclut les modifications de `Main.java` et `SprindoVueImpl.java`.
 
 ---
 
@@ -187,19 +187,19 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier DoR.md est complet et à jour avec toutes les itérations du Sprint 2 (8, 9, 10, 15, 16, 17, 22).
-- Chaque récit comprend les sections : Description, Critères d’acceptation, Priorité, et Story Points.
+- Le fichier `DoR.md` est complet et à jour avec toutes les itérations du Sprint 2 (8, 9, 10, 15, 16, 17, 22).
+- Chaque récit comprend les sections : `Description`, `Critères d’acceptation`, `Story Points` et `Definition of Ready`.
 - Le fichier est formaté en Markdown sans erreur de structure.
 - Le contenu est validé par le Scrum Master avant le commit final.
 - Le document est versionné et push sur GitLab.
-
+  
 ---
 
 ## Itération-16 : Faire la documentation du DoD des récits utilisateurs complétés (Definition of Done)
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier DoD.md contient toutes les itérations terminées du Sprint 2.
+- Le fichier `DoD.md` contient toutes les itérations terminées du Sprint 2.
 - Chaque itération indique : les conditions de complétion, les tests exécutés, les validations réalisées,
   les fichiers modifiés.
 - Les critères sont clairs, mesurables et conformes au format du Sprint 1.
@@ -212,13 +212,13 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier StatistiquesTest.java est présent dans src/test/java/ca/uqam/sprindo/.
+- Le fichier `StatistiquesTest.java` est présent dans `src/test/java/ca/uqam/sprindo/`.
 - Les cas suivants sont validés : projet sans sprint, sprint sans tâche, plusieurs tâches du même statut,
   sprint avec tâches de statuts variés, statistiques globales avec plusieurs projets.
-- Tous les tests passent avec succès via mvn test.
-- Le rapport de couverture JaCoCo est généré (target/site/jacoco/index.html).
+- Tous les tests passent avec succès via `mvn test`.
+- Le rapport de couverture JaCoCo est généré (`target/site/jacoco/index.html`).
 - Le taux de couverture minimal attendu est atteint (≥ 80 % sur les classes statistiques).
-- Les résultats sont documentés dans test.md du dossier /doc/.
+- Les résultats sont documentés dans `test.md` du dossier `/doc/`.
 
 ---
 
@@ -287,9 +287,9 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 - Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier /doc/Equipe.md est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
+- Le fichier `/doc/Equipe.md` est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
   Collaboration et Validation).
-- Les responsabilités de chaque membre (Product Owner, Scrum Master, Développeurs) sont décrites avec exactitude.
+- Les responsabilités de chaque membre (`Product Owner`, `Scrum Master`, `Développeurs`) sont décrites avec exactitude.
 - Le format Markdown est valide et la mise en page est uniforme.
 - Le contenu a été revu et approuvé par le Scrum Master.
 - Le fichier a été ajouté, commité et poussé sur GitLab (git add sprindo/doc/Equipe.md → git commit → git push origin
