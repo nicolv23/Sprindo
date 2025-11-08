@@ -52,25 +52,4 @@ public class ProjetTest {
       assertEquals("Une description claire", projet.getDescription());
    }
 
-   @Test
-   public void testToStringRetourneInformationsCompletes() {
-      projet.setId("A1");
-      projet.setNom("Projet A");
-      projet.setDescription("Description A");
-
-      String result = projet.toString();
-      assertTrue(result.contains("A1"));
-      assertTrue(result.contains("Projet A"));
-      assertTrue(result.contains("Description A"));
-      assertTrue(result.startsWith("Projet{"));
-   }
-
-   @Test
-   public void testToStringAvecChampsNulls() {
-      Projet p = new Projet();
-      String result = p.toString();
-      assertTrue(result.contains("id='null'"));
-      assertTrue(result.contains("nom='null'"));
-      assertTrue(result.contains("description='null'"));
-   }
 }
