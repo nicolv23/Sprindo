@@ -1,3 +1,592 @@
+# Récits Utilisateurs (Sprint #2)
+
+## Itération-01 : Création du fichier `pom.xml`
+
+### User Story
+
+En tant que développeur,  
+Je veux créer un fichier `pom.xml` conforme aux standards Maven  
+Afin d’automatiser la compilation, l’exécution, les tests et le contrôle qualité du projet Java
+
+### Critères d’acceptation
+
+- Le fichier `pom.xml` est placé à la racine du projet
+- Il contient les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`
+- Il intègre les plugins Maven nécessaires : `compiler`, `exec`, `checkstyle` (profil Google)
+- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
+- La configuration est documentée dans le fichier `DoR.md`
+
+### Story Points (estimation en jours)
+
+**5**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les plugins et dépendances nécessaires sont identifiés
+- [x] Le fichier `google_checks.xml` est disponible ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-02 : Configuration de la structure du projet avec Maven
+
+### User Story
+
+En tant que développeur,  
+Je veux configurer la structure du projet avec Maven  
+Afin de faciliter le développement, l’intégration continue et la maintenance du projet dans un environnement cohérent
+
+### Critères d’acceptation
+
+- Le projet suit l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests
+- Le fichier `pom.xml` est présent à la racine du projet
+- Il contient les métadonnées, propriétés de compilation, dépendances (JUnit 4) et plugins (`compiler`, `exec`, `checkstyle`)
+- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
+- La configuration est documentée dans le fichier `DoR.md`
+
+### Story Points (estimation en jours)
+
+**8**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les plugins, dépendances et arborescence attendue sont identifiés
+- [x] Le fichier `google_checks.xml` est disponible ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product
+
+---
+
+## Itération-03 : Documentation du fichier `build.md`
+
+### User Story
+
+En tant que développeur,  
+Je veux documenter le fichier `build.md`  
+Afin de faciliter la prise en main du projet, la compilation, l’exécution et l’accès aux modules techniques comme les statistiques
+
+### Critères d’acceptation
+
+- Le fichier `build.md` est présent dans le dossier `/doc`
+- Il explique l’outil de build utilisé (Maven) et sa configuration
+- Il décrit la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests
+- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style de code avec Maven
+- Il mentionne les plugins Maven utilisés et les dépendances principales (JUnit)
+
+### Story Points (estimation en jours)
+
+**3**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les outils, plugins et dépendances à documenter sont identifiés
+- [x] Le module de statistiques est intégré ou prévu
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
+
+### User Story
+
+En tant que développeur,  
+Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
+Afin de garantir la fiabilité du code, détecter les régressions et valider les comportements attendus
+
+### Critères d’acceptation
+
+- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
+- Les cas d’ajout, de récupération et de gestion des erreurs sont couverts, y compris les doublons et les identifiants invalides
+- Les assertions valident les comportements attendus et les exceptions levées
+- Tous les tests s’exécutent avec succès via `mvn test`
+- La documentation des tests est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**8**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework de test (JUnit4) est intégré au projet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product
+
+---
+
+## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
+
+### User Story
+
+En tant que développeur,  
+Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
+Afin de garantir la fiabilité de la gestion des sprints par projet et détecter les erreurs ou régressions
+
+### Critères d’acceptation
+
+- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
+- Les cas d’ajout, de récupération et de validation de projet sont couverts, y compris les doublons et les identifiants invalides
+- Les assertions valident les comportements attendus et les exceptions levées
+- Tous les tests s’exécutent avec succès via `mvn test`
+- La documentation des tests est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework de test (JUnit4) est intégré au projet
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-08 : Fonctionnement des statistiques globales du projet
+
+## Description
+
+En tant que développeur,
+Je veux implémenter une fonctionnalité permettant d’afficher les statistiques globales de tous les projets
+Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (projets, sprints, tâches, utilisateurs).
+
+## Critères d'acceptation
+
+- La méthode afficherStatistiquesGlobales() du contrôleur calcule
+- Le nombre total de projets (ProjetImpl)
+- Le nombre total de sprints (SprintImpl)
+- Le nombre total de tâches (TacheImpl)
+- Le nombre total d’utilisateurs (UtilisateurImpl).
+- Les résultats sont affichés dans la console via SprindoVueImpl.
+- Les valeurs sont correctement comptabilisées même si certains projets n’ont pas encore de sprint.
+- L’appel de la méthode est intégré au menu principal (option 11).
+- Les tests unitaires de base passent avec succès (StatistiquesTest.java).
+
+**Story Points** : 5
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
+
+## Description
+
+En tant que développeur,
+Je veux afficher les statistiques détaillées d’un sprint spécifique d’un projet,
+Afin de suivre précisément la répartition des tâches et l’implication des développeurs dans ce sprint.
+
+## Critères d'acceptation
+
+- La méthode afficherStatistiquesSprint(String projetId, String sprintId) affiche
+- Le nombre total de tâches du sprint
+- Le nombre de développeurs actifs distincts
+- La répartition des tâches par statut (À faire, En cours, Terminée, etc.).
+- Si l’identifiant du projet ou du sprint est invalide, un message d’erreur est généré.
+- Si le sprint n’a aucune tâche, un message “Aucune tâche” s’affiche.
+- Les données s’affichent dans la console via SprindoVueImpl.
+- L’appel de cette méthode est accessible via l’option 12 du menu principal.
+
+**Story Points** : 6
+
+**Priorité** : Moyenne
+
+---
+
+## Itération-10 : Intégration de l’option statistiques dans le menu principal de l’application
+
+## Description
+
+En tant que développeur,
+je veux ajouter de nouvelles options dans le menu principal de Sprindo
+afin de permettre à l’utilisateur d’accéder facilement aux statistiques globales ou spécifiques à un sprint.
+
+## Critères d'acceptation
+
+Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
+
+11. Afficher les statistiques globales
+12. Afficher les statistiques d’un sprint spécifique
+    Le switch dans Main.java traite les cas 11 et 12 pour appeler les méthodes du contrôleur correspondantes.
+    Le menu s’affiche correctement après exécution de l’application.
+    Aucun conflit ou duplication d’option avec les menus précédents.
+
+**Story Points** : 8
+
+**Priorité** : Haute
+
+
+---
+
+## Itération-11 : Installation et configuration du plugin Checkstyle
+
+### User Story
+
+En tant que développeur,  
+Je veux installer et configurer le plugin Checkstyle dans le projet Maven  
+Afin d’automatiser le contrôle du style de code et garantir la conformité aux bonnes pratiques Java
+
+### Critères d’acceptation
+
+- Le plugin `maven-checkstyle-plugin` est ajouté au fichier `pom.xml`
+- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé
+- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
+- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
+- La configuration est documentée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**7**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-12 : Intégration du Checkstyle dans IntelliJ
+
+### User Story
+
+En tant que développeur,  
+Je veux intégrer le plugin Checkstyle dans IntelliJ  
+Afin de visualiser les erreurs de style en temps réel et améliorer la qualité du code dès l’écriture
+
+### Critères d’acceptation
+
+- Le plugin Checkstyle est installé dans IntelliJ via le marketplace ou les paramètres
+- Le fichier `google_checks.xml` est référencé dans les paramètres du plugin
+- Le plugin est configuré pour analyser automatiquement le code à l’ouverture ou à la sauvegarde des fichiers
+- Les violations de style sont visibles dans l’éditeur (soulignement, panneau de problèmes)
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement IntelliJ est utilisé par l’équipe de développement
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
+
+### User Story
+
+En tant que développeur,  
+Je veux configurer le fichier `pom.xml` avec le plugin Checkstyle  
+Afin d’automatiser le contrôle du style de code et assurer la conformité aux bonnes pratiques Java
+
+### Critères d’acceptation
+
+- Le plugin `maven-checkstyle-plugin` est ajouté dans le fichier `pom.xml`
+- Le fichier `google_checks.xml` est référencé correctement dans la configuration du plugin
+- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
+- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-15 : Faire la documentation du DoR des récits utilisateurs
+
+## Description
+
+En tant que membre de l’équipe,
+Je veux rédiger et documenter le fichier DoR.md
+Afin de formaliser les conditions d’acceptation initiales de chaque récit utilisateur du Sprint 2.
+
+## Critères d'acceptation
+
+- Le fichier DoR.md est mis à jour avec toutes les nouvelles itérations du Sprint 2.
+- Chaque récit utilisateur contient les sections :
+- Description, Critères d’acceptation, Priorité, et Story Points.
+- Le format Markdown est respecté et lisible.
+- Les récits sont numérotés et classés par ordre d’itération.
+- Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
+
+**Story Points** : 4
+
+**Priorité** : Basse
+
+---
+
+## Itération-16 : Faire la documentation du DoD des récits utilisateurs complétés (Definition of Done)
+
+## Description
+
+En tant que membre de l’équipe,
+Je veux rédiger le fichier `DoD.md`
+Afin de documenter les critères de complétion et de validation des récits utilisateurs réalisés dans le Sprint 2.
+
+## Critères d'acceptation
+
+- Le fichier DoD.md est créé ou mis à jour avec tous les récits terminés du Sprint 2.
+- Chaque itération documentée indique les critères de validation, les tests passés, et les livrables associés.
+- Le contenu est complet, sans erreur de syntaxe Markdown.
+- Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
+- Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
+
+**Story Points** : 4
+
+**Priorité** : Basse
+
+
+---
+
+## Itération-17 : Intégration des tests unitaires pour les fonctionnalités de statistiques
+
+## Description
+
+En tant que développeur,
+Je veux rédiger les tests unitaires JUnit 4 couvrant les fonctionnalités de statistiques globales et de sprint
+spécifique,
+Afin de garantir la fiabilité et la stabilité du module de statistiques.
+
+## Critères d'acceptation
+
+- Le fichier StatistiquesTest.java est créé dans src/test/java/ca/uqam/sprindo/.
+- Les cas suivants sont testés:
+    - Projet sans sprint
+    - Sprint sans tâche
+    - Plusieurs tâches d’un même statut
+    - Sprint avec tâches de statuts variés
+    - Statistiques globales avec plusieurs projets.
+- Tous les tests passent avec succès (mvn test).
+- La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
+
+**Story Points** : 8
+
+**Priorité** : Haute
+
+---
+
+## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
+
+### User Story
+
+En tant que développeur,  
+Je veux intégrer l’outil JaCoCo dans le projet Maven  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
+
+### Critères d’acceptation
+
+- Le plugin `jacoco-maven-plugin` est ajouté au fichier `pom.xml`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco` et consultable via un navigateur (`index.html`)
+- Il inclut les métriques de couverture par classe, méthode et ligne
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**7**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo est identifié et compatible avec le projet Maven
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+### Definition of Done (DoD)
+
+- [x] Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`
+- [x] Le rapport de couverture est généré sans erreur après `mvn test`
+- [x] Le rapport est accessible via le fichier `index.html` dans `target/site/jacoco`
+- [x] Les métriques de couverture sont visibles par classe, méthode et ligne
+- [x] La documentation est ajoutée dans `build.md`
+- [x] Le code est validé par les pairs
+- [x] Les commits sont poussés sur la branche du sprint
+
+---
+
+## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
+
+### User Story
+
+En tant que développeur,  
+Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
+
+### Critères d’acceptation
+
+- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
+- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-20 : Documentation du fichier test.md pour l’analyse des tests unitaires
+
+### User Story
+
+En tant que développeur,  
+Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
+Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
+
+### Critères d’acceptation
+
+- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
+- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
+- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
+- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`
+
+### Story Points (estimation en jours)
+
+**4**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
+- [x] L’environnement Maven est prêt à intégrer le plugin
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-21 : Correction des erreurs majeures avec CheckStyle
+
+### User Story
+
+En tant que développeur,  
+Je veux corriger les erreurs majeures identifiées par Checkstyle  
+Afin de garantir un code propre, cohérent et conforme aux standards définis par le profil Google
+
+### Critères d’acceptation
+
+- Les erreurs de style détectées par `mvn checkstyle:check` sont analysées et classées par gravité
+- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) sont corrigées dans l’ensemble du projet
+- Les fichiers modifiés sont revus pour garantir l’absence d’impact fonctionnel
+- La commande `mvn checkstyle:check` s’exécute sans générer d’erreurs majeures
+- Les modifications sont documentées dans `build.md` ou `test.md` selon les fichiers concernés
+
+### Story Points (estimation en jours)
+
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Le profil Google (`google_checks.xml`) est disponible et intégré
+- [x] Les erreurs majeures sont identifiées via `mvn checkstyle:check`
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-22 : Mise à jour du fichier Equipe.md
+
+## Description
+
+En tant que membre de l’équipe,
+Je veux mettre à jour le fichier `Equipe.md`,
+Afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet `Sprindo`.
+
+## Critères d'acceptation
+
+- Le fichier Equipe.md du dossier `/doc/` contient :
+    - La section Objectif du Sprint 2 ;
+    - La section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
+    - La sous-section Collaboration et Validation résumant la fin du sprint.
+- Le contenu reprend les informations validées sur Jira.
+- Le format Markdown est clair, cohérent et conforme aux standards du projet.
+- Le fichier est ajouté, commité et poussé dans la branche `sprindo2_statistique`.
+- Le document est validé par le Scrum Master avant la revue de sprint.
+
+**Story Points** : 3
+
+**Priorité** : Basse
+
+---
+
+## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
+
+### User Story
+
+En tant que développeur,  
+Je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données  
+Afin de fournir aux utilisateurs des indicateurs fiables, cohérents et toujours à jour
+
+### Critères d’acceptation
+
+- Les opérations sur les projets, sprints, tâches et utilisateurs déclenchent une mise à jour des statistiques
+- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées immédiatement
+- Les tests unitaires et d’intégration valident le recalcul des statistiques après chaque opération
+- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances
+- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests
+
+### Story Points (estimation en jours)
+
+**7**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les opérations déclencheuses et les méthodes de calcul sont identifiées
+- [x] L’environnement de test est prêt pour valider les mises à jour
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product
+
+
+## ----------------------------------------------------------------------------------------------------------
+
 # Récits Utilisateurs (Sprint #1)
 
 ## Itération-01 : Créer la structure du projet selon le modèle MVC
@@ -640,591 +1229,4 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 
 **Story Points** : 3
 
-## ----------------------------------------------------------------------------------------------------------
-
-# Récits Utilisateurs (Sprint #2)
-
-## Itération-01 : Création du fichier `pom.xml`
-
-### User Story
-
-En tant que développeur,  
-Je veux créer un fichier `pom.xml` conforme aux standards Maven  
-Afin d’automatiser la compilation, l’exécution, les tests et le contrôle qualité du projet Java
-
-### Critères d’acceptation
-
-- Le fichier `pom.xml` est placé à la racine du projet
-- Il contient les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`
-- Il intègre les plugins Maven nécessaires : `compiler`, `exec`, `checkstyle` (profil Google)
-- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
-- La configuration est documentée dans le fichier `DoR.md`
-
-### Story Points (estimation en jours)
-
-**5**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les plugins et dépendances nécessaires sont identifiés
-- [x] Le fichier `google_checks.xml` est disponible ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-02 : Configuration de la structure du projet avec Maven
-
-### User Story
-
-En tant que développeur,  
-Je veux configurer la structure du projet avec Maven  
-Afin de faciliter le développement, l’intégration continue et la maintenance du projet dans un environnement cohérent
-
-### Critères d’acceptation
-
-- Le projet suit l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests
-- Le fichier `pom.xml` est présent à la racine du projet
-- Il contient les métadonnées, propriétés de compilation, dépendances (JUnit 4) et plugins (`compiler`, `exec`, `checkstyle`)
-- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
-- La configuration est documentée dans le fichier `DoR.md`
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les plugins, dépendances et arborescence attendue sont identifiés
-- [x] Le fichier `google_checks.xml` est disponible ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product
-
----
-
-## Itération-03 : Documentation du fichier `build.md`
-
-### User Story
-
-En tant que développeur,  
-Je veux documenter le fichier `build.md`  
-Afin de faciliter la prise en main du projet, la compilation, l’exécution et l’accès aux modules techniques comme les statistiques
-
-### Critères d’acceptation
-
-- Le fichier `build.md` est présent dans le dossier `/doc`
-- Il explique l’outil de build utilisé (Maven) et sa configuration
-- Il décrit la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests
-- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style de code avec Maven
-- Il mentionne les plugins Maven utilisés et les dépendances principales (JUnit)
-
-### Story Points (estimation en jours)
-
-**3**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les outils, plugins et dépendances à documenter sont identifiés
-- [x] Le module de statistiques est intégré ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
-
-### User Story
-
-En tant que développeur,  
-Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
-Afin de garantir la fiabilité du code, détecter les régressions et valider les comportements attendus
-
-### Critères d’acceptation
-
-- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
-- Les cas d’ajout, de récupération et de gestion des erreurs sont couverts, y compris les doublons et les identifiants invalides
-- Les assertions valident les comportements attendus et les exceptions levées
-- Tous les tests s’exécutent avec succès via `mvn test`
-- La documentation des tests est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework de test (JUnit4) est intégré au projet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product
-
----
-
-## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
-
-### User Story
-
-En tant que développeur,  
-Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
-Afin de garantir la fiabilité de la gestion des sprints par projet et détecter les erreurs ou régressions
-
-### Critères d’acceptation
-
-- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
-- Les cas d’ajout, de récupération et de validation de projet sont couverts, y compris les doublons et les identifiants invalides
-- Les assertions valident les comportements attendus et les exceptions levées
-- Tous les tests s’exécutent avec succès via `mvn test`
-- La documentation des tests est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework de test (JUnit4) est intégré au projet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-08 : Fonctionnement des statistiques globales du projet
-
-## Description
-
-En tant que développeur,
-Je veux implémenter une fonctionnalité permettant d’afficher les statistiques globales de tous les projets
-Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (projets, sprints, tâches, utilisateurs).
-
-## Critères d'acceptation
-
-- La méthode afficherStatistiquesGlobales() du contrôleur calcule 
-- Le nombre total de projets (ProjetImpl) 
-- Le nombre total de sprints (SprintImpl) 
-- Le nombre total de tâches (TacheImpl) 
-- Le nombre total d’utilisateurs (UtilisateurImpl).
-- Les résultats sont affichés dans la console via SprindoVueImpl.
-- Les valeurs sont correctement comptabilisées même si certains projets n’ont pas encore de sprint.
-- L’appel de la méthode est intégré au menu principal (option 11).
-- Les tests unitaires de base passent avec succès (StatistiquesTest.java).
-
-**Story Points** : 5
-
-**Priorité** : Moyenne
-
----
-
-## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
-
-## Description
-
-En tant que développeur,
-Je veux afficher les statistiques détaillées d’un sprint spécifique d’un projet,
-Afin de suivre précisément la répartition des tâches et l’implication des développeurs dans ce sprint.
-
-## Critères d'acceptation
-
-- La méthode afficherStatistiquesSprint(String projetId, String sprintId) affiche 
-- Le nombre total de tâches du sprint  
-- Le nombre de développeurs actifs distincts 
-- La répartition des tâches par statut (À faire, En cours, Terminée, etc.).
-- Si l’identifiant du projet ou du sprint est invalide, un message d’erreur est généré.
-- Si le sprint n’a aucune tâche, un message “Aucune tâche” s’affiche.
-- Les données s’affichent dans la console via SprindoVueImpl.
-- L’appel de cette méthode est accessible via l’option 12 du menu principal.
-
-**Story Points** : 6
-
-**Priorité** : Moyenne
-
----
-
-## Itération-10 : Intégration de l’option statistiques dans le menu principal de l’application
-
-## Description
-
-En tant que développeur,
-je veux ajouter de nouvelles options dans le menu principal de Sprindo
-afin de permettre à l’utilisateur d’accéder facilement aux statistiques globales ou spécifiques à un sprint.
-
-## Critères d'acceptation
-
-Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
-
-11. Afficher les statistiques globales
-12. Afficher les statistiques d’un sprint spécifique
-    Le switch dans Main.java traite les cas 11 et 12 pour appeler les méthodes du contrôleur correspondantes.
-    Le menu s’affiche correctement après exécution de l’application.
-    Aucun conflit ou duplication d’option avec les menus précédents.
-
-**Story Points** : 8
-
-**Priorité** : Haute
-
-
----
-
-## Itération-11 : Installation et configuration du plugin Checkstyle
-
-### User Story
-
-En tant que développeur,  
-Je veux installer et configurer le plugin Checkstyle dans le projet Maven  
-Afin d’automatiser le contrôle du style de code et garantir la conformité aux bonnes pratiques Java
-
-### Critères d’acceptation
-
-- Le plugin `maven-checkstyle-plugin` est ajouté au fichier `pom.xml`
-- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé
-- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
-- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
-- La configuration est documentée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-12 : Intégration du Checkstyle dans IntelliJ
-
-### User Story
-
-En tant que développeur,  
-Je veux intégrer le plugin Checkstyle dans IntelliJ  
-Afin de visualiser les erreurs de style en temps réel et améliorer la qualité du code dès l’écriture
-
-### Critères d’acceptation
-
-- Le plugin Checkstyle est installé dans IntelliJ via le marketplace ou les paramètres
-- Le fichier `google_checks.xml` est référencé dans les paramètres du plugin
-- Le plugin est configuré pour analyser automatiquement le code à l’ouverture ou à la sauvegarde des fichiers
-- Les violations de style sont visibles dans l’éditeur (soulignement, panneau de problèmes)
-- La documentation de l’intégration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement IntelliJ est utilisé par l’équipe de développement
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
-
-### User Story
-
-En tant que développeur,  
-Je veux configurer le fichier `pom.xml` avec le plugin Checkstyle  
-Afin d’automatiser le contrôle du style de code et assurer la conformité aux bonnes pratiques Java
-
-### Critères d’acceptation
-
-- Le plugin `maven-checkstyle-plugin` est ajouté dans le fichier `pom.xml`
-- Le fichier `google_checks.xml` est référencé correctement dans la configuration du plugin
-- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
-- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-15 : Faire la documentation du DoR des récits utilisateurs
-
-## Description
-
-En tant que membre de l’équipe,
-Je veux rédiger et documenter le fichier DoR.md
-Afin de formaliser les conditions d’acceptation initiales de chaque récit utilisateur du Sprint 2.
-
-## Critères d'acceptation
-
-- Le fichier DoR.md est mis à jour avec toutes les nouvelles itérations du Sprint 2.
-- Chaque récit utilisateur contient les sections :
-- Description, Critères d’acceptation, Priorité, et Story Points.
-- Le format Markdown est respecté et lisible.
-- Les récits sont numérotés et classés par ordre d’itération.
-- Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
-
-**Story Points** : 4
-
-**Priorité** : Basse
-
----
-
-## Itération-16 : Faire la documentation du DoD des récits utilisateurs complétés (Definition of Done)
-
-## Description
-
-En tant que membre de l’équipe,
-Je veux rédiger le fichier `DoD.md`
-Afin de documenter les critères de complétion et de validation des récits utilisateurs réalisés dans le Sprint 2.
-
-## Critères d'acceptation
-
-- Le fichier DoD.md est créé ou mis à jour avec tous les récits terminés du Sprint 2.
-- Chaque itération documentée indique les critères de validation, les tests passés, et les livrables associés.
-- Le contenu est complet, sans erreur de syntaxe Markdown.
-- Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
-- Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
-
-**Story Points** : 4
-
-**Priorité** : Basse
-
-
----
-
-## Itération-17 : Intégration des tests unitaires pour les fonctionnalités de statistiques
-
-## Description
-
-En tant que développeur,
-Je veux rédiger les tests unitaires JUnit 4 couvrant les fonctionnalités de statistiques globales et de sprint
-spécifique,
-Afin de garantir la fiabilité et la stabilité du module de statistiques.
-
-## Critères d'acceptation
-
-- Le fichier StatistiquesTest.java est créé dans src/test/java/ca/uqam/sprindo/.
-- Les cas suivants sont testés:
-  - Projet sans sprint 
-  - Sprint sans tâche 
-  - Plusieurs tâches d’un même statut 
-  - Sprint avec tâches de statuts variés 
-  - Statistiques globales avec plusieurs projets.
-- Tous les tests passent avec succès (mvn test).
-- La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
-
-**Story Points** : 8
-
-**Priorité** : Haute
-
----
-
-## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
-
-### User Story
-
-En tant que développeur,  
-Je veux intégrer l’outil JaCoCo dans le projet Maven  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté au fichier `pom.xml`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco` et consultable via un navigateur (`index.html`)
-- Il inclut les métriques de couverture par classe, méthode et ligne
-- La documentation de l’intégration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo est identifié et compatible avec le projet Maven
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
-### Definition of Done (DoD)
-
-- [x] Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`
-- [x] Le rapport de couverture est généré sans erreur après `mvn test`
-- [x] Le rapport est accessible via le fichier `index.html` dans `target/site/jacoco`
-- [x] Les métriques de couverture sont visibles par classe, méthode et ligne
-- [x] La documentation est ajoutée dans `build.md`
-- [x] Le code est validé par les pairs
-- [x] Les commits sont poussés sur la branche du sprint
-
----
-
-## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
-
-### User Story
-
-En tant que développeur,  
-Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
-- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-20 : Documentation du fichier test.md pour l’analyse des tests unitaires
-
-### User Story
-
-En tant que développeur,  
-Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
-- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-21 : Correction des erreurs majeures avec CheckStyle
-
-### User Story
-
-En tant que développeur,  
-Je veux corriger les erreurs majeures identifiées par Checkstyle  
-Afin de garantir un code propre, cohérent et conforme aux standards définis par le profil Google
-
-### Critères d’acceptation
-
-- Les erreurs de style détectées par `mvn checkstyle:check` sont analysées et classées par gravité
-- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) sont corrigées dans l’ensemble du projet
-- Les fichiers modifiés sont revus pour garantir l’absence d’impact fonctionnel
-- La commande `mvn checkstyle:check` s’exécute sans générer d’erreurs majeures
-- Les modifications sont documentées dans `build.md` ou `test.md` selon les fichiers concernés
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le profil Google (`google_checks.xml`) est disponible et intégré
-- [x] Les erreurs majeures sont identifiées via `mvn checkstyle:check`
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
----
-
-## Itération-22 : Mise à jour du fichier Equipe.md
-
-## Description
-
-En tant que membre de l’équipe,
-Je veux mettre à jour le fichier `Equipe.md`,
-Afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet `Sprindo`.
-
-## Critères d'acceptation
-
-- Le fichier Equipe.md du dossier `/doc/` contient :
-  - La section Objectif du Sprint 2 ;
-  - La section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
-  - La sous-section Collaboration et Validation résumant la fin du sprint.
-- Le contenu reprend les informations validées sur Jira.
-- Le format Markdown est clair, cohérent et conforme aux standards du projet.
-- Le fichier est ajouté, commité et poussé dans la branche `sprindo2_statistique`.
-- Le document est validé par le Scrum Master avant la revue de sprint.
-
-**Story Points** : 3
-
-**Priorité** : Basse
-
----
-
-## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
-
-### User Story
-
-En tant que développeur,  
-Je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données  
-Afin de fournir aux utilisateurs des indicateurs fiables, cohérents et toujours à jour
-
-### Critères d’acceptation
-
-- Les opérations sur les projets, sprints, tâches et utilisateurs déclenchent une mise à jour des statistiques
-- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées immédiatement
-- Les tests unitaires et d’intégration valident le recalcul des statistiques après chaque opération
-- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances
-- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les opérations déclencheuses et les méthodes de calcul sont identifiées
-- [x] L’environnement de test est prêt pour valider les mises à jour
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product 
 
