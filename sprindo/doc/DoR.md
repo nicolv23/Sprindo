@@ -1230,3 +1230,48 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 **Story Points** : 3
 
 
+## Itération-26 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
+
+### Description
+
+En tant que développeur,
+je veux implémenter des tests unitaires complets pour la classe UtilisateurImpl
+afin de garantir la fiabilité de la gestion des utilisateurs et détecter les régressions.
+
+### Critères d'acceptation
+
+- Les tests sont implémentés dans le fichier `UtilisateurImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
+- Tous les cas d'utilisation sont couverts : ajout, récupération, gestion des doublons, cas d'erreur
+- Les tests vérifient l'insensibilité à la casse pour les noms d'utilisateurs
+- Les copies défensives de la liste des utilisateurs sont validées
+- Les tests d'intégration avec le contrôleur sont inclus
+- Tous les tests s'exécutent avec succès via `mvn test`
+- La couverture de code est mesurée via JaCoCo
+
+**Priorité** : High
+
+**Story Points** : 8
+
+---
+
+## Itération-27 : Implémentation des tests unitaires JUnit4 pour TacheImpl
+
+### Description
+
+En tant que développeur,
+je veux implémenter des tests unitaires complets pour la classe TacheImpl
+afin de garantir la fiabilité de la gestion des tâches et valider tous les scénarios d'utilisation.
+
+### Critères d'acceptation
+
+- Les tests sont implémentés dans le fichier `TacheImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
+- Tous les cas d'utilisation sont couverts : ajout, récupération, assignation, changement de statut, suppression
+- Les cas d'erreur sont testés : paramètres null, identifiants invalides, doublons
+- Les tests d'intégration avec le contrôleur et la vue sont inclus
+- Les copies défensives des listes de tâches sont validées
+- Tous les tests s'exécutent avec succès via `mvn test`
+- La couverture de code est mesurée via JaCoCo
+
+**Priorité** : High
+
+**Story Points** : 10
