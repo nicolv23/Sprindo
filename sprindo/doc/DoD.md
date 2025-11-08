@@ -442,15 +442,21 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier `pom.xml` est présent à la racine du projet.
-- Il contient les métadonnées du projet (`groupId`, `artifactId`, `version`, `packaging`).
-- Il définit les propriétés de compilation (Java 1.8, UTF-8).
-- Il inclut les dépendances nécessaires (JUnit4).
-- Il intègre les plugins Maven : `compiler`, `exec`, `checkstyle`.
-- Les commandes comme mvn compile, mvn exec:java, mvn test et mvn checkstyle:check s’exécutent sans erreur.
-- Le fichier `google_checks.xml` est référencé correctement.
-- La configuration est documentée dans `DoR.md`.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le fichier `pom.xml` est créé et placé à la racine du projet.
+- Il contient les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`.
+- Les propriétés de compilation sont définies : Java 25 et encodage UTF-8.
+- Les dépendances nécessaires sont intégrées, notamment JUnit4 pour les tests unitaires.
+- Les plugins Maven requis sont configurés : `maven-compiler-plugin`, `exec-maven-plugin`, 
+`maven-checkstyle-plugin` avec le profil Google.
+- Les commandes suivantes s’exécutent sans erreur :
+    - `mvn compile`
+    - `mvn exec:java`
+    - `mvn test`
+    - `mvn checkstyle:check`
+- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé.
+- La configuration est documentée dans le fichier `DoR.md`.
+- Le code est validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -458,14 +464,23 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le projet suit l’arborescence standard Maven (`src/main/java`, `src/test/java`).
-- Le fichier `pom.xml` est présent et correctement configuré.
-- Les métadonnées, propriétés de compilation, dépendances et plugins sont définis.
-- Les commandes Maven (`compile`, `exec:java`, `test`, `checkstyle:check`) fonctionnent sans erreur.
-- Le fichier `google_checks.xml` est inclus et référencé.
-- La configuration est documentée dans `DoR.md`.
-- Le projet se compile et s’exécute correctement.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le fichier `pom.xml` est créé et placé à la racine du projet.
+- L’arborescence Maven standard est mise en place : `src/main/java` pour le code source et
+`src/test/java` pour les tests.
+- Le fichier `pom.xml` contient les métadonnées du projet (`groupId`, `artifactId`, `version`, `packaging`) 
+ainsi que les propriétés de compilation (Java 25, UTF-8).
+- Les dépendances nécessaires sont intégrées, notamment JUnit 4 pour les tests unitaires.
+- Les plugins Maven requis sont configurés : `maven-compiler-plugin`, `exec-maven-plugin`, `maven-checkstyle-plugin` 
+avec le profil Google.
+- Les commandes suivantes s’exécutent sans erreur :
+    - `mvn compile`
+    - `mvn exec:java`
+    - `mvn test`
+    - `mvn checkstyle:check`
+- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé.
+- La configuration est documentée dans le fichier `DoR.md`.
+- Le code est validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -473,15 +488,16 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier `build.md` est présent dans le dossier `/doc`.
-- Il explique l’outil de build Maven et sa configuration.
-- Il décrit la structure du projet (`src/main/java`, `src/test/java`).
-- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style.
-- Il mentionne les plugins Maven utilisés et les dépendances principales.
-- Il indique comment accéder au module de statistiques.
-- Le fichier est structuré en Markdown et validé par l’équipe.
-- Les instructions sont testées pour garantir leur exactitude.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le fichier `build.md` est créé et placé dans le dossier `/doc`.
+- Il décrit l’outil de build utilisé (Maven) ainsi que sa configuration.
+- Il présente la structure du projet : `src/main/java` pour le code source et `src/test/java` pour les tests.
+- Il fournit des instructions claires pour compiler, exécuter, tester et vérifier le style de code avec Maven.
+- Il mentionne les plugins Maven utilisés (comme `compiler`, `exec`, `checkstyle`) et les dépendances principales 
+(notamment JUnit).
+- Il inclut les instructions nécessaires pour accéder au module de statistiques.
+- La documentation est testée, relue et validée par l’équipe.
+- Le fichier est correctement structuré en Markdown.
+- Les commits sont poussés sur la branche du sprint.
 
 --- 
 
@@ -489,14 +505,15 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les tests unitaires JUnit4 sont implémentés dans `ProjetImplTest.java` et couvrent tous les cas définis.
-- Les cas d’ajout, de récupération et de gestion des erreurs sont correctement testés.
-- Les assertions valident les comportements attendus et les exceptions levées.
-- Les tests s’exécutent avec succès via la commande mvn test.
-- Le rapport JaCoCo montre une couverture effective des méthodes testées.
+- Les tests unitaires sont implémentés dans le fichier `ProjetImplTest.java`, situé dans le répertoire `src/test/java`.
+- Tous les cas définis sont couverts : ajout de projet, récupération, gestion des erreurs, doublons et
+identifiants invalides.
+- Les assertions valident les comportements attendus ainsi que les exceptions levées.
+- Tous les tests s’exécutent avec succès via la commande `mvn test`.
+- La couverture des tests est visible dans le rapport JaCoCo (si celui-ci est configuré).
 - La documentation des tests est ajoutée dans le fichier `build.md`.
-- Le projet se compile sans erreur avec la commande mvn clean test et mvn verify.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -505,14 +522,15 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les tests unitaires JUnit4 sont implémentés dans `SprintImplTest.java` et couvrent tous les cas définis.
-- Les cas d’ajout, de récupération et de validation de projet sont correctement testés.
-- Les assertions valident les comportements attendus et les exceptions levées.
-- Les tests s’exécutent avec succès via la commande mvn test.
-- Le rapport JaCoCo montre une couverture effective des méthodes testées.
+- Les tests unitaires sont implémentés dans le fichier `SprintImplTest.java`, situé dans le répertoire `src/test/java`.
+- Tous les cas définis sont couverts : ajout de sprint, récupération, validation de projet, gestion des erreurs, 
+doublons et identifiants invalides.
+- Les assertions valident les comportements attendus ainsi que les exceptions levées.
+- Tous les tests s’exécutent avec succès via la commande `mvn test`.
+- La couverture des tests est visible dans le rapport JaCoCo (si celui-ci est configuré).
 - La documentation des tests est ajoutée dans le fichier `build.md`.
-- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -534,7 +552,8 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- La méthode afficherStatistiquesSprint(String projetId,String sprintId) est implémentée dans SprindoControllerImpl.java.
+- La méthode afficherStatistiquesSprint(String projetId,String sprintId) est implémentée 
+dans SprindoControllerImpl.java.
 - Les statistiques d’un sprint spécifique affichent : le nombre total de tâches, le nombre de développeurs actifs
 distincts, la répartition par statut (À faire, En cours, Terminée, etc.).
 - La méthode gère les cas particuliers : sprint vide, ID invalide, aucun statut attribué.
@@ -555,6 +574,50 @@ Le récit utilisateur est considéré comme terminé lorsque :
 sans erreur.
 - Un test manuel de navigation a confirmé le bon comportement en exécution.
 - Le commit final inclut les modifications de Main.java et SprindoVueImpl.java.
+
+---
+
+## Itération-11 : Installation et configuration du plugin Checkstyle
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin `maven-checkstyle-plugin` est intégré dans le fichier `pom.xml` du projet.
+- Le fichier `google_checks.xml` est ajouté au projet et correctement référencé dans la configuration du plugin.
+- La commande `mvn checkstyle:check` s’exécute sans bloquer la compilation et 
+affiche les violations de style dans la console.
+- Le plugin est compatible avec Java 25 et l’encodage UTF-8.
+- La configuration est documentée dans le fichier `build.md`.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
+
+---
+
+## Itération-12 : Intégration du Checkstyle dans IntelliJ
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin Checkstyle est installé dans IntelliJ via le marketplace ou les paramètres.
+- Le fichier `google_checks.xml` est référencé dans les paramètres du plugin.
+- Le plugin est configuré pour analyser automatiquement le code à l’ouverture ou à la sauvegarde des fichiers.
+- Les violations de style sont visibles directement dans l’éditeur, via le soulignement
+du code et le panneau de problèmes.
+- La configuration est testée sur au moins une classe pour valider son bon fonctionnement.
+- La documentation de l’intégration est ajoutée dans le fichier `build.md`.
+- Les commits sont poussés sur la branche du sprint.
+
+---
+
+## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin `maven-checkstyle-plugin` est intégré dans le fichier `pom.xml` du projet.
+- Le fichier `google_checks.xml` est ajouté au projet et correctement référencé dans la configuration du plugin.
+- La commande `mvn checkstyle:check` s’exécute sans bloquer la compilation et détecte les violations de style.
+- Le plugin est compatible avec Java 25 et l’encodage UTF-8.
+- La configuration est testée sur au moins une classe pour valider son bon fonctionnement.
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -602,13 +665,14 @@ sprint avec tâches de statuts variés, statistiques globales avec plusieurs pro
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`.
-- Le rapport de couverture est généré automatiquement après la commande mvn test.
-- Le rapport est accessible dans `target/site/jacoco/index.html`.
-- Les métriques de couverture par classe, méthode et ligne sont visibles.
+- Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml` du projet.
+- Le rapport de couverture est généré automatiquement et sans erreur après l’exécution 
+des tests via la commande `mvn test`.
+- Le rapport est accessible via le fichier `index.html` situé dans le répertoire `target/site/jacoco`.
+- Les métriques de couverture sont visibles et détaillées par classe, méthode et ligne.
 - La documentation de l’intégration est ajoutée dans le fichier `build.md`.
-- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -616,14 +680,14 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le plugin `jacoco-maven-plugin` est configuré dans la section `<plugins>` du `pom.xml`.
-- Les phases `prepare-agent` et `report` sont correctement définies.
-- Le rapport est généré automatiquement après mvn test.
-- Le rapport est consultable dans `target/site/jacoco/index.html`.
-- La configuration est compatible avec Java 1.8 et l’encodage UTF-8.
-- La documentation est ajoutée dans le fichier `build.md`.
-- Le projet se compile sans erreur avec les commandes mvn clean test et mvn verify.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le plugin `jacoco-maven-plugin` est intégré dans la section `<plugins>` du fichier `pom.xml`.
+- Il est configuré pour s’exécuter automatiquement lors des phases `prepare-agent` et `report` du cycle de vie Maven.
+- Le rapport de couverture est généré sans erreur après l’exécution des tests via la commande `mvn test`.
+- Le rapport est accessible via le fichier `index.html` situé dans le répertoire `target/site/jacoco`.
+- Les métriques de couverture sont visibles par classe, méthode et ligne.
+- La configuration est compatible avec Java 25 et l’encodage UTF-8.
+- La documentation de cette configuration est ajoutée dans le fichier `build.md`.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -631,14 +695,15 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Le fichier `test.md` est présent à la racine ou dans le dossier `docs/`.
-- La stratégie de test, la structure, les outils et les objectifs de couverture sont clairement décrits.
-- Les résultats de couverture JaCoCo sont interprétés et commentés.
-- Les cas de test spécifiques au module de statistiques sont documentés.
-- Un lien vers la documentation officielle de JaCoCo est inclus.
-- Le fichier est structuré en Markdown et validé par un membre de l’équipe.
-- Les instructions sont testées pour garantir leur exactitude.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Le fichier `test.md` est créé et structuré en Markdown, placé à la racine du projet ou dans le dossier `docs/`.
+- Il décrit la stratégie de test adoptée, incluant l’utilisation de JUnit4, la couverture ciblée et la validation des comportements attendus.
+- Il explique la structure des tests : répertoire `src/test/java`, organisation par classe testée, conventions de nommage.
+- Il liste les outils utilisés : JUnit4 pour les tests unitaires, JaCoCo pour la couverture.
+- Il inclut un résumé des résultats de couverture générés par JaCoCo, avec une interprétation des zones bien couvertes et des zones à améliorer.
+- Il documente les cas de test spécifiques au module de statistiques.
+- Il contient un lien vers la documentation officielle de JaCoCo.
+- La documentation est relue et validée par un membre de l’équipe.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -646,13 +711,13 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les erreurs majeures détectées par la commande (mvn checkstyle:check) sont identifiées et corrigées.
-- Les violations critiques (indentation, nommage, complexité) sont résolues dans tout le projet.
-- Les fichiers modifiés sont revus pour garantir l’intégrité fonctionnelle.
-- La commande (mvn checkstyle:check) s’exécute sans erreur.
-- Les corrections respectent le profil Google (`google_checks.xml`).
-- Les modifications sont documentées dans `build.md` ou `test.md`.
-- Les commits correspondants sont poussés sur la branche du sprint.
+- Les erreurs de style majeures détectées par la commande `mvn checkstyle:check` sont analysées, classées par gravité et corrigées dans l’ensemble du projet.
+- Les violations critiques telles que l’indentation, les conventions de nommage, la complexité du code et les duplications sont résolues conformément au profil Google (`google_checks.xml`).
+- Les fichiers modifiés sont revus pour garantir qu’aucune régression fonctionnelle n’a été introduite.
+- La commande `mvn checkstyle:check` s’exécute sans générer d’erreurs majeures.
+- La documentation des corrections est ajoutée dans le fichier `build.md` ou `test.md`, selon les fichiers concernés.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
 
 ---
 
@@ -675,13 +740,10 @@ sprindo2_statistique).
 
 - Le récit utilisateur est considéré comme terminé lorsque :
 
-- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` affichent des données à jour immédiatement après toute modification :
-    - Ajout, suppression ou modification d’un projet, sprint ou tâche ;
-    - Changement de statut d’une tâche ;
-    - Assignation ou désassignation d’un utilisateur.
-- Les appels aux méthodes de recalcul des statistiques sont intégrés dans le contrôleur de manière centralisée, sans duplication ni impact sur les performances.
-- Des tests unitaires et d’intégration valident que les statistiques sont bien recalculées après chaque opération.
-- Les fichiers modifiés ont été revus pour garantir que le comportement fonctionnel de l’application reste correct.
-- Les modifications apportées sont documentées dans `build.md` ou `test.md` selon leur nature.
-- Le code respecte les règles du profil Checkstyle (`google_checks.xml`) et la commande (mvn checkstyle:check) ne génère aucune erreur.
-- Les commits sont poussés dans la branche `sprindo2_statistique`.
+- Les statistiques sont automatiquement recalculées après chaque modification des données liées aux projets, sprints, tâches et utilisateurs.
+- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent immédiatement les données actualisées.
+- Les tests unitaires et d’intégration valident le bon fonctionnement du recalcul des statistiques après chaque opération.
+- Les appels aux méthodes de calcul sont intégrés dans les contrôleurs de manière optimisée, sans duplication ni impact significatif sur les performances.
+- La documentation des modifications est ajoutée dans le fichier `build.md` ou `test.md`, selon qu’elles concernent la logique métier ou les tests.
+- Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
