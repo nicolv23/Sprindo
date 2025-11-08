@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Gestion des sprints par projet. - Stockage : projetId -> List<Sprint> - Vérifie (optionnel)
+ * Gestion des sprints par projet. - Stockage : projetId
  * l'existence du projet si un ProjetImpl est fourni. - Empêche les doublons de sprintId au sein
  * d'un même projet. - Retourne des copies en lecture pour protéger l'état interne.
  */

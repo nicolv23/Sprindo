@@ -91,13 +91,4 @@ public class Projet {
     this.description = description;
   }
 
-  /**
-   * Retourne une représentation textuelle du projet.
-   *
-   * @return une chaîne contenant l'id, le nom et la description
-   */
-  @Override
-  public String toString() {
-    return String.format("Projet{id='%s', nom='%s', description='%s'}", id, nom, description);
-  }
 }

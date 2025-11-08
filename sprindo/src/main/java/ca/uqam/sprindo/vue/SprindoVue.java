@@ -7,6 +7,9 @@ import ca.uqam.sprindo.modele.Utilisateur;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Interface représentant la vue de l'application Sprindo.
+ */
 public interface SprindoVue {
   void afficherMenu();
 

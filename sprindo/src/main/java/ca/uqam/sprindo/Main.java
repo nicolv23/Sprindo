@@ -7,8 +7,27 @@ import ca.uqam.sprindo.vue.SprindoVueImpl;
 import java.time.LocalDate;
 import java.util.Scanner;
 
+/**
+ * Classe principale de l'application Sprindo. Elle lance l'application et gère le menu interactif
+ * dans la console.
+ */
 public class Main {
 
+  /**
+   * Initialise l'application Sprindo en créant une instance de la vue et du contrôleur.
+   *
+   * @return une instance de SprindoController initialisée avec la vue par défaut.
+   */
+  public static SprindoController initialiserApplication() {
+    SprindoVue vue = new SprindoVueImpl();
+    return new SprindoControllerImpl(vue);
+  }
+
+  /**
+   * Point d'entrée principal du programme.
+   *
+   * @param args arguments passés à la ligne de commande.
+   */
   public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
 
@@ -30,11 +49,15 @@ public class Main {
         continue;
       }
 
+      String projetId;
+      String sprintId;
+      String tacheId;
+      int numero;
       switch (choix) {
         case 1:
           // Ajouter un projet
           System.out.print("ID du projet : ");
-          String projetId = sc.nextLine();
+          projetId = sc.nextLine();
           System.out.print("Nom du projet : ");
           String nom = sc.nextLine();
           System.out.print("Description : ");
@@ -52,9 +75,9 @@ public class Main {
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
-          String sprintId = sc.nextLine();
+          sprintId = sc.nextLine();
           System.out.print("Numéro du sprint : ");
-          int numero = Integer.parseInt(sc.nextLine());
+          numero = Integer.parseInt(sc.nextLine());
           System.out.print("Objectif du sprint : ");
           String objectif = sc.nextLine();
           System.out.print("Date de début (YYYY-MM-DD) : ");
@@ -78,7 +101,7 @@ public class Main {
           System.out.print("ID du sprint : ");
           sprintId = sc.nextLine();
           System.out.print("ID de la tâche : ");
-          String tacheId = sc.nextLine();
+          tacheId = sc.nextLine();
           System.out.print("Titre : ");
           String titre = sc.nextLine();
           System.out.print("Description : ");

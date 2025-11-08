@@ -2,7 +2,9 @@ package ca.uqam.sprindo.controleur;
 
 import java.time.LocalDate;
 
-/** */
+/** Interface principale du contrôleur Sprindo.
+ * Gère les interactions entre la vue et le modèle (projets, sprints, tâches, utilisateurs).
+ * */
 public interface SprindoController {
 
   /* ======================
