@@ -2,7 +2,7 @@
 
 ## Itération-01 : Création du fichier `pom.xml`
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux créer un fichier `pom.xml` conforme aux standards Maven  
@@ -33,7 +33,7 @@ Afin d’automatiser la compilation, l’exécution, les tests et le contrôle q
 
 ## Itération-02 : Configuration de la structure du projet avec Maven
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux configurer la structure du projet avec Maven  
@@ -64,7 +64,7 @@ Afin de faciliter le développement, l’intégration continue et la maintenance
 
 ## Itération-03 : Documentation du fichier `build.md`
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux documenter le fichier `build.md`  
@@ -95,7 +95,7 @@ Afin de faciliter la prise en main du projet, la compilation, l’exécution et 
 
 ## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
@@ -126,7 +126,7 @@ Afin de garantir la fiabilité du code, détecter les régressions et valider le
 
 ## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
@@ -155,6 +155,74 @@ Afin de garantir la fiabilité de la gestion des sprints par projet et détecter
 
 ---
 
+## Itération-06 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
+
+### Description
+
+En tant que développeur,
+je veux implémenter des tests unitaires complets pour la classe UtilisateurImpl
+afin de garantir la fiabilité de la gestion des utilisateurs et détecter les régressions.
+
+### Critères d'acceptation
+
+- Les tests sont implémentés dans le fichier `UtilisateurImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
+- Tous les cas d'utilisation sont couverts : ajout, récupération, gestion des doublons, cas d'erreur
+- Les tests vérifient l'insensibilité à la casse pour les noms d'utilisateurs
+- Les copies défensives de la liste des utilisateurs sont validées
+- Les tests d'intégration avec le contrôleur sont inclus
+- Tous les tests s'exécutent avec succès via `mvn test`
+- La couverture de code est mesurée via JaCoCo
+
+### Story Points (estimation en jours)
+
+**6**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework JUnit4 est intégré au projet
+- [x] L’environnement de test est prêt
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
+## Itération-07 : Implémentation des tests unitaires JUnit4 pour TacheImpl
+
+### Description
+
+En tant que développeur,
+je veux implémenter des tests unitaires complets pour la classe TacheImpl
+afin de garantir la fiabilité de la gestion des tâches et valider tous les scénarios d'utilisation.
+
+### Critères d'acceptation
+
+- Les tests sont implémentés dans le fichier `TacheImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
+- Tous les cas d'utilisation sont couverts : ajout, récupération, assignation, changement de statut, suppression
+- Les cas d'erreur sont testés : paramètres null, identifiants invalides, doublons
+- Les tests d'intégration avec le contrôleur et la vue sont inclus
+- Les copies défensives des listes de tâches sont validées
+- Tous les tests s'exécutent avec succès via `mvn test`
+- La couverture de code est mesurée via JaCoCo
+
+### Story Points (estimation en jours)
+
+**8**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les cas de test à couvrir sont identifiés et validés
+- [x] Le framework JUnit4 est intégré au projet
+- [x] L’environnement de test est prêt
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
 ## Itération-08 : Fonctionnement des statistiques globales du projet
 
 ## Description
@@ -176,15 +244,18 @@ Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (p
 - Les tests unitaires de base passent avec succès (StatistiquesTest.java).
 
 ### Story Points (estimation en jours)
+
 **5**
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
 - [x] Les critères d’acceptation sont clairs et validés
 - [x] Les classes et méthodes concernées sont identifiées
 - [x] Le contrôleur et la vue sont déjà fonctionnels
 - [x] L’équipe a estimé l’effort nécessaire
 - [x] Le récit est approuvé par le Product Owner
+
 ---
 
 ## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
@@ -207,9 +278,11 @@ Afin de suivre précisément la répartition des tâches et l’implication des 
 - L’appel de cette méthode est accessible via l’option 12 du menu principal.
 
 ### Story Points (estimation en jours)
+
 **6**
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
 - [x] Les critères d’acceptation sont clairs et validés
 - [x] Les identifiants projet et sprint sont gérés dans le contrôleur
@@ -238,9 +311,11 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
     Aucun conflit ou duplication d’option avec les menus précédents.
 
 ### Story Points (estimation en jours)
+
 **8**
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
 - [x] Les critères d’acceptation sont clairs et validés
 - [x] Les nouvelles options sont définies et testées dans le menu principal
@@ -252,7 +327,7 @@ Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
 
 ## Itération-11 : Installation et configuration du plugin Checkstyle
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux installer et configurer le plugin Checkstyle dans le projet Maven  
@@ -283,7 +358,7 @@ Afin d’automatiser le contrôle du style de code et garantir la conformité au
 
 ## Itération-12 : Intégration du Checkstyle dans IntelliJ
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux intégrer le plugin Checkstyle dans IntelliJ  
@@ -314,7 +389,7 @@ Afin de visualiser les erreurs de style en temps réel et améliorer la qualité
 
 ## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux configurer le fichier `pom.xml` avec le plugin Checkstyle  
@@ -343,6 +418,37 @@ Afin d’automatiser le contrôle du style de code et assurer la conformité aux
 
 ---
 
+## Itération-14 : Documentation du fichier qualite.md
+
+### Description
+
+En tant que développeur,  
+je veux documenter le fichier `qualite.md`  
+afin de formaliser les pratiques de qualité du projet et garantir leur application tout au long du développement
+
+### Critères d'acceptation
+
+- Le fichier `qualite.md` est présent à la racine du projet ou dans le dossier `docs/`
+- Il décrit les outils utilisés pour le contrôle qualité : Checkstyle, JaCoCo, JUnit4
+- Il explique les règles de style appliquées (profil Google) et les seuils de couverture attendus
+- Il précise les bonnes pratiques de nommage, de structuration du code et de gestion des exceptions
+- Il est structuré en Markdown et validé par un membre de l’équipe
+
+### Story Points (estimation en jours)
+
+**5**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les outils qualité à documenter sont identifiés (Checkstyle, JaCoCo, JUnit4)
+- [x] Les règles de style et objectifs de couverture sont définis
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
+
+---
+
 ## Itération-15 : Documentation du DoR des récits utilisateurs
 
 ## Description
@@ -361,9 +467,11 @@ Afin de formaliser les conditions d’acceptation initiales de chaque récit uti
 - Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
 
 ### Story Points (estimation en jours)
+
 **4**
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard
 - [x] Les critères d’acceptation sont validés
 - [x] Le contenu à documenter est complet
@@ -389,9 +497,11 @@ Afin de documenter les critères de complétion et de validation des récits uti
 - Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
 
 ### Story Points (estimation en jours)
+
 **4** 
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard
 - [x] Les critères d’acceptation sont clairs et validés
 - [x] Les sections DoD sont définies et prêtes à être remplies
@@ -422,9 +532,11 @@ Afin de garantir la fiabilité et la stabilité du module de statistiques.
 - La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
 
 ### Story Points (estimation en jours)
+
 **8** 
 
 ### Definition of Ready (DoR)
+
 - [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
 - [x] Les critères d’acceptation sont clairs et validés
 - [x] Les classes de test et cas de test sont identifiés
@@ -436,7 +548,7 @@ Afin de garantir la fiabilité et la stabilité du module de statistiques.
 
 ## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux intégrer l’outil JaCoCo dans le projet Maven  
@@ -476,7 +588,7 @@ Afin de suivre la couverture des tests unitaires et améliorer la qualité du co
 
 ## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
@@ -507,7 +619,7 @@ Afin de suivre la couverture des tests unitaires et améliorer la qualité du co
 
 ## Itération-20 : Documentation du fichier test.md pour l’analyse des tests unitaires
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
@@ -538,7 +650,7 @@ Afin de suivre la couverture des tests unitaires et améliorer la qualité du co
 
 ## Itération-21 : Correction des erreurs majeures avec CheckStyle
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux corriger les erreurs majeures identifiées par Checkstyle  
@@ -587,7 +699,8 @@ Afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 - Le document est validé par le Scrum Master avant la revue de sprint.
 
 ### Story Points (estimation en jours)
-**3**
+
+**2**
 
 ### Definition of Ready (DoR)
 - [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
@@ -600,7 +713,7 @@ Afin d’y préciser les rôles, responsabilités et contributions de d'un membr
 
 ## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
 
-### User Story
+### Description
 
 En tant que développeur,  
 Je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données  
@@ -626,6 +739,37 @@ Afin de fournir aux utilisateurs des indicateurs fiables, cohérents et toujours
 - [x] L’environnement de test est prêt pour valider les mises à jour
 - [x] L’équipe a estimé l’effort nécessaire
 - [x] Le récit est approuvé par le Product
+
+---
+
+## Itération-24 : Écriture du rapport pour le Sprint 2
+
+### Description
+
+En tant que développeur,  
+je veux rédiger le rapport du Sprint 2  
+afin de synthétiser les actions réalisées, les difficultés rencontrées et les axes d’amélioration pour les prochains sprints
+
+### Critères d'acceptation
+
+- Le rapport du Sprint 2 est rédigé dans un fichier `rapport_sprint2.md` placé dans le dossier `docs/`
+- Il présente les objectifs du sprint, les tâches réalisées, les points bloquants et les solutions apportées
+- Il inclut les métriques clés : couverture de test, conformité Checkstyle, avancement des récits utilisateurs
+- Il propose des recommandations pour améliorer l’organisation ou les pratiques techniques
+- Le rapport est relu et validé par au moins un membre de l’équipe
+
+### Story Points (estimation en jours)
+
+**5**
+
+### Definition of Ready (DoR)
+
+- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
+- [x] Les critères d’acceptation sont clairs et validés
+- [x] Les éléments à inclure dans le rapport sont identifiés
+- [x] Les métriques du sprint sont disponibles ou en cours de collecte
+- [x] L’équipe a estimé l’effort nécessaire
+- [x] Le récit est approuvé par le Product Owner
 
 
 ## ----------------------------------------------------------------------------------------------------------
@@ -1271,50 +1415,3 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 **Priorité** : Moyenne
 
 **Story Points** : 3
-
-
-## Itération-26 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
-
-### Description
-
-En tant que développeur,
-je veux implémenter des tests unitaires complets pour la classe UtilisateurImpl
-afin de garantir la fiabilité de la gestion des utilisateurs et détecter les régressions.
-
-### Critères d'acceptation
-
-- Les tests sont implémentés dans le fichier `UtilisateurImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
-- Tous les cas d'utilisation sont couverts : ajout, récupération, gestion des doublons, cas d'erreur
-- Les tests vérifient l'insensibilité à la casse pour les noms d'utilisateurs
-- Les copies défensives de la liste des utilisateurs sont validées
-- Les tests d'intégration avec le contrôleur sont inclus
-- Tous les tests s'exécutent avec succès via `mvn test`
-- La couverture de code est mesurée via JaCoCo
-
-**Priorité** : High
-
-**Story Points** : 8
-
----
-
-## Itération-27 : Implémentation des tests unitaires JUnit4 pour TacheImpl
-
-### Description
-
-En tant que développeur,
-je veux implémenter des tests unitaires complets pour la classe TacheImpl
-afin de garantir la fiabilité de la gestion des tâches et valider tous les scénarios d'utilisation.
-
-### Critères d'acceptation
-
-- Les tests sont implémentés dans le fichier `TacheImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
-- Tous les cas d'utilisation sont couverts : ajout, récupération, assignation, changement de statut, suppression
-- Les cas d'erreur sont testés : paramètres null, identifiants invalides, doublons
-- Les tests d'intégration avec le contrôleur et la vue sont inclus
-- Les copies défensives des listes de tâches sont validées
-- Tous les tests s'exécutent avec succès via `mvn test`
-- La couverture de code est mesurée via JaCoCo
-
-**Priorité** : High
-
-**Story Points** : 10

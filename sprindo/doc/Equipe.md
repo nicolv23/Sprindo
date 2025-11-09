@@ -79,7 +79,8 @@ Les principales tâches réalisées sont :
 
 
 ### 3. **Fawzi Ouakkouche** - *Développeur*
-- **Contribution : 30%**
+
+- **Contribution du projet : 30%**
 - **Responsibilités** :
   - Implémentation complète des tests unitaires** :
     - `UtilisateurImplTest.java` (14 tests) et `TacheImplTest.java` (20+ tests)
