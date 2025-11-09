@@ -752,7 +752,7 @@ afin de synthétiser les actions réalisées, les difficultés rencontrées et l
 
 ### Critères d'acceptation
 
-- Le rapport du Sprint 2 est rédigé dans un fichier `rapport_sprint2.md` placé dans le dossier `docs/`
+- Le rapport du Sprint 2 est rédigé dans un fichier `Rapport_Sprint_2.pdf` placé dans le dossier `doc/`
 - Il présente les objectifs du sprint, les tâches réalisées, les points bloquants et les solutions apportées
 - Il inclut les métriques clés : couverture de test, conformité Checkstyle, avancement des récits utilisateurs
 - Il propose des recommandations pour améliorer l’organisation ou les pratiques techniques

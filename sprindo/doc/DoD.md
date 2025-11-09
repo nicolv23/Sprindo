@@ -79,7 +79,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
-
 ## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
 
 Le récit utilisateur est considéré comme terminé lorsque :
@@ -93,6 +92,74 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - La documentation des tests est ajoutée dans le fichier `build.md`.
 - Le code est relu et validé par les pairs.
 - Les commits sont poussés sur la branche du sprint.
+
+---
+
+## Itération-06 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `UtilisateurImplTest.java` est créé dans `src/test/java/ca/uqam/sprindo/` avec 14 tests complets
+- Tous les tests suivants passent avec succès :
+    - `testAjouterUtilisateur()` : ajout d'un utilisateur valide
+    - `testAjouterUtilisateurDoublon()` : prévention des doublons insensibles à la casse
+    - `testGetUtilisateur()` : récupération d'un utilisateur existant
+    - `testGetUtilisateurInsensibleCasse()` : recherche insensible à la casse
+    - `testGetUtilisateurInexistant()` : gestion des utilisateurs non trouvés
+    - `testGetUtilisateurNomNull()` : gestion des paramètres null
+    - `testGetUtilisateursVide()` : liste vide initiale
+    - `testGetUtilisateurs()` : récupération de tous les utilisateurs
+    - `testGetUtilisateursCopieIndependante()` : validation des copies défensives
+    - `testAjouterUtilisateursNomsDifferentes()` : ajout multiple d'utilisateurs distincts
+    - `testModifierRoleUtilisateur()` : modification du rôle après récupération
+    - `testAfficherUtilisateurDepuisControleur()` : intégration avec le contrôleur
+    - `testAfficherUtilisateursDepuisControleur()` : affichage de tous les utilisateurs via contrôleur
+- La commande `mvn test` exécute tous les tests avec 100% de succès
+- Le rapport JaCoCo montre une couverture complète des méthodes de UtilisateurImpl
+- Le code est documenté avec des commentaires JavaDoc pour chaque méthode de test
+- Les tests sont revus et validés par au moins un autre membre de l'équipe
+- Les commits sont poussés sur la branche principale du projet
+
+---
+
+## Itération-07 : Implémentation des tests unitaires JUnit4 pour TacheImpl
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `TacheImplTest.java` est créé dans `src/test/java/ca/uqam/sprindo/` avec 20 tests complets
+- Tous les tests suivants passent avec succès :
+    - **Tests TacheImpl directs :**
+        - `testAjouterTache_NullTache()` : gestion des tâches null
+        - `testAjouterTache_TacheSansId()` : validation des identifiants obligatoires
+        - `testAjouterTache_ProjetInexistant()` : gestion des projets non trouvés
+        - `testAjouterTache_SprintInexistant()` : gestion des sprints non trouvés
+        - `testAjouterTache_Doublon()` : prévention des doublons d'identifiants
+        - `testGetTache_Inexistante()` : gestion des tâches non trouvées
+        - `testGetTache_NullId()` : gestion des identifiants null
+        - `testAssignerTache_Inexistante()` : assignation sur tâche inexistante
+        - `testAssignerTache_Valide()` : assignation réussie
+        - `testChangerStatut_TacheInexistante()` : changement de statut sur tâche inexistante
+        - `testChangerStatut_Valide()` : changement de statut réussi
+        - `testSupprimerTache_TacheInexistante()` : suppression silencieuse sur tâche inexistante
+        - `testSupprimerTache_Valide()` : suppression réussie
+        - `testGetTachesParSprint_Vide()` : gestion des sprints sans tâches
+        - `testGetTachesParSprint_CopieIndependante()` : validation des copies défensives
+        - `testAjouterEtRecupererTache_Valide()` : scénario complet d'ajout et récupération
+
+    - **Tests d'intégration avec contrôleur :**
+        - `testControllerAfficherTacheExistante()` : affichage d'une tâche existante
+        - `testControllerAfficherTacheInexistante()` : affichage d'une tâche inexistante
+        - `testControllerAfficherTachesSprint()` : affichage de toutes les tâches d'un sprint
+        - `testControllerAssignerTache_UtilisateurExistant()` : assignation avec utilisateur existant
+        - `testControllerAssignerTache_UtilisateurInexistant_CreationAutomatique()` : création automatique d'utilisateur
+        - `testControllerModifierStatutTache()` : modification de statut via contrôleur
+        - `testControllerSupprimerTacheEtAfficherListe()` : suppression et mise à jour de l'affichage
+- La commande `mvn test` exécute tous les tests avec 100% de succès
+- Le rapport JaCoCo montre une couverture complète des méthodes de TacheImpl
+- Les tests utilisent des mocks pour isoler les dépendances (vue, contrôleur)
+- Le code est documenté avec des commentaires JavaDoc pour chaque méthode de test
+- Les tests sont revus et validés par au moins un autre membre de l'équipe
+- Les commits sont poussés sur la branche principale du projet
 
 ---
 
@@ -183,6 +250,20 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ---
 
+## Itération-14 : Documentation du fichier qualite.md
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `qualite.md` est présent à la racine du projet ou dans le dossier `docs/`.
+- Le fichier est structuré en Markdown et respecte les conventions de documentation du projet.
+- Il décrit les outils de qualité utilisés : Checkstyle, JaCoCo, JUnit4.
+- Il explique les règles de style appliquées (profil Google) et les seuils de couverture attendus.
+- Il formalise les bonnes pratiques de nommage, de structuration du code et de gestion des exceptions.
+- Il est relu et validé par au moins un membre de l’équipe.
+- Les commits sont poussés sur la branche du sprint.
+
+---
+
 ## Itération-15 : Faire la documentation du DoR des récits utilisateurs (Definition of Ready)
 
 Le récit utilisateur est considéré comme terminé lorsque :
@@ -221,7 +302,6 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - Les résultats sont documentés dans `test.md` du dossier `/doc/`.
 
 ---
-
 
 ## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
 
@@ -285,7 +365,7 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ## Itération-22 : Mise à jour du fichier Equipe.md
 
-- Le récit utilisateur est considéré comme terminé lorsque :
+Le récit utilisateur est considéré comme terminé lorsque :
 
 - Le fichier `/doc/Equipe.md` est mis à jour avec toutes les sections du Sprint 2 (Objectif, Rôles et Contributions,
   Collaboration et Validation).
@@ -300,7 +380,7 @@ Le récit utilisateur est considéré comme terminé lorsque :
 
 ## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
 
-- Le récit utilisateur est considéré comme terminé lorsque :
+Le récit utilisateur est considéré comme terminé lorsque :
 
 - Les statistiques sont automatiquement recalculées après chaque modification des données liées aux projets, sprints, tâches et utilisateurs.
 - Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent immédiatement les données actualisées.
@@ -308,6 +388,20 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - Les appels aux méthodes de calcul sont intégrés dans les contrôleurs de manière optimisée, sans duplication ni impact significatif sur les performances.
 - La documentation des modifications est ajoutée dans le fichier `build.md` ou `test.md`, selon qu’elles concernent la logique métier ou les tests.
 - Le code est relu et validé par les pairs.
+- Les commits sont poussés sur la branche du sprint.
+
+---
+
+## Itération-24 : Écriture du rapport pour le Sprint 2
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier `Rapport_Sprint_2.pdf` est créé et placé dans le dossier `doc/`.
+- Le rapport présente les objectifs du sprint, les tâches réalisées, les blocages rencontrés et les solutions apportées.
+- Il inclut les métriques clés : couverture de test, conformité Checkstyle, avancement des récits utilisateurs.
+- Il propose des recommandations concrètes pour améliorer l’organisation ou les pratiques techniques.
+- Le contenu est structuré en Markdown, clair et lisible.
+- Le rapport est relu et validé par au moins un membre de l’équipe.
 - Les commits sont poussés sur la branche du sprint.
 
 ## ----------------------------------------------------------------------------------------------------------
@@ -747,69 +841,3 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - Le fichier est commit et push dans le dépôt principal du projet.
 - La documentation a été relue et validée par au moins un autre membre de l'équipe.
 - Le fichier peut être consulté et utilisé comme référence pour les validations futures.
-
-## Itération-26 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
-
-Le récit utilisateur est considéré comme terminé lorsque :
-
-- Le fichier `UtilisateurImplTest.java` est créé dans `src/test/java/ca/uqam/sprindo/` avec 14 tests complets
-- Tous les tests suivants passent avec succès :
-  - `testAjouterUtilisateur()` : ajout d'un utilisateur valide
-  - `testAjouterUtilisateurDoublon()` : prévention des doublons insensibles à la casse
-  - `testGetUtilisateur()` : récupération d'un utilisateur existant
-  - `testGetUtilisateurInsensibleCasse()` : recherche insensible à la casse
-  - `testGetUtilisateurInexistant()` : gestion des utilisateurs non trouvés
-  - `testGetUtilisateurNomNull()` : gestion des paramètres null
-  - `testGetUtilisateursVide()` : liste vide initiale
-  - `testGetUtilisateurs()` : récupération de tous les utilisateurs
-  - `testGetUtilisateursCopieIndependante()` : validation des copies défensives
-  - `testAjouterUtilisateursNomsDifferentes()` : ajout multiple d'utilisateurs distincts
-  - `testModifierRoleUtilisateur()` : modification du rôle après récupération
-  - `testAfficherUtilisateurDepuisControleur()` : intégration avec le contrôleur
-  - `testAfficherUtilisateursDepuisControleur()` : affichage de tous les utilisateurs via contrôleur
-- La commande `mvn test` exécute tous les tests avec 100% de succès
-- Le rapport JaCoCo montre une couverture complète des méthodes de UtilisateurImpl
-- Le code est documenté avec des commentaires JavaDoc pour chaque méthode de test
-- Les tests sont revus et validés par au moins un autre membre de l'équipe
-- Les commits sont poussés sur la branche principale du projet
-
----
-
-## Itération-27 : Implémentation des tests unitaires JUnit4 pour TacheImpl
-
-Le récit utilisateur est considéré comme terminé lorsque :
-
-- Le fichier `TacheImplTest.java` est créé dans `src/test/java/ca/uqam/sprindo/` avec 20 tests complets
-- Tous les tests suivants passent avec succès :
-  - **Tests TacheImpl directs :**
-    - `testAjouterTache_NullTache()` : gestion des tâches null
-    - `testAjouterTache_TacheSansId()` : validation des identifiants obligatoires
-    - `testAjouterTache_ProjetInexistant()` : gestion des projets non trouvés
-    - `testAjouterTache_SprintInexistant()` : gestion des sprints non trouvés
-    - `testAjouterTache_Doublon()` : prévention des doublons d'identifiants
-    - `testGetTache_Inexistante()` : gestion des tâches non trouvées
-    - `testGetTache_NullId()` : gestion des identifiants null
-    - `testAssignerTache_Inexistante()` : assignation sur tâche inexistante
-    - `testAssignerTache_Valide()` : assignation réussie
-    - `testChangerStatut_TacheInexistante()` : changement de statut sur tâche inexistante
-    - `testChangerStatut_Valide()` : changement de statut réussi
-    - `testSupprimerTache_TacheInexistante()` : suppression silencieuse sur tâche inexistante
-    - `testSupprimerTache_Valide()` : suppression réussie
-    - `testGetTachesParSprint_Vide()` : gestion des sprints sans tâches
-    - `testGetTachesParSprint_CopieIndependante()` : validation des copies défensives
-    - `testAjouterEtRecupererTache_Valide()` : scénario complet d'ajout et récupération
-  
-  - **Tests d'intégration avec contrôleur :**
-    - `testControllerAfficherTacheExistante()` : affichage d'une tâche existante
-    - `testControllerAfficherTacheInexistante()` : affichage d'une tâche inexistante
-    - `testControllerAfficherTachesSprint()` : affichage de toutes les tâches d'un sprint
-    - `testControllerAssignerTache_UtilisateurExistant()` : assignation avec utilisateur existant
-    - `testControllerAssignerTache_UtilisateurInexistant_CreationAutomatique()` : création automatique d'utilisateur
-    - `testControllerModifierStatutTache()` : modification de statut via contrôleur
-    - `testControllerSupprimerTacheEtAfficherListe()` : suppression et mise à jour de l'affichage
-- La commande `mvn test` exécute tous les tests avec 100% de succès
-- Le rapport JaCoCo montre une couverture complète des méthodes de TacheImpl
-- Les tests utilisent des mocks pour isoler les dépendances (vue, contrôleur)
-- Le code est documenté avec des commentaires JavaDoc pour chaque méthode de test
-- Les tests sont revus et validés par au moins un autre membre de l'équipe
-- Les commits sont poussés sur la branche principale du projet
