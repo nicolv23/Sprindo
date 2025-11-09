@@ -50,7 +50,7 @@ Les principales tâches réalisées sont :
 
 - Participation aux commits et validation sur la branche du sprint
 
-### 3. **Yehi Audrey Stephy Datcha** - *Développeuse* 
+### 2. **Yehi Audrey Stephy Datcha** - *Développeuse* 
 
 - **Contribution du projet** : **35%**
 - **Responsabilités** :
@@ -76,6 +76,28 @@ Les principales tâches réalisées sont :
     - Validation des résultats finaux sur **Jira** : itérations 8 à 10 et 17 (statistiques et tests unitaires)
       complétées
       et passées avec succès.
+
+
+### 3. **Fawzi Ouakkouche** - *Développeur*
+
+- **Contribution du projet : 30%**
+- **Responsibilités** :
+  - Implémentation complète des tests unitaires** :
+    - `UtilisateurImplTest.java` (14 tests) et `TacheImplTest.java` (20+ tests)
+    - Couverture exhaustive : CRUD, erreurs, intégration contrôleur, copies défensives
+
+  - Documentation qualité** :
+    - Rédaction de `qualite.md` avec configuration outils et bonnes pratiques
+    - Mise à jour de `DoR.md` et `DoD.md` pour les tests implémentés `UtilisateurImplTest.java` et `TacheImplTest.java`.
+
+  - Rapport de synthèse** :
+    - Rédaction du rapport Word complet du Sprint 2
+    - Intégration et analyse des 19 captures d'écran
+
+  - Validation qualité** :
+    - Exécution `mvn test` (100% succès)
+    - Contribution à la couverture 97% JaCoCo
+    - Résolution violations Checkstyle      
 
 ## Charte de l'équipe
 
