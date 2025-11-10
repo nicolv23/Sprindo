@@ -2,63 +2,27 @@
 
 ## Itération-01 : Création du fichier `pom.xml`
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux créer un fichier `pom.xml` conforme aux standards Maven  
-Afin d’automatiser la compilation, l’exécution, les tests et le contrôle qualité du projet Java
-
-### Critères d’acceptation
-
-- Le fichier `pom.xml` est placé à la racine du projet
-- Il contient les métadonnées du projet : `groupId`, `artifactId`, `version`, `packaging`
-- Il intègre les plugins Maven nécessaires : `compiler`, `exec`, `checkstyle` (profil Google)
-- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
-- La configuration est documentée dans le fichier `DoR.md`
-
-### Story Points (estimation en jours)
-
-**5**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les plugins et dépendances nécessaires sont identifiés
-- [x] Le fichier `google_checks.xml` est disponible ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard 
+- Les critères d’acceptation sont clairement définis (les commandes Maven s’exécutent sans erreur et le fichier contient les métadonnées et plugins requis).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (par exemple, la disponibilité du fichier `google_checks.xml` et la liste des plugins Maven).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-02 : Configuration de la structure du projet avec Maven
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux configurer la structure du projet avec Maven  
-Afin de faciliter le développement, l’intégration continue et la maintenance du projet dans un environnement cohérent
-
-### Critères d’acceptation
-
-- Le projet suit l’arborescence standard Maven : `src/main/java` pour le code source et `src/test/java` pour les tests
-- Le fichier `pom.xml` est présent à la racine du projet
-- Il contient les métadonnées, propriétés de compilation, dépendances (JUnit 4) et plugins (`compiler`, `exec`, `checkstyle`)
-- Les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur
-- La configuration est documentée dans le fichier `DoR.md`
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les plugins, dépendances et arborescence attendue sont identifiés
-- [x] Le fichier `google_checks.xml` est disponible ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product
+- Le récit utilisateur est rédigé selon le format standard 
+- Les critères d’acceptation sont clairement définis (le projet suit l’arborescence standard Maven et les commandes `mvn compile`, `mvn exec:java`, `mvn test`, `mvn checkstyle:check` s’exécutent sans erreur).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (la présence du fichier `pom.xml`, les dépendances JUnit 4 et les plugins Maven requis).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
@@ -66,710 +30,287 @@ Afin de faciliter le développement, l’intégration continue et la maintenance
 
 ### Description
 
-En tant que développeur,  
-Je veux documenter le fichier `build.md`  
-Afin de faciliter la prise en main du projet, la compilation, l’exécution et l’accès aux modules techniques comme les statistiques
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-### Critères d’acceptation
-
-- Le fichier `build.md` est présent dans le dossier `/doc`
-- Il explique l’outil de build utilisé (Maven) et sa configuration
-- Il décrit la structure du projet : `src/main/java` pour le code source, `src/test/java` pour les tests
-- Il inclut les instructions pour compiler, exécuter, tester et vérifier le style de code avec Maven
-- Il mentionne les plugins Maven utilisés et les dépendances principales (JUnit)
-
-### Story Points (estimation en jours)
-
-**3**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les outils, plugins et dépendances à documenter sont identifiés
-- [x] Le module de statistiques est intégré ou prévu
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (le fichier `build.md` est présent dans le dossier `/doc` et décrit la compilation, l’exécution, les tests et la vérification du style de code avec Maven).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (la documentation de l’outil de build Maven, la structure du projet, les plugins et dépendances principales comme JUnit).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **3 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-04 : Implémentation des tests unitaires JUnit4 pour `ProjetImpl`
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux implémenter des tests unitaires JUnit4 pour la classe `ProjetImpl`  
-Afin de garantir la fiabilité du code, détecter les régressions et valider les comportements attendus
-
-### Critères d’acceptation
-
-- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
-- Les cas d’ajout, de récupération et de gestion des erreurs sont couverts, y compris les doublons et les identifiants invalides
-- Les assertions valident les comportements attendus et les exceptions levées
-- Tous les tests s’exécutent avec succès via `mvn test`
-- La documentation des tests est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework de test (JUnit4) est intégré au projet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (les tests unitaires JUnit4 couvrent les cas d’ajout, de récupération et de gestion des erreurs pour la classe `ProjetImpl`, et s’exécutent avec succès via `mvn test`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (le framework **JUnit4** est intégré au projet et les cas de test à couvrir ont été identifiés et validés).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-05 : Implémentation des tests unitaires JUnit4 pour `SprintImpl`
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux implémenter des tests unitaires JUnit4 pour la classe `SprintImpl`  
-Afin de garantir la fiabilité de la gestion des sprints par projet et détecter les erreurs ou régressions
-
-### Critères d’acceptation
-
-- Les tests sont écrits avec JUnit4 et placés dans le répertoire `src/test/java`
-- Les cas d’ajout, de récupération et de validation de projet sont couverts, y compris les doublons et les identifiants invalides
-- Les assertions valident les comportements attendus et les exceptions levées
-- Tous les tests s’exécutent avec succès via `mvn test`
-- La documentation des tests est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework de test (JUnit4) est intégré au projet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (les tests unitaires JUnit4 pour la classe `SprintImpl` couvrent les cas d’ajout, de récupération et de validation de projet, y compris les doublons et les identifiants invalides, et s’exécutent avec succès via `mvn test`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (le framework **JUnit4** est intégré au projet et les cas de test à couvrir ont été identifiés et validés).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-06 : Implémentation des tests unitaires JUnit4 pour UtilisateurImpl
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-je veux implémenter des tests unitaires complets pour la classe UtilisateurImpl
-afin de garantir la fiabilité de la gestion des utilisateurs et détecter les régressions.
-
-### Critères d'acceptation
-
-- Les tests sont implémentés dans le fichier `UtilisateurImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
-- Tous les cas d'utilisation sont couverts : ajout, récupération, gestion des doublons, cas d'erreur
-- Les tests vérifient l'insensibilité à la casse pour les noms d'utilisateurs
-- Les copies défensives de la liste des utilisateurs sont validées
-- Les tests d'intégration avec le contrôleur sont inclus
-- Tous les tests s'exécutent avec succès via `mvn test`
-- La couverture de code est mesurée via JaCoCo
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework JUnit4 est intégré au projet
-- [x] L’environnement de test est prêt
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (tests unitaires JUnit4 couvrant tous les cas d’utilisation pour `UtilisateurImpl`, y compris doublons, erreurs et insensibilité à la casse).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (framework JUnit4 intégré, environnement de test prêt, cas de test identifiés).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-07 : Implémentation des tests unitaires JUnit4 pour TacheImpl
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-je veux implémenter des tests unitaires complets pour la classe TacheImpl
-afin de garantir la fiabilité de la gestion des tâches et valider tous les scénarios d'utilisation.
-
-### Critères d'acceptation
-
-- Les tests sont implémentés dans le fichier `TacheImplTest.java` dans `src/test/java/ca/uqam/sprindo/`
-- Tous les cas d'utilisation sont couverts : ajout, récupération, assignation, changement de statut, suppression
-- Les cas d'erreur sont testés : paramètres null, identifiants invalides, doublons
-- Les tests d'intégration avec le contrôleur et la vue sont inclus
-- Les copies défensives des listes de tâches sont validées
-- Tous les tests s'exécutent avec succès via `mvn test`
-- La couverture de code est mesurée via JaCoCo
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les cas de test à couvrir sont identifiés et validés
-- [x] Le framework JUnit4 est intégré au projet
-- [x] L’environnement de test est prêt
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (tests unitaires JUnit4 pour `TacheImpl`, couvrant ajout, récupération, assignation, changement de statut, suppression, cas d’erreur et intégration avec contrôleur et vue).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (framework JUnit4 intégré, copies défensives vérifiées, environnement de test prêt, cas de test identifiés).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-08 : Fonctionnement des statistiques globales du projet
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-Je veux implémenter une fonctionnalité permettant d’afficher les statistiques globales de tous les projets
-Afin d’obtenir une vision d’ensemble de l’activité du système Sprindo (projets, sprints, tâches, utilisateurs).
-
-## Critères d'acceptation
-
-- La méthode afficherStatistiquesGlobales() du contrôleur calcule
-- Le nombre total de projets (ProjetImpl)
-- Le nombre total de sprints (SprintImpl)
-- Le nombre total de tâches (TacheImpl)
-- Le nombre total d’utilisateurs (UtilisateurImpl).
-- Les résultats sont affichés dans la console via SprindoVueImpl.
-- Les valeurs sont correctement comptabilisées même si certains projets n’ont pas encore de sprint.
-- L’appel de la méthode est intégré au menu principal (option 11).
-- Les tests unitaires de base passent avec succès (StatistiquesTest.java).
-
-### Story Points (estimation en jours)
-
-**5**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les classes et méthodes concernées sont identifiées
-- [x] Le contrôleur et la vue sont déjà fonctionnels
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (méthode `afficherStatistiquesGlobales()` calcule et affiche nombre total de projets, sprints, tâches et utilisateurs via la console, même si certains projets n’ont pas de sprint).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (classes concernées identifiées, contrôleur et vue fonctionnels, tests unitaires de base existants).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-09 : Fonctionnement des statistiques d’un sprint spécifique
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-Je veux afficher les statistiques détaillées d’un sprint spécifique d’un projet,
-Afin de suivre précisément la répartition des tâches et l’implication des développeurs dans ce sprint.
-
-## Critères d'acceptation
-
-- La méthode afficherStatistiquesSprint(String projetId, String sprintId) affiche
-- Le nombre total de tâches du sprint
-- Le nombre de développeurs actifs distincts
-- La répartition des tâches par statut (À faire, En cours, Terminée, etc.).
-- Si l’identifiant du projet ou du sprint est invalide, un message d’erreur est généré.
-- Si le sprint n’a aucune tâche, un message “Aucune tâche” s’affiche.
-- Les données s’affichent dans la console via SprindoVueImpl.
-- L’appel de cette méthode est accessible via l’option 12 du menu principal.
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les identifiants projet et sprint sont gérés dans le contrôleur
-- [x] Les cas d’erreur et de sprint vide sont prévus
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (méthode `afficherStatistiquesSprint(String projetId, String sprintId)` affiche nombre de tâches, développeurs actifs, répartition par statut, gère les erreurs et sprint vide, données affichées via la console).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (identifiants projet et sprint gérés dans le contrôleur, cas d’erreur prévus).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-10 : Intégration de l’option statistiques dans le menu principal de l’application
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-je veux ajouter de nouvelles options dans le menu principal de Sprindo
-afin de permettre à l’utilisateur d’accéder facilement aux statistiques globales ou spécifiques à un sprint.
-
-## Critères d'acceptation
-
-Deux nouvelles options sont ajoutées dans SprindoVueImpl.afficherMenu() :
-
-11. Afficher les statistiques globales
-12. Afficher les statistiques d’un sprint spécifique
-    Le switch dans Main.java traite les cas 11 et 12 pour appeler les méthodes du contrôleur correspondantes.
-    Le menu s’affiche correctement après exécution de l’application.
-    Aucun conflit ou duplication d’option avec les menus précédents.
-
-### Story Points (estimation en jours)
-
-**8**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les nouvelles options sont définies et testées dans le menu principal
-- [x] Les liens vers le contrôleur sont établis
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (options 11 et 12 ajoutées dans le menu principal, switch dans Main.java appelle correctement les méthodes correspondantes, menu affiché correctement, pas de conflit).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (nouvelles options définies et testées, liens vers le contrôleur établis).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-11 : Installation et configuration du plugin Checkstyle
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux installer et configurer le plugin Checkstyle dans le projet Maven  
-Afin d’automatiser le contrôle du style de code et garantir la conformité aux bonnes pratiques Java
-
-### Critères d’acceptation
-
-- Le plugin `maven-checkstyle-plugin` est ajouté au fichier `pom.xml`
-- Le fichier `google_checks.xml` est présent dans le projet et correctement référencé
-- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
-- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
-- La configuration est documentée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-checkstyle-plugin` ajouté au `pom.xml`, fichier `google_checks.xml` présent, commande `mvn checkstyle:check` signale les violations, compatible Java 1.8 et UTF-8, configuration documentée dans `build.md`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (plugin et fichier `google_checks.xml` identifiés, environnement Maven prêt).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-12 : Intégration du Checkstyle dans IntelliJ
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux intégrer le plugin Checkstyle dans IntelliJ  
-Afin de visualiser les erreurs de style en temps réel et améliorer la qualité du code dès l’écriture
-
-### Critères d’acceptation
-
-- Le plugin Checkstyle est installé dans IntelliJ via le marketplace ou les paramètres
-- Le fichier `google_checks.xml` est référencé dans les paramètres du plugin
-- Le plugin est configuré pour analyser automatiquement le code à l’ouverture ou à la sauvegarde des fichiers
-- Les violations de style sont visibles dans l’éditeur (soulignement, panneau de problèmes)
-- La documentation de l’intégration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement IntelliJ est utilisé par l’équipe de développement
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin Checkstyle installé et configuré dans IntelliJ, `google_checks.xml` référencé, analyse automatique à l’ouverture ou sauvegarde, violations visibles dans l’éditeur, documentation ajoutée dans `build.md`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (plugin et fichier identifiés, environnement IntelliJ utilisé).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-13 : Configuration du fichier pom.xml avec l'intégration du Checkstyle
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux configurer le fichier `pom.xml` avec le plugin Checkstyle  
-Afin d’automatiser le contrôle du style de code et assurer la conformité aux bonnes pratiques Java
-
-### Critères d’acceptation
-
-- Le plugin `maven-checkstyle-plugin` est ajouté dans le fichier `pom.xml`
-- Le fichier `google_checks.xml` est référencé correctement dans la configuration du plugin
-- Le plugin est compatible avec Java 1.8 et l’encodage UTF-8
-- La commande `mvn checkstyle:check` signale les violations de style sans bloquer la compilation
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin Checkstyle et le fichier `google_checks.xml` sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-checkstyle-plugin` ajouté au `pom.xml`, fichier `google_checks.xml` correctement référencé, compatible Java 1.8 et UTF-8, `mvn checkstyle:check` signale les violations, documentation dans `build.md`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (plugin et fichier identifiés, environnement Maven prêt).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-14 : Documentation du fichier qualite.md
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-je veux documenter le fichier `qualite.md`  
-afin de formaliser les pratiques de qualité du projet et garantir leur application tout au long du développement
-
-### Critères d'acceptation
-
-- Le fichier `qualite.md` est présent à la racine du projet ou dans le dossier `docs/`
-- Il décrit les outils utilisés pour le contrôle qualité : Checkstyle, JaCoCo, JUnit4
-- Il explique les règles de style appliquées (profil Google) et les seuils de couverture attendus
-- Il précise les bonnes pratiques de nommage, de structuration du code et de gestion des exceptions
-- Il est structuré en Markdown et validé par un membre de l’équipe
-
-### Story Points (estimation en jours)
-
-**5**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les outils qualité à documenter sont identifiés (Checkstyle, JaCoCo, JUnit4)
-- [x] Les règles de style et objectifs de couverture sont définis
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le fichier `qualite.md` doit être présent à la racine ou dans `docs/`, documenter les outils de qualité (Checkstyle, JaCoCo, JUnit4), décrire les règles de style (profil Google), les seuils de couverture, les bonnes pratiques de nommage et structuration du code, et être validé par un membre de l’équipe.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : le contenu à documenter est identifié, le format Markdown est défini et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-15 : Documentation du DoR des récits utilisateurs
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que membre de l’équipe,
-Je veux rédiger et documenter le fichier DoR.md
-Afin de formaliser les conditions d’acceptation initiales de chaque récit utilisateur du Sprint 2.
-
-## Critères d'acceptation
-
-- Le fichier DoR.md est mis à jour avec toutes les nouvelles itérations du Sprint 2.
-- Chaque récit utilisateur contient les sections :
-- Description, Critères d’acceptation, Priorité, et Story Points.
-- Le format Markdown est respecté et lisible.
-- Les récits sont numérotés et classés par ordre d’itération.
-- Le fichier est ajouté au dépôt GitLab et relu par un membre de l’équipe.
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard
-- [x] Les critères d’acceptation sont validés
-- [x] Le contenu à documenter est complet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le fichier `DoR.md` doit être mis à jour avec toutes les nouvelles itérations du Sprint 2, chaque récit doit contenir les sections Description, Critères d’acceptation, Priorité, Story Points, les récits doivent être numérotés et classés, le format Markdown doit être respecté, et le fichier doit être ajouté au dépôt GitLab et relu.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : tout le contenu à documenter est complet et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-16 : Documentation du DoD des récits utilisateurs complétés (Definition of Done)
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que membre de l’équipe,
-Je veux rédiger le fichier `DoD.md`
-Afin de documenter les critères de complétion et de validation des récits utilisateurs réalisés dans le Sprint 2.
-
-## Critères d'acceptation
-
-- Le fichier DoD.md est créé ou mis à jour avec tous les récits terminés du Sprint 2.
-- Chaque itération documentée indique les critères de validation, les tests passés, et les livrables associés.
-- Le contenu est complet, sans erreur de syntaxe Markdown.
-- Le fichier est versionné dans GitLab et validé par un membre du Scrum Master.
-- Les sections “Fichiers modifiés”, “Tests associés”, et “Résultats observés” sont complétées.
-
-### Story Points (estimation en jours)
-
-**4** 
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les sections DoD sont définies et prêtes à être remplies
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le fichier `DoD.md` doit être créé ou mis à jour avec tous les récits terminés du Sprint 2, chaque itération doit indiquer les critères de validation, tests passés, livrables associés, sections “Fichiers modifiés”, “Tests associés”, “Résultats observés”, contenu complet et sans erreur Markdown, versionné dans GitLab et validé par un membre du Scrum Master.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : les sections DoD sont définies et prêtes à être remplies et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-17 : Intégration des tests unitaires pour les fonctionnalités de statistiques
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,
-Je veux rédiger les tests unitaires JUnit 4 couvrant les fonctionnalités de statistiques globales et de sprint
-spécifique,
-Afin de garantir la fiabilité et la stabilité du module de statistiques.
-
-## Critères d'acceptation
-
-- Le fichier StatistiquesTest.java est créé dans src/test/java/ca/uqam/sprindo/.
-- Les cas suivants sont testés:
-    - Projet sans sprint
-    - Sprint sans tâche
-    - Plusieurs tâches d’un même statut
-    - Sprint avec tâches de statuts variés
-    - Statistiques globales avec plusieurs projets.
-- Tous les tests passent avec succès (mvn test).
-- La couverture JaCoCo est générée et visible dans target/site/jacoco/index.html.
-
-### Story Points (estimation en jours)
-
-**8** 
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les classes de test et cas de test sont identifiés
-- [x] Le framework JUnit4 est intégré au projet
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le fichier `StatistiquesTest.java` est créé dans `src/test/java/ca/uqam/sprindo/` et couvre les cas : projet sans sprint, sprint sans tâche, plusieurs tâches d’un même statut, sprint avec tâches de statuts variés, statistiques globales avec plusieurs projets. Tous les tests passent (`mvn test`) et la couverture JaCoCo est générée et visible.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : les classes de test et cas de test sont identifiés, le framework JUnit4 est intégré, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-18 : Intégration de l’outil JaCoCo pour suivre les états des tests unitaires
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux intégrer l’outil JaCoCo dans le projet Maven  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté au fichier `pom.xml`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco` et consultable via un navigateur (`index.html`)
-- Il inclut les métriques de couverture par classe, méthode et ligne
-- La documentation de l’intégration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo est identifié et compatible avec le projet Maven
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
-
-### Definition of Done (DoD)
-
-- [x] Le plugin `jacoco-maven-plugin` est intégré dans le fichier `pom.xml`
-- [x] Le rapport de couverture est généré sans erreur après `mvn test`
-- [x] Le rapport est accessible via le fichier `index.html` dans `target/site/jacoco`
-- [x] Les métriques de couverture sont visibles par classe, méthode et ligne
-- [x] La documentation est ajoutée dans `build.md`
-- [x] Le code est validé par les pairs
-- [x] Les commits sont poussés sur la branche du sprint
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le plugin `jacoco-maven-plugin` doit être ajouté au `pom.xml`, le rapport généré après `mvn test` doit être accessible dans `target/site/jacoco/index.html`, inclure les métriques par classe, méthode et ligne, et la documentation ajoutée dans `build.md`.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : le plugin JaCoCo est identifié et compatible avec Maven, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-19 : Configuration du plugin JaCoCo dans `pom.xml`
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
-- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le plugin `jacoco-maven-plugin` est ajouté et configuré dans `<plugins>` pour les phases `prepare-agent` et `report`, le rapport est généré après `mvn test` et accessible dans `target/site/jacoco/index.html`, documentation mise à jour dans `build.md`.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : le plugin et ses phases sont identifiés, l’environnement Maven est prêt, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-20 : Documentation du fichier test.md pour l’analyse des tests unitaires
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux configurer le plugin `JaCoCo` dans le fichier `pom.xml`  
-Afin de suivre la couverture des tests unitaires et améliorer la qualité du code
-
-### Critères d’acceptation
-
-- Le plugin `jacoco-maven-plugin` est ajouté dans la section `<plugins>` du fichier `pom.xml`
-- Il est configuré pour s’exécuter lors des phases `prepare-agent` et `report`
-- Le rapport de couverture est généré automatiquement après l’exécution des tests via `mvn test`
-- Le rapport est accessible dans le répertoire `target/site/jacoco/index.html`
-- La documentation de cette configuration est ajoutée dans le fichier `build.md`
-
-### Story Points (estimation en jours)
-
-**4**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le plugin JaCoCo et ses phases d’exécution sont identifiés
-- [x] L’environnement Maven est prêt à intégrer le plugin
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : documenter l’intégration de `jacoco-maven-plugin` dans `pom.xml`, phases d’exécution `prepare-agent` et `report`, génération du rapport et consultation via `target/site/jacoco/index.html`, documentation ajoutée dans `build.md`.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : le plugin JaCoCo et ses phases sont identifiés, l’environnement Maven est prêt, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-21 : Correction des erreurs majeures avec CheckStyle
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux corriger les erreurs majeures identifiées par Checkstyle  
-Afin de garantir un code propre, cohérent et conforme aux standards définis par le profil Google
-
-### Critères d’acceptation
-
-- Les erreurs de style détectées par `mvn checkstyle:check` sont analysées et classées par gravité
-- Les violations majeures (indentation, noms de classes, méthodes, variables, complexité, etc.) sont corrigées dans l’ensemble du projet
-- Les fichiers modifiés sont revus pour garantir l’absence d’impact fonctionnel
-- La commande `mvn checkstyle:check` s’exécute sans générer d’erreurs majeures
-- Les modifications sont documentées dans `build.md` ou `test.md` selon les fichiers concernés
-
-### Story Points (estimation en jours)
-
-**6**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Le profil Google (`google_checks.xml`) est disponible et intégré
-- [x] Les erreurs majeures sont identifiées via `mvn checkstyle:check`
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : toutes les erreurs majeures détectées par `mvn checkstyle:check` doivent être corrigées, les fichiers modifiés relus, et les modifications documentées dans `build.md` ou `test.md`.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : profil Google intégré, erreurs majeures identifiées, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-22 : Mise à jour du fichier Equipe.md
 
-## Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que membre de l’équipe,
-Je veux mettre à jour le fichier `Equipe.md`,
-Afin d’y préciser les rôles, responsabilités et contributions de d'un membre pour le Sprint 2 du projet `Sprindo`.
-
-## Critères d'acceptation
-
-- Le fichier Equipe.md du dossier `/doc/` contient :
-    - La section Objectif du Sprint 2 ;
-    - La section Rôles et Contributions – Sprint 2 pour chaque membre (PO, SM, développeurs) ;
-    - La sous-section Collaboration et Validation résumant la fin du sprint.
-- Le contenu reprend les informations validées sur Jira.
-- Le format Markdown est clair, cohérent et conforme aux standards du projet.
-- Le fichier est ajouté, commité et poussé dans la branche `sprindo2_statistique`.
-- Le document est validé par le Scrum Master avant la revue de sprint.
-
-### Story Points (estimation en jours)
-
-**2**
-
-### Definition of Ready (DoR)
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les sections et rôles à documenter sont identifiés
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le fichier `Equipe.md` doit inclure les objectifs du Sprint 2, les rôles et contributions de chaque membre, et la sous-section Collaboration et Validation. Le contenu doit être conforme aux informations validées sur Jira et ajouté à la branche `sprindo2_statistique`.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : sections et rôles à documenter identifiés, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **2 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-23 : Garantir la mise à jour des statistiques après chaque modification
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-Je veux garantir que les statistiques sont automatiquement mises à jour après chaque modification des données  
-Afin de fournir aux utilisateurs des indicateurs fiables, cohérents et toujours à jour
-
-### Critères d’acceptation
-
-- Les opérations sur les projets, sprints, tâches et utilisateurs déclenchent une mise à jour des statistiques
-- Les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` reflètent les données actualisées immédiatement
-- Les tests unitaires et d’intégration valident le recalcul des statistiques après chaque opération
-- Les appels aux méthodes de calcul sont intégrés dans le contrôleur sans duplication ni impact sur les performances
-- Les modifications sont documentées dans `build.md` ou `test.md` selon qu’elles concernent la logique ou les tests
-
-### Story Points (estimation en jours)
-
-**7**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les opérations déclencheuses et les méthodes de calcul sont identifiées
-- [x] L’environnement de test est prêt pour valider les mises à jour
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : les opérations sur projets, sprints, tâches et utilisateurs doivent déclencher la mise à jour des statistiques, les méthodes `afficherStatistiquesGlobales()` et `afficherStatistiquesSprint(...)` doivent refléter les données actualisées, les tests unitaires et d’intégration doivent valider le recalcul, les appels aux méthodes de calcul intégrés dans le contrôleur, et les modifications documentées.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : opérations déclencheuses et méthodes de calcul identifiées, environnement de test prêt, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 ---
 
 ## Itération-24 : Écriture du rapport pour le Sprint 2
 
-### Description
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.
+Avant le début du développement, les éléments suivants doivent être en place :
 
-En tant que développeur,  
-je veux rédiger le rapport du Sprint 2  
-afin de synthétiser les actions réalisées, les difficultés rencontrées et les axes d’amélioration pour les prochains sprints
-
-### Critères d'acceptation
-
-- Le rapport du Sprint 2 est rédigé dans un fichier `Rapport_Sprint_2.pdf` placé dans le dossier `doc/`
-- Il présente les objectifs du sprint, les tâches réalisées, les points bloquants et les solutions apportées
-- Il inclut les métriques clés : couverture de test, conformité Checkstyle, avancement des récits utilisateurs
-- Il propose des recommandations pour améliorer l’organisation ou les pratiques techniques
-- Le rapport est relu et validé par au moins un membre de l’équipe
-
-### Story Points (estimation en jours)
-
-**5**
-
-### Definition of Ready (DoR)
-
-- [x] Le récit est rédigé selon le format standard (rôle, besoin, objectif)
-- [x] Les critères d’acceptation sont clairs et validés
-- [x] Les éléments à inclure dans le rapport sont identifiés
-- [x] Les métriques du sprint sont disponibles ou en cours de collecte
-- [x] L’équipe a estimé l’effort nécessaire
-- [x] Le récit est approuvé par le Product Owner
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis : le rapport du Sprint 2 doit être rédigé dans `Rapport_Sprint_2.pdf` dans `doc/`, présenter objectifs, tâches, points bloquants et solutions, inclure les métriques clés (couverture tests, conformité Checkstyle, avancement des récits), proposer des recommandations, et validé par au moins un membre de l’équipe.
+- Les éléments nécessaires au développement sont spécifiés et approuvés : éléments du rapport identifiés, métriques disponibles, et l’équipe a estimé l’effort.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.  
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
 
 
 ## ----------------------------------------------------------------------------------------------------------
