@@ -230,7 +230,9 @@ public class SprindoControllerImpl implements SprindoController {
         this.ajouterUtilisateur(utilisateurNom, "Membre");
       } catch (IllegalArgumentException e) {
         // Si une autre thread l'a créé entre-temps, on ignore
+        // no-op
       }
+
       u = utilisateurImpl.getUtilisateur(utilisateurNom);
       if (u == null) {
         throw new IllegalStateException("Impossible de créer l'utilisateur: " + utilisateurNom);
