@@ -228,10 +228,10 @@ public class SprindoControllerImpl implements SprindoController {
       // L'utilisateur n'existe pas encore : on le crée avec un rôle par défaut
       try {
         this.ajouterUtilisateur(utilisateurNom, "Membre");
-      } catch (IllegalArgumentException e) {
-        // Si une autre thread l'a créé entre-temps, on ignore
-        // no-op
+      } catch (Exception e) {
+        System.out.println("Erreur lors de l'assignation de la tâche : " + e.getMessage());
       }
+
 
       u = utilisateurImpl.getUtilisateur(utilisateurNom);
       if (u == null) {
