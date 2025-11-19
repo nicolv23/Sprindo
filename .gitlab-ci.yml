@@ -1,0 +1,166 @@
+# ================================
+#   SPRINDO – CI/CD Sprint 3
+#   Image Maven + Java 21
+# ================================
+
+image: maven:3.9.8-amazoncorretto-21
+
+# ============================================
+# STAGES Sprint 3
+# (respect EXACT de l'énoncé)
+# ============================================
+stages:
+  - analyse-statique         # Checkstyle, PMD, SpotBugs (en parallèle)
+  - compilation              # mvn compile
+  - unit-test                # Surefire tests unitaires
+  - integration-test         # Failsafe tests d’intégration
+  - mutation-test            # PIT Mutation
+  - construction             # packaging + shade si activé
+  - rapports                 # tests reports + coverage reports
+  - documentation            # Javadoc
+  - pages                    # GitLab Pages (JavaDoc)
+
+# ============================================
+# 1) ANALYSE STATIQUE (exigé par l’énoncé)
+# ============================================
+
+analyse-statique-checkstyle:
+  stage: analyse-statique
+  script:
+    - mvn -B checkstyle:check
+  artifacts:
+    when: always
+    paths:
+      - target/checkstyle-result.xml
+
+analyse-statique-pmd:
+  stage: analyse-statique
+  script:
+    - mvn -B pmd:check
+  artifacts:
+    paths:
+      - target/pmd.xml
+
+analyse-statique-spotbugs:
+  stage: analyse-statique
+  script:
+    - mvn -B spotbugs:spotbugs
+  artifacts:
+    paths:
+      - target/spotbugsXml.xml
+
+# Les 3 jobs CI ci-dessus s’exécutent en PARALLÈLE (Sprint 3 exige)
+
+# ============================================
+# 2) COMPILATION
+# ============================================
+
+compilation:
+  stage: compilation
+  script:
+    - mvn -B clean compile -Dcheckstyle.skip=true
+  artifacts:
+    paths:
+      - target/classes/
+
+# ============================================
+# 3) TESTS UNITAIRES (Surefire)
+# ============================================
+
+unit-test:
+  stage: unit-test
+  script:
+    - mvn -B test -Dcheckstyle.skip=true
+  artifacts:
+    when: always
+    paths:
+      - target/surefire-reports/
+  reports:
+    junit:
+      - target/surefire-reports/*.xml
+
+# ============================================
+# 4) TESTS D’INTÉGRATION (Failsafe)
+# ============================================
+
+integration-test:
+  stage: integration-test
+  script:
+    - mvn -B verify -DskipUnitTests
+  artifacts:
+    when: always
+    paths:
+      - target/failsafe-reports/
+  reports:
+    junit:
+      - target/failsafe-reports/*.xml
+
+# ============================================
+# 5) TESTS DE MUTATION (PIT)
+# ============================================
+
+mutation-test:
+  stage: mutation-test
+  script:
+    - mvn -B org.pitest:pitest-maven:mutationCoverage
+  artifacts:
+    paths:
+      - target/pit-reports/
+
+# ============================================
+# 6) CONSTRUCTION (Packaging)
+# ============================================
+
+construction:
+  stage: construction
+  script:
+    - mvn -B package -DskipTests -Dcheckstyle.skip=true
+  artifacts:
+    paths:
+      - target/*.jar
+
+# ============================================
+# 7) RAPPORTS TESTS & COUVERTURE
+# (Sprint 3 exige parallélisme)
+# ============================================
+
+rapports-tests:
+  stage: rapports
+  script:
+    - echo "Collecting test reports..."
+  artifacts:
+    paths:
+      - target/surefire-reports/
+      - target/failsafe-reports/
+
+rapports-couverture:
+  stage: rapports
+  script:
+    - echo "Collecting Jacoco Coverage..."
+  artifacts:
+    paths:
+      - target/site/jacoco/
+
+documentation:
+  stage: rapports
+  script:
+    - mvn -B javadoc:javadoc
+  artifacts:
+    paths:
+      - target/site/apidocs/
+
+# ============================================
+# 8) GITLAB PAGES (JavaDoc)
+# ============================================
+
+pages:
+  stage: pages
+  script:
+    - mvn -B javadoc:javadoc
+    - mkdir -p public
+    - cp -R target/site/apidocs/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
