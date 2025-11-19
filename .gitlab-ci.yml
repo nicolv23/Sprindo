@@ -1,28 +1,27 @@
-# ================================
+
 #   SPRINDO – CI/CD Sprint 3
 #   Image Maven + Java 21
-# ================================
+
 
 image: maven:3.9.8-amazoncorretto-21
 
-# ============================================
-# STAGES Sprint 3
-# (respect EXACT de l'énoncé)
-# ============================================
-stages:
-  - analyse-statique         # Checkstyle, PMD, SpotBugs (en parallèle)
-  - compilation              # mvn compile
-  - unit-test                # Surefire tests unitaires
-  - integration-test         # Failsafe tests d’intégration
-  - mutation-test            # PIT Mutation
-  - construction             # packaging + shade si activé
-  - rapports                 # tests reports + coverage reports
-  - documentation            # Javadoc
-  - pages                    # GitLab Pages (JavaDoc)
 
-# ============================================
-# 1) ANALYSE STATIQUE (exigé par l’énoncé)
-# ============================================
+# STAGES Sprint 3
+
+stages:
+  - analyse-statique
+  - compilation
+  - unit-test
+  - integration-test
+  - mutation-test
+  - construction
+  - rapports
+  - documentation
+  - pages
+
+
+# 1) ANALYSE STATIQUE (3 jobs en parallèle)
+
 
 analyse-statique-checkstyle:
   stage: analyse-statique
@@ -49,11 +48,9 @@ analyse-statique-spotbugs:
     paths:
       - target/spotbugsXml.xml
 
-# Les 3 jobs CI ci-dessus s’exécutent en PARALLÈLE (Sprint 3 exige)
 
-# ============================================
 # 2) COMPILATION
-# ============================================
+
 
 compilation:
   stage: compilation
@@ -63,9 +60,9 @@ compilation:
     paths:
       - target/classes/
 
-# ============================================
+
 # 3) TESTS UNITAIRES (Surefire)
-# ============================================
+
 
 unit-test:
   stage: unit-test
@@ -75,13 +72,13 @@ unit-test:
     when: always
     paths:
       - target/surefire-reports/
-  reports:
-    junit:
-      - target/surefire-reports/*.xml
+    reports:
+      junit:
+        - target/surefire-reports/*.xml
 
-# ============================================
+
 # 4) TESTS D’INTÉGRATION (Failsafe)
-# ============================================
+
 
 integration-test:
   stage: integration-test
@@ -91,13 +88,13 @@ integration-test:
     when: always
     paths:
       - target/failsafe-reports/
-  reports:
-    junit:
-      - target/failsafe-reports/*.xml
+    reports:
+      junit:
+        - target/failsafe-reports/*.xml
 
-# ============================================
+
 # 5) TESTS DE MUTATION (PIT)
-# ============================================
+
 
 mutation-test:
   stage: mutation-test
@@ -107,9 +104,9 @@ mutation-test:
     paths:
       - target/pit-reports/
 
-# ============================================
+
 # 6) CONSTRUCTION (Packaging)
-# ============================================
+
 
 construction:
   stage: construction
@@ -119,10 +116,9 @@ construction:
     paths:
       - target/*.jar
 
-# ============================================
-# 7) RAPPORTS TESTS & COUVERTURE
-# (Sprint 3 exige parallélisme)
-# ============================================
+
+# 7) RAPPORTS Sprint 3 (exigé en parallèle)
+
 
 rapports-tests:
   stage: rapports
@@ -149,9 +145,9 @@ documentation:
     paths:
       - target/site/apidocs/
 
-# ============================================
-# 8) GITLAB PAGES (JavaDoc)
-# ============================================
+
+# 8) GITLAB PAGES – Publication JavaDoc
+
 
 pages:
   stage: pages
