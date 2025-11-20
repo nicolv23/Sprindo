@@ -56,10 +56,19 @@ analyse-statique-spotbugs:
 compilation:
   stage: compilation
   script:
-    - mvn -B clean compile -Dcheckstyle.skip=true
+    # Compilation du projet Java avec Maven
+    - mvn -B compile -Dcheckstyle.skip=true
   artifacts:
+    when: always
     paths:
       - target/classes/
+  rules:
+    # Exécuter sur toutes les branches sauf main (protégée)
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    # Exécuter aussi lors des Merge Requests vers main
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
 
 # 3) TESTS UNITAIRES
@@ -109,7 +118,7 @@ mutation-test:
 construction:
   stage: construction
   script:
-    - mvn -B package -DskipTests -Dcheckstyle.skip=true
+    - mvn -B clean package -DskipTests -Dcheckstyle.skip=true
   artifacts:
     paths:
       - target/*.jar
@@ -129,7 +138,7 @@ rapports-tests:
 rapports-couverture:
   stage: rapports
   script:
-    - echo "Collecting Jacoco Coverage..."
+    - mvn -B jacoco:report
   artifacts:
     paths:
       - target/site/jacoco/
