@@ -1,31 +1,43 @@
 # SPRINDO – Documentation du CI/CD (Sprint 3)
 
 ## Image Maven + Java 21
-Le pipeline utilise l’image Docker suivante :
+Le pipeline CI/CD s’exécute dans un environnement Docker standardisé afin de garantir la reproductibilité des builds.  
+L’image utilisée est :
+
 - `maven:3.9.8-amazoncorretto-21`
+
+### Pourquoi cette image ?
+- Elle fournit **Maven 3.9.8** pour la gestion du cycle de vie du projet (compilation, tests, packaging).
+- Elle inclut **Amazon Corretto 21 (Java 21)**, une distribution LTS de Java, assurant compatibilité et stabilité.
+- Elle permet d’éviter les différences de configuration locales entre développeurs et assure un environnement homogène dans le pipeline.
 
 ---
 
 ## Exécution des jobs
-Tous les jobs s’exécutent dans le dossier contenant le `pom.xml` :
+Tous les jobs du pipeline sont exécutés dans le répertoire racine du projet, là où se trouve le fichier `pom.xml`.  
+Cela garantit que Maven peut accéder directement à la configuration du projet et aux dépendances.
 
 ```bash
 cd sprindo
 ```
 
+---
+
 ## Étapes de l'intégration CI/CD du Sprint 3
 
 Le pipeline est organisé en plusieurs étapes 
 
-- Analyse statique
-- Compilation
-- Tests unitaires
-- Tests d’intégration
-- Mutation test (PiTest)
-- Construction
-- Rapports
-- Documentation
-- Pages (GitLab Pages)
+| Étape                  | Description                                               | Jobs associés                                                                |
+|------------------------|-----------------------------------------------------------|------------------------------------------------------------------------------|
+| Analyse statique       | Vérifie la qualité et la conformité du code               | analyse-statique-checkstyle, analyse-statique-pmd, analyse-statique-spotbugs |
+| Compilation            | Compile le projet Java                                    | compilation                                                                  |
+| Tests unitaires        | Exécute les tests unitaires avec Surefire                 | unit-test                                                                    |
+| Tests d’intégration    | Valide l’intégration des modules avec Failsafe            | integration-test                                                             |
+| Mutation test (PiTest) | Évalue la robustesse des tests via mutations              | mutation-test                                                                |
+| Construction           | Génère le JAR final exécutable avec dépendances (Shade)   | construction                                                                 |
+| Rapports               | Collecte et génère les rapports de tests et de couverture | rapports-tests, rapports-couverture, documentation                           |
+| Documentation          | Génère la JavaDoc du projet                               | documentation                                                                |
+| Pages (GitLab Pages)   | Publie automatiquement la JavaDoc sur GitLab Pages        | pages                                                                        |
 
 ---
 
