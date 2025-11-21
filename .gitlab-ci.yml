@@ -119,9 +119,11 @@ construction:
   stage: construction
   script:
     - mvn -B clean package -DskipTests -Dcheckstyle.skip=true
+    - ls -lh target/*-shaded.jar
   artifacts:
+    when: on_success
     paths:
-      - target/*.jar
+      - target/*-shaded.jar
 
 
 # 7) RAPPORTS
