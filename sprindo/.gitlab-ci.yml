@@ -44,10 +44,10 @@ analyse-statique-pmd:
 analyse-statique-spotbugs:
   stage: analyse-statique
   script:
-    - mvn -B spotbugs:spotbugs
+    - mvn spotbugs:spotbugs
   artifacts:
     paths:
-      - target/spotbugsXml.xml
+      - target/spotbugs/
 
 # Les 3 jobs CI ci-dessus s’exécutent en PARALLÈLE (Sprint 3 exige)
 
