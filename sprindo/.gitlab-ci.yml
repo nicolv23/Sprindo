@@ -27,19 +27,23 @@ stages:
 analyse-statique-checkstyle:
   stage: analyse-statique
   script:
-    - mvn -B checkstyle:check
+    - mvn -B checkstyle:check checkstyle:checkstyle
   artifacts:
     when: always
     paths:
+      - target/site/checkstyle.html
       - target/checkstyle-result.xml
+    expire_in: never
 
 analyse-statique-pmd:
   stage: analyse-statique
   script:
-    - mvn -B pmd:check
+    - mvn -B pmd:check pmd:pmd
   artifacts:
     paths:
+      - target/site/pmd.html
       - target/pmd.xml
+    expire_in: never
 
 analyse-statique-spotbugs:
   stage: analyse-statique
@@ -47,7 +51,9 @@ analyse-statique-spotbugs:
     - mvn spotbugs:spotbugs
   artifacts:
     paths:
-      - target/spotbugs/
+      - target/site/spotbugs.html
+      - target/spotbugsXml.xml
+    expire_in: never
 
 # Les 3 jobs CI ci-dessus s’exécutent en PARALLÈLE (Sprint 3 exige)
 
