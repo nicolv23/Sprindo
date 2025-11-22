@@ -4,6 +4,7 @@ import ca.uqam.sprindo.controleur.SprindoController;
 import ca.uqam.sprindo.controleur.SprindoControllerImpl;
 import ca.uqam.sprindo.vue.SprindoVue;
 import ca.uqam.sprindo.vue.SprindoVueImpl;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -29,7 +30,7 @@ public class Main {
    * @param args arguments passés à la ligne de commande.
    */
   public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in);
+    Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
 
     // Création de la vue et du contrôleur
     SprindoVue vue = new SprindoVueImpl();
