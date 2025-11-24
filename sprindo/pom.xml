@@ -280,6 +280,30 @@
                 </executions>
             </plugin>
 
+            <!--Configurer le plugin Failsafe pour les tests d'intégration et générer le rapport-->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.1.2</version>
+                <configuration>
+                    <!-- Les tests d'intégration doivent finir par IT -->
+                    <includes>
+                        <include>**/*IT.java</include>
+                    </includes>
+                    <!-- Répertoire des rapports -->
+                    <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--Configuration du plugin PiTest pour les tests de mutation-->
             <plugin>
                 <groupId>org.pitest</groupId>
                 <artifactId>pitest-maven</artifactId>
@@ -341,6 +365,18 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>3.1.2</version>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>failsafe-report-only</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-project-info-reports-plugin</artifactId>
                 <version>3.9.0</version>
                 <reportSets>
@@ -366,48 +402,5 @@
             </plugin>
         </plugins>
     </reporting>
-
-//Configurer le plugin Failsafe pour les tests d'intégration
-<plugin>
-    <groupId>org.apache.maven.plugins</groupId>
-    <artifactId>maven-failsafe-plugin</artifactId>
-    <version>3.1.2</version>
-    <executions>
-        <execution>
-            <goals>
-                <goal>integration-test</goal>
-                <goal>verify</goal>
-            </goals>
-        </execution>
-    </executions>
-    <configuration>
-        <!-- Les tests d'intégration doivent finir par IT -->
-        <includes>
-            <include>**/*IT.java</include>
-        </includes>
-    </configuration>
-</plugin>
-
-
-//Générer le rapport de tests d'intégration
-<plugin>
-    <groupId>org.apache.maven.plugins</groupId>
-    <artifactId>maven-failsafe-plugin</artifactId>
-    <version>3.1.2</version>
-    <configuration>
-        <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
-        <includes>
-            <include>**/*IT.java</include>
-        </includes>
-    </configuration>
-    <executions>
-        <execution>
-            <goals>
-                <goal>integration-test</goal>
-                <goal>verify</goal>
-            </goals>
-        </execution>
-    </executions>
-</plugin>
 
 </project>
