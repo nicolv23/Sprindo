@@ -113,9 +113,6 @@ mutation-test:
     when: always
     paths:
       - target/pit-reports/
-    needs:
-      - job: compilation
-        artifacts: true
     expire_in: never
 
 # 6) CONSTRUCTION
