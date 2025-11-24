@@ -301,7 +301,7 @@
 
                     <!-- Indique les tests à utiliser -->
                     <targetTests>
-                        <param>ca.uqam.sprindo.Test*</param>
+                        <param>ca.uqam.sprindo.*Test</param>
                     </targetTests>
 
                     <outputFormats>
