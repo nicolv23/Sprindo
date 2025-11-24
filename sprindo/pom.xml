@@ -46,7 +46,6 @@
             </exclusions>
         </dependency>
 
-
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
@@ -288,15 +287,30 @@
                 <executions>
                     <execution>
                         <id>pit-report</id>
-                        <!-- optional, this example attached the goal into mvn test phase -->
                         <phase>test</phase>
                         <goals>
                             <goal>mutationCoverage</goal>
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
+                <configuration>
+                    <!-- Indique les classes à muter -->
+                    <targetClasses>
+                        <param>ca.uqam.sprindo.*</param>
+                    </targetClasses>
 
+                    <!-- Indique les tests à utiliser -->
+                    <targetTests>
+                        <param>ca.uqam.sprindo.Test*</param>
+                    </targetTests>
+
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>XML</param>
+                        <param>CSV</param>
+                    </outputFormats>
+                </configuration>
+            </plugin>
 
         </plugins>
     </build>
