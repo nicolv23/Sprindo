@@ -319,14 +319,12 @@
                 <configuration>
                     <!--Adaptation du package exacte-->
                     <targetClasses>
-                        <param>ca.uqam.sprindo.*</param>
+                        <param>ca.uqam.sprindo..*</param>
                     </targetClasses>
 
                     <!--Sélection des dossiers ciblés-->
                     <targetTests>
-                        <param>ca.uqam.sprindo.*Test</param>
-                        <param>ca.uqam.sprindo.*Tests</param>
-                        <param>ca.uqam.sprindo.*IT</param>
+                        <param>ca.uqam.sprindo..*Test</param>
                     </targetTests>
 
                     <outputFormats>
