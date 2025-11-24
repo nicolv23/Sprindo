@@ -303,7 +303,6 @@
                 </executions>
             </plugin>
 
-            <!--Configuration du plugin PiTest pour les tests de mutation-->
             <plugin>
                 <groupId>org.pitest</groupId>
                 <artifactId>pitest-maven</artifactId>
@@ -311,21 +310,23 @@
                 <executions>
                     <execution>
                         <id>pit-report</id>
-                        <phase>test</phase>
+                        <phase>verify</phase>
                         <goals>
                             <goal>mutationCoverage</goal>
                         </goals>
                     </execution>
                 </executions>
                 <configuration>
-                    <!-- Indique les classes à muter -->
+                    <!--Adaptation du package exacte-->
                     <targetClasses>
                         <param>ca.uqam.sprindo.*</param>
                     </targetClasses>
 
-                    <!-- Indique les tests à utiliser -->
+                    <!--Sélection des dossiers ciblés-->
                     <targetTests>
                         <param>ca.uqam.sprindo.*Test</param>
+                        <param>ca.uqam.sprindo.*Tests</param>
+                        <param>ca.uqam.sprindo.*IT</param>
                     </targetTests>
 
                     <outputFormats>

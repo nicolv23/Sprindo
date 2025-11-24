@@ -107,10 +107,12 @@ integration-test:
 mutation-test:
   stage: mutation-test
   script:
-    - mvn -B org.pitest:pitest-maven:mutationCoverage
+    - mvn -B pitest:mutationCoverage
   artifacts:
+    when: always
     paths:
       - target/pit-reports/
+    expire_in: never
 
 
 # 6) CONSTRUCTION
