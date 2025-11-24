@@ -5,7 +5,9 @@ import ca.uqam.sprindo.controleur.SprindoControllerImpl;
 import ca.uqam.sprindo.vue.SprindoVue;
 import ca.uqam.sprindo.vue.SprindoVueImpl;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.PrintStream;
 import org.junit.Test;
 
 import java.time.LocalDate;
@@ -29,7 +31,25 @@ public class SprindoTest {
       controller.afficherProjet("P7");
    }
 
-   @Test
+    @Test
+    public void testMainChoixInvalideAfficheMessage() {
+        String input = "99\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("Choix invalide"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+
+    @Test
    public void testMainAjouterProjet() {
       String input = "1\nP1\nNom projet\nDescription\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));
@@ -103,18 +123,24 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
-   public void testMainExecutionAvecChoixQuitter() {
-      String input = "10\n";
-      InputStream in = new ByteArrayInputStream(input.getBytes());
-      System.setIn(in);
+    @Test
+    public void testMainQuitterAfficheMessage() {
+        String input = "10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
 
-      Main.main(new String[]{});
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
 
-      System.setIn(System.in);
-   }
+        Main.main(new String[]{});
 
-   @Test
+        String console = out.toString();
+        assertTrue(console.contains("Fermeture de l'application"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainAfficherStatistiquesGlobales() {
       String input = "11\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));

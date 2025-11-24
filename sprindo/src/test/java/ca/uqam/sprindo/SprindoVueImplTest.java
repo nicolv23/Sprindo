@@ -2,7 +2,10 @@ package ca.uqam.sprindo;
 
 import ca.uqam.sprindo.modele.Projet;
 import ca.uqam.sprindo.modele.Sprint;
+import ca.uqam.sprindo.modele.Tache;
+import ca.uqam.sprindo.modele.Utilisateur;
 import ca.uqam.sprindo.vue.SprindoVueImpl;
+import java.util.Map;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -111,4 +114,99 @@ public class SprindoVueImplTest {
       assertTrue(output.contains("ID        : S1"));
       assertTrue(output.contains("ID        : S2"));
    }
+
+    @Test
+    public void testAfficherTache_Null() {
+        vue.afficherTache(null);
+        String output = outContent.toString();
+        assertTrue(output.contains("Aucune tâche à afficher."));
+    }
+
+    @Test
+    public void testAfficherTache_Valide() {
+        Tache tache = new Tache("T1", "Titre", "Desc", "À faire", "Alice");
+        vue.afficherTache(tache);
+        String output = outContent.toString();
+        assertTrue(output.contains("ID         : T1"));
+        assertTrue(output.contains("Titre      : Titre"));
+        assertTrue(output.contains("Assignée à : Alice"));
+    }
+
+    @Test
+    public void testAfficherTaches_Vide() {
+        vue.afficherTaches(Collections.emptyList());
+        String output = outContent.toString();
+        assertTrue(output.contains("Aucune tâche trouvée."));
+    }
+
+    @Test
+    public void testAfficherTaches_Valide() {
+        Tache t1 = new Tache("T1", "Titre1", "Desc1", "À faire", "Bob");
+        Tache t2 = new Tache("T2", "Titre2", "Desc2", "En cours", "Alice");
+        vue.afficherTaches(Arrays.asList(t1, t2));
+        String output = outContent.toString();
+        assertTrue(output.contains("ID         : T1"));
+        assertTrue(output.contains("ID         : T2"));
+    }
+
+    @Test
+    public void testAfficherUtilisateur_Null() {
+        vue.afficherUtilisateur(null);
+        String output = outContent.toString();
+        assertTrue(output.contains("Aucun utilisateur à afficher."));
+    }
+
+    @Test
+    public void testAfficherUtilisateur_Valide() {
+        Utilisateur u = new Utilisateur("Charlie", "Développeur");
+        vue.afficherUtilisateur(u);
+        String output = outContent.toString();
+        assertTrue(output.contains("Nom  : Charlie"));
+        assertTrue(output.contains("Rôle : Développeur"));
+    }
+
+    @Test
+    public void testAfficherStatistiques_Vide() {
+        Projet projet = new Projet("P1", "Nom", "Desc");
+        vue.afficherStatistiques(projet, 0, 0, Collections.emptyMap());
+        String output = outContent.toString();
+        assertTrue(output.contains("Aucune tâche."));
+    }
+
+    @Test
+    public void testAfficherStatistiques_Valide() {
+        Projet projet = new Projet("P1", "Nom", "Desc");
+        Map<String, Integer> stats = Collections.singletonMap("À faire", 3);
+        vue.afficherStatistiques(projet, 1, 3, stats);
+        String output = outContent.toString();
+        assertTrue(output.contains("Par statut    : À faire=3"));
+    }
+
+    @Test
+    public void testAfficherStatistiquesGlobales() {
+        vue.afficherStatistiquesGlobales(2, 3, 5, 4);
+        String output = outContent.toString();
+        assertTrue(output.contains("Nombre de projets     : 2"));
+        assertTrue(output.contains("Nombre total de sprints: 3"));
+        assertTrue(output.contains("Nombre total de tâches : 5"));
+        assertTrue(output.contains("Nombre d’utilisateurs  : 4"));
+    }
+
+    @Test
+    public void testAfficherStatistiquesSprint_Vide() {
+        Sprint sprint = new Sprint("S1", 1, "Objectif", LocalDate.now(), LocalDate.now().plusDays(7));
+        vue.afficherStatistiquesSprint(sprint, 0, 0, Collections.emptyMap());
+        String output = outContent.toString();
+        assertTrue(output.contains("Aucune tâche."));
+    }
+
+    @Test
+    public void testAfficherStatistiquesSprint_Valide() {
+        Sprint sprint = new Sprint("S1", 1, "Objectif", LocalDate.now(), LocalDate.now().plusDays(7));
+        Map<String, Integer> stats = Collections.singletonMap("Terminée", 2);
+        vue.afficherStatistiquesSprint(sprint, 5, 2, stats);
+        String output = outContent.toString();
+        assertTrue(output.contains("Par statut : Terminée=2"));
+    }
+
 }
