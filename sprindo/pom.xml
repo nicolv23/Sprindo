@@ -229,12 +229,24 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.4.1</version>
+                <version>3.6.2</version>
                 <configuration>
+                    <!-- Répertoire de sortie -->
                     <destDir>apidocs</destDir>
+                    <!-- Ne pas échouer sur warnings -->
                     <failOnWarnings>false</failOnWarnings>
+                    <!-- Désactive les vérifications trop strictes de doclint -->
+                    <doclint>none</doclint>
+                    <!-- Force l’encodage UTF-8 pour éviter les erreurs avec caractères spéciaux -->
+                    <additionalJOptions>
+                        <additionalJOption>-encoding</additionalJOption>
+                        <additionalJOption>UTF-8</additionalJOption>
+                        <additionalJOption>-charset</additionalJOption>
+                        <additionalJOption>UTF-8</additionalJOption>
+                    </additionalJOptions>
                 </configuration>
             </plugin>
+
 
             <!-- Plugin JXR -->
             <plugin>

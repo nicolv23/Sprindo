@@ -126,7 +126,7 @@ construction:
     - mvn -B package -DskipTests -Dcheckstyle.skip=true
   artifacts:
     paths:
-      - target/*.jar
+      - target/*-shaded.jar
 
 # ============================================
 # 7) RAPPORTS TESTS & COUVERTURE
@@ -137,26 +137,32 @@ rapports-tests:
   stage: rapports
   script:
     - echo "Collecting test reports..."
+    - mvn -B test
+    - mvn -B failsafe:integration-test failsafe:verify
   artifacts:
     paths:
       - target/surefire-reports/
       - target/failsafe-reports/
+    when: always
 
 rapports-couverture:
   stage: rapports
   script:
     - echo "Collecting Jacoco Coverage..."
+    - mvn -B jacoco:report
   artifacts:
     paths:
       - target/site/jacoco/
+    when: always
 
 documentation:
   stage: rapports
   script:
-    - mvn -B javadoc:javadoc
+    - mvn -B javadoc:javadoc -Dmaven.javadoc.failOnError=false
   artifacts:
     paths:
       - target/site/apidocs/
+    when: always
 
 # ============================================
 # 8) GITLAB PAGES (JavaDoc)
