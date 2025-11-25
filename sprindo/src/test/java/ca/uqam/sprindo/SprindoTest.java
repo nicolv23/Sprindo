@@ -48,21 +48,39 @@ public class SprindoTest {
         System.setOut(System.out);
     }
 
-
     @Test
-   public void testMainAjouterProjet() {
+    public void testMainAjouterProjet() {
       String input = "1\nP1\nNom projet\nDescription\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));
       Main.main(new String[]{});
       System.setIn(System.in);
    }
 
-   @Test
-   public void testMainAfficherProjets() {
-      String input = "2\n10\n";
-      System.setIn(new ByteArrayInputStream(input.getBytes()));
-      Main.main(new String[]{});
-      System.setIn(System.in);
+    @Test
+    public void testMainAjouterProjetAffichePrompts() {
+        String input = "1\nP1\nNom projet\nDescription\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("Nom du projet :"));
+        assertTrue(console.contains("Description :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
+    public void testMainAfficherProjets() {
+       String input = "2\n10\n";
+       System.setIn(new ByteArrayInputStream(input.getBytes()));
+       Main.main(new String[]{});
+       System.setIn(System.in);
    }
 
    @Test
@@ -75,7 +93,30 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainAjouterSprintAffichePrompts() {
+        // On crée d'abord le projet P3
+        String input = ""
+            + "1\nP3\nNom projet\nDesc projet\n" // ajouter projet
+            + "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n" // ajouter sprint
+            + "10\n"; // quitter
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("ID du sprint :"));
+        assertTrue(console.contains("Numéro du sprint :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainAfficherSprints() {
       String input = "4\nP3\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));
@@ -83,7 +124,66 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainAfficherSprintsAfficheMessage() {
+        String input = "4\nP3\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+
+    @Test
+    public void testMainAfficherProjetsAfficheMessage() {
+        String input = "2\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("Votre choix :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
+    public void testMainAjouterTacheAffichePrompts() {
+        String input = ""
+            + "1\nP3\nNom projet\nDesc projet\n" // créer projet
+            + "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n" // créer sprint
+            + "5\nP3\nS1\nT1\nTitre\nDesc\nÀ faire\n" // ajouter tâche
+            + "10\n"; // quitter
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("ID du sprint :"));
+        assertTrue(console.contains("ID de la tâche :"));
+        assertTrue(console.contains("Titre :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainAfficherTaches() {
       String input = "6\nP3\nS1\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));
@@ -91,7 +191,25 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainAfficherTachesAfficheMessage() {
+        String input = "6\nP3\nS1\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("ID du sprint :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainAssignerTache() {
       String input = "1\nP9\nProjet Assignation\nDesc\n" +
           "3\nP9\nS9\n1\nSprint objectif\n2025-01-01\n2025-01-15\n" +
@@ -103,7 +221,29 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainAssignerTacheAffichePrompts() {
+        String input = ""
+            + "1\nP3\nNom projet\nDesc projet\n"
+            + "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n"
+            + "5\nP3\nS1\nT1\nTitre\nDesc\nÀ faire\n"
+            + "7\nP3\nS1\nT1\nAlice\n"
+            + "10\n";
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("Nom de l'utilisateur :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainModifierStatutTache() {
       String input = "1\nP10\nProjet Statut\nDesc\n" +
           "3\nP10\nS10\n1\nSprint objectif\n2025-01-01\n2025-01-15\n" +
@@ -115,13 +255,53 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainModifierStatutTacheAffichePrompts() {
+        String input = ""
+            + "1\nP3\nNom projet\nDesc projet\n"
+            + "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n"
+            + "5\nP3\nS1\nT1\nTitre\nDesc\nÀ faire\n"
+            + "8\nP3\nS1\nT1\nTerminée\n"
+            + "10\n";
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("Nouveau statut :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainSupprimerTache() {
       String input = "9\nP3\nS1\nT1\n10\n";
       System.setIn(new ByteArrayInputStream(input.getBytes()));
       Main.main(new String[]{});
       System.setIn(System.in);
    }
+
+    @Test
+    public void testMainSupprimerTacheAffichePrompts() {
+        String input = "9\nP3\nS1\nT1\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("ID du sprint :"));
+        assertTrue(console.contains("ID de la tâche :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
 
     @Test
     public void testMainQuitterAfficheMessage() {
@@ -148,7 +328,46 @@ public class SprindoTest {
       System.setIn(System.in);
    }
 
-   @Test
+    @Test
+    public void testMainAfficherStatistiquesGlobalesAfficheMessage() {
+        String input = "11\n10\n";
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("Votre choix :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
+    public void testMainAfficherStatistiquesSprintAffichePrompts() {
+        String input = ""
+            + "1\nP3\nNom projet\nDesc projet\n"
+            + "3\nP3\nS1\n1\nObjectif\n2025-01-01\n2025-01-15\n"
+            + "5\nP3\nS1\nT1\nTitre\nDesc\nÀ faire\n"
+            + "12\nP3\nS1\n"
+            + "10\n";
+
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out));
+
+        Main.main(new String[]{});
+
+        String console = out.toString();
+        assertTrue(console.contains("ID du projet :"));
+        assertTrue(console.contains("ID du sprint :"));
+
+        System.setIn(System.in);
+        System.setOut(System.out);
+    }
+
+    @Test
    public void testMainAfficherStatistiquesSprint() {
       String input = "1\nP8\nProjet Stat\nDesc\n" +
           "3\nP8\nS8\n1\nObjectif\n2025-01-01\n2025-01-15\n" +
