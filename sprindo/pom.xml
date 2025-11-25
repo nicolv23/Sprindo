@@ -333,8 +333,8 @@
                         <param>XML</param>
                         <param>CSV</param>
                     </outputFormats>
-                    <mutationThreshold>60</mutationThreshold>
-                    <coverageThreshold>60</coverageThreshold>
+                    <mutationThreshold>70</mutationThreshold>
+                    <coverageThreshold>70</coverageThreshold>
                 </configuration>
             </plugin>
 

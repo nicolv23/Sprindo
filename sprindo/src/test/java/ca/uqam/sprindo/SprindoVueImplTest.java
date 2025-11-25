@@ -36,16 +36,30 @@ public class SprindoVueImplTest {
       outContent.reset();
    }
 
-   @Test
-   public void testAfficherMenu() {
-      vue.afficherMenu();
-      String output = outContent.toString();
-      assertTrue(output.contains("===== SPRINDO - GESTION DE PROJETS AGILES ====="));
-      assertTrue(output.contains("1. Ajouter un projet"));
-      assertTrue(output.contains("12. Afficher les statistiques d’un sprint spécifique"));
-   }
+    @Test
+    public void testAfficherMenu() {
+        outContent.reset();
+        vue.afficherMenu();
+        String output = outContent.toString();
 
-   @Test
+        assertTrue(output.contains("===== SPRINDO - GESTION DE PROJETS AGILES ====="));
+        assertTrue(output.contains("1. Ajouter un projet"));
+        assertTrue(output.contains("2. Afficher la liste des projets"));
+        assertTrue(output.contains("3. Ajouter un sprint à un projet"));
+        assertTrue(output.contains("4. Afficher les sprints d’un projet"));
+        assertTrue(output.contains("5. Ajouter une tâche à un sprint"));
+        assertTrue(output.contains("6. Afficher les tâches d’un sprint"));
+        assertTrue(output.contains("7. Assigner une tâche à un utilisateur"));
+        assertTrue(output.contains("8. Modifier le statut d’une tâche"));
+        assertTrue(output.contains("9. Supprimer une tâche"));
+        assertTrue(output.contains("10. Quitter l’application"));
+        assertTrue(output.contains("11. Afficher les statistiques globales"));
+        assertTrue(output.contains("12. Afficher les statistiques d’un sprint spécifique"));
+        assertTrue(output.contains("==============================================="));
+    }
+
+
+    @Test
    public void testAfficherProjet_Null() {
       vue.afficherProjet(null);
       String output = outContent.toString();
@@ -57,9 +71,11 @@ public class SprindoVueImplTest {
       Projet projet = new Projet("P1", "Nom Projet", "Description Projet");
       vue.afficherProjet(projet);
       String output = outContent.toString();
+      assertTrue(output.contains("---- Projet ----"));
       assertTrue(output.contains("ID          : P1"));
       assertTrue(output.contains("Nom         : Nom Projet"));
       assertTrue(output.contains("Description : Description Projet"));
+      assertTrue(output.contains("----------------"));
    }
 
    @Test
@@ -75,8 +91,10 @@ public class SprindoVueImplTest {
       Projet p2 = new Projet("P2", "Nom2", "Desc2");
       vue.afficherProjets(Arrays.asList(p1, p2));
       String output = outContent.toString();
+      assertTrue(output.contains("=== Liste des projets ==="));
       assertTrue(output.contains("ID          : P1"));
       assertTrue(output.contains("ID          : P2"));
+      assertTrue(output.contains("========================="));
    }
 
    @Test
@@ -91,11 +109,13 @@ public class SprindoVueImplTest {
       Sprint sprint = new Sprint("S1", 1, "Objectif Sprint", LocalDate.of(2025, 1, 1), LocalDate.of(2025, 1, 15));
       vue.afficherSprint(sprint);
       String output = outContent.toString();
+      assertTrue(output.contains("---- Sprint ----"));
       assertTrue(output.contains("ID        : S1"));
       assertTrue(output.contains("Numéro    : 1"));
       assertTrue(output.contains("Objectif  : Objectif Sprint"));
       assertTrue(output.contains("Début     : 2025-01-01"));
       assertTrue(output.contains("Fin       : 2025-01-15"));
+      assertTrue(output.contains("----------------"));
    }
 
    @Test
@@ -103,6 +123,7 @@ public class SprindoVueImplTest {
       vue.afficherSprints(Collections.emptyList());
       String output = outContent.toString();
       assertTrue(output.contains("Aucun sprint trouvé."));
+      assertTrue(output.contains("========================="));
    }
 
    @Test
@@ -111,8 +132,10 @@ public class SprindoVueImplTest {
       Sprint s2 = new Sprint("S2", 2, "Objectif 2", LocalDate.of(2025, 2, 1), LocalDate.of(2025, 2, 15));
       vue.afficherSprints(Arrays.asList(s1, s2));
       String output = outContent.toString();
+      assertTrue(output.contains("=== Liste des sprints ==="));
       assertTrue(output.contains("ID        : S1"));
       assertTrue(output.contains("ID        : S2"));
+      assertTrue(output.contains("========================="));
    }
 
     @Test
@@ -127,9 +150,11 @@ public class SprindoVueImplTest {
         Tache tache = new Tache("T1", "Titre", "Desc", "À faire", "Alice");
         vue.afficherTache(tache);
         String output = outContent.toString();
+        assertTrue(output.contains("---- Tâche ----"));
         assertTrue(output.contains("ID         : T1"));
         assertTrue(output.contains("Titre      : Titre"));
         assertTrue(output.contains("Assignée à : Alice"));
+        assertTrue(output.contains("--------------"));
     }
 
     @Test
@@ -179,7 +204,8 @@ public class SprindoVueImplTest {
         Map<String, Integer> stats = Collections.singletonMap("À faire", 3);
         vue.afficherStatistiques(projet, 1, 3, stats);
         String output = outContent.toString();
-        assertTrue(output.contains("Par statut    : À faire=3"));
+        assertTrue(output.contains("=== Statistiques Projet ==="));
+        assertTrue(output.contains("==========================="));
     }
 
     @Test
@@ -206,7 +232,20 @@ public class SprindoVueImplTest {
         Map<String, Integer> stats = Collections.singletonMap("Terminée", 2);
         vue.afficherStatistiquesSprint(sprint, 5, 2, stats);
         String output = outContent.toString();
+        assertTrue(output.contains("=== Statistiques du sprint ==="));
+        assertTrue(output.contains("Objectif        : " + sprint.getObjectif()));
         assertTrue(output.contains("Par statut : Terminée=2"));
+        assertTrue(output.contains("==============================="));
+    }
+
+    @Test
+    public void testAfficherStatistiques_MultiStatuts() {
+        Projet projet = new Projet("P2", "Nom", "Desc");
+        Map<String, Integer> stats = Map.of("À faire", 2, "Terminée", 1);
+        vue.afficherStatistiques(projet, 1, 3, stats);
+        String output = outContent.toString();
+        assertTrue(output.contains("À faire=2"));
+        assertTrue(output.contains("Terminée=1"));
     }
 
 }
