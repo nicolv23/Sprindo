@@ -83,6 +83,7 @@ public class SprindoVueImplTest {
       vue.afficherProjets(Collections.emptyList());
       String output = outContent.toString();
       assertTrue(output.contains("Aucun projet trouvé."));
+      assertTrue(output.contains("========================="));
    }
 
    @Test
@@ -153,6 +154,8 @@ public class SprindoVueImplTest {
         assertTrue(output.contains("---- Tâche ----"));
         assertTrue(output.contains("ID         : T1"));
         assertTrue(output.contains("Titre      : Titre"));
+        assertTrue(output.contains("Description: Desc"));
+        assertTrue(output.contains("Statut     : À faire"));
         assertTrue(output.contains("Assignée à : Alice"));
         assertTrue(output.contains("--------------"));
     }
@@ -162,6 +165,7 @@ public class SprindoVueImplTest {
         vue.afficherTaches(Collections.emptyList());
         String output = outContent.toString();
         assertTrue(output.contains("Aucune tâche trouvée."));
+        assertTrue(output.contains("======================="));
     }
 
     @Test
@@ -170,8 +174,10 @@ public class SprindoVueImplTest {
         Tache t2 = new Tache("T2", "Titre2", "Desc2", "En cours", "Alice");
         vue.afficherTaches(Arrays.asList(t1, t2));
         String output = outContent.toString();
+        assertTrue(output.contains("=== Liste des tâches ==="));
         assertTrue(output.contains("ID         : T1"));
         assertTrue(output.contains("ID         : T2"));
+        assertTrue(output.contains("======================="));
     }
 
     @Test
@@ -186,8 +192,10 @@ public class SprindoVueImplTest {
         Utilisateur u = new Utilisateur("Charlie", "Développeur");
         vue.afficherUtilisateur(u);
         String output = outContent.toString();
+        assertTrue(output.contains("=== Utilisateur ==="));
         assertTrue(output.contains("Nom  : Charlie"));
         assertTrue(output.contains("Rôle : Développeur"));
+        assertTrue(output.contains("==================="));
     }
 
     @Test
@@ -212,10 +220,12 @@ public class SprindoVueImplTest {
     public void testAfficherStatistiquesGlobales() {
         vue.afficherStatistiquesGlobales(2, 3, 5, 4);
         String output = outContent.toString();
+        assertTrue(output.contains("=== Statistiques globales (Sprindo) ==="));
         assertTrue(output.contains("Nombre de projets     : 2"));
         assertTrue(output.contains("Nombre total de sprints: 3"));
         assertTrue(output.contains("Nombre total de tâches : 5"));
         assertTrue(output.contains("Nombre d’utilisateurs  : 4"));
+        assertTrue(output.contains("======================================="));
     }
 
     @Test
