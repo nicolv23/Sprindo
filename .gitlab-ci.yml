@@ -1,30 +1,36 @@
-
+# ============================================================
 #   SPRINDO – CI/CD Sprint 3
 #   Image Maven + Java 21
-
+#   Pipeline GitLab CI/CD avec analyse, tests, mutation, build,
+#   Rapports et publication de la documentation (Pages).
+# ============================================================
 
 image: maven:3.9.8-amazoncorretto-21
 
+# ------------------------------------------------------------
 # Exécuter tous les jobs dans le dossier contenant le pom.xml
+# ------------------------------------------------------------
 before_script:
   - cd sprindo
 
-
-# STAGES Sprint 3
+# ------------------------------------------------------------
+# Définition des STAGES du pipeline Sprint 3
+# ------------------------------------------------------------
 
 stages:
-  - analyse-statique
-  - compilation
-  - unit-test
-  - integration-test
-  - mutation-test
-  - construction
-  - rapports
-  - documentation
-  - pages
+  - analyse-statique       # Checkstyle, PMD, SpotBugs
+  - compilation            # Compilation du projet
+  - unit-test              # Tests unitaires (Surefire)
+  - integration-test       # Tests d’intégration (Failsafe)
+  - mutation-test          # Tests de mutation (PiTest)
+  - construction           # Packaging et génération du JAR
+  - rapports               # Rapports de tests et couverture
+  - documentation          # Génération de la Javadoc
+  - pages                  # Publication GitLab Pages
 
-
+# ============================================================
 # 1) ANALYSE STATIQUE
+# ============================================================
 
 analyse-statique-checkstyle:
   stage: analyse-statique
@@ -34,6 +40,11 @@ analyse-statique-checkstyle:
     when: always
     paths:
       - target/checkstyle-result.xml
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'   # Exécuter sur branches ≠ main
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'   # Exécuter sur MR vers main
+      when: on_success
 
 analyse-statique-pmd:
   stage: analyse-statique
@@ -42,6 +53,11 @@ analyse-statique-pmd:
   artifacts:
     paths:
       - target/pmd.xml
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
 analyse-statique-spotbugs:
   stage: analyse-statique
@@ -50,29 +66,33 @@ analyse-statique-spotbugs:
   artifacts:
     paths:
       - target/spotbugsXml.xml
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
+# ============================================================
 # 2) COMPILATION
+# ============================================================
 
 compilation:
   stage: compilation
   script:
-    # Compilation du projet Java avec Maven
-    - mvn -B compile -Dcheckstyle.skip=true
+    - mvn -B compile -Dcheckstyle.skip=true   # Compilation du projet Java
   artifacts:
     when: always
     paths:
       - target/classes/
   rules:
-    # Exécuter sur toutes les branches sauf main (protégée)
     - if: '$CI_COMMIT_BRANCH != "main"'
       when: on_success
-    # Exécuter aussi lors des Merge Requests vers main
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
       when: on_success
 
-
-# 3) TESTS UNITAIRES
-
+# ============================================================
+# 3) TESTS UNITAIRES (Surefire)
+# ============================================================
 
 unit-test:
   stage: unit-test
@@ -85,9 +105,15 @@ unit-test:
     reports:
       junit:
         - target/surefire-reports/*.xml
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
-
-# 4) TESTS D’INTÉGRATION
+# ============================================================
+# 4) TESTS D’INTÉGRATION (Failsafe)
+# ============================================================
 
 integration-test:
   stage: integration-test
@@ -100,9 +126,15 @@ integration-test:
     reports:
       junit:
         - target/failsafe-reports/*.xml
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
-
-# 5) MUTATION TEST (PIT)
+# ============================================================
+# 5) TESTS DE MUTATION (PiTest)
+# ============================================================
 
 mutation-test:
   stage: mutation-test
@@ -114,8 +146,15 @@ mutation-test:
     paths:
       - target/pit-reports/
     expire_in: never
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
-# 6) CONSTRUCTION
+# ============================================================
+# 6) CONSTRUCTION (Packaging)
+# ============================================================
 
 construction:
   stage: construction
@@ -126,9 +165,15 @@ construction:
     when: on_success
     paths:
       - target/*-shaded.jar
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
-
-# 7) RAPPORTS
+# ============================================================
+# 7) RAPPORTS (Tests & Couverture)
+# ============================================================
 
 rapports-tests:
   stage: rapports
@@ -138,6 +183,11 @@ rapports-tests:
     paths:
       - target/surefire-reports/
       - target/failsafe-reports/
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
 rapports-couverture:
   stage: rapports
@@ -146,6 +196,11 @@ rapports-couverture:
   artifacts:
     paths:
       - target/site/jacoco/
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
 documentation:
   stage: rapports
@@ -154,9 +209,15 @@ documentation:
   artifacts:
     paths:
       - target/site/apidocs/
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
-
-# 8) GITLAB PAGES (JavaDoc)
+# ============================================================
+# 8) GITLAB PAGES (Publication JavaDoc)
+# ============================================================
 
 pages:
   stage: pages
@@ -167,5 +228,10 @@ pages:
   artifacts:
     paths:
       - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
   only:
     - main

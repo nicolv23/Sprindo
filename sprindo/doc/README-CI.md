@@ -1,21 +1,26 @@
 # SPRINDO – Documentation du CI/CD (Sprint 3)
 
+## Objectif
+Ce pipeline CI/CD automatise l’intégration et la livraison du projet **SPRINDO**.  
+Il garantit la qualité du code, l’exécution des tests (unitaires, intégration, mutation), la génération des rapports et la publication de la documentation JavaDoc sur **GitLab Pages**.
+
+---
+
 ## Image Maven + Java 21
-Le pipeline CI/CD s’exécute dans un environnement Docker standardisé afin de garantir la reproductibilité des builds.  
+Le pipeline s’exécute dans un environnement Docker standardisé afin de garantir la reproductibilité des builds.  
 L’image utilisée est :
 
 - `maven:3.9.8-amazoncorretto-21`
 
 ### Pourquoi cette image ?
-- Elle fournit **Maven 3.9.8** pour la gestion du cycle de vie du projet (compilation, tests, packaging).
-- Elle inclut **Amazon Corretto 21 (Java 21)**, une distribution LTS de Java, assurant compatibilité et stabilité.
-- Elle permet d’éviter les différences de configuration locales entre développeurs et assure un environnement homogène dans le pipeline.
+- Cette image fournit **Maven 3.9.8** pour la gestion du cycle de vie du projet (analyse, compilation, tests, packaging...).
+- Inclut **Amazon Corretto 21 (Java 21)**, une distribution LTS de Java, stable et sécurisée.
+- Assure un environnement homogène et reproductible, évitant les différences locales entre développeurs.
 
 ---
 
-## Exécution des jobs
-Tous les jobs du pipeline sont exécutés dans le répertoire racine du projet, là où se trouve le fichier `pom.xml`.  
-Cela garantit que Maven peut accéder directement à la configuration du projet et aux dépendances.
+## Répertoire d’exécution
+Tous les jobs sont exécutés dans le répertoire du projet contenant le `pom.xml` :
 
 ```bash
 cd sprindo
@@ -160,7 +165,7 @@ mvn -B clean package -DskipTests -Dcheckstyle.skip=true
 - **Stage :** `pages`
 
 **Commande exécutée :**
-```bash
+```
 mkdir -p public
 cp -R target/site/apidocs/* public/
 ```
@@ -173,8 +178,66 @@ cp -R target/site/apidocs/* public/
 
 ---
 
-## Validation
+## 9) Règles d’exécution globales
+
+**Principes appliqués à l’ensemble du pipeline :**
+- Les jobs s’exécutent sur toutes les branches sauf `main` (protégée).
+- Les jobs s’exécutent également lors des **Merge Requests** vers `main`.
+- Le job `pages` est limité à la branche `main` afin d’éviter des publications non validées.
+- Les artefacts générés par chaque job sont conservés et accessibles dans l’onglet **CI/CD → Jobs → Artifacts**.
+
+---
+
+## 10) Artefacts et rapports
+
+**Résumé des artefacts produits par chaque étape :**
+
+| Étape                  | Artefacts principaux                                                       |
+|------------------------|----------------------------------------------------------------------------|
+| Analyse statique       | `target/checkstyle-result.xml`, `target/pmd.xml`, `target/spotbugsXml.xml` |
+| Compilation            | `target/classes/`                                                          |
+| Tests unitaires        | `target/surefire-reports/` (rapports JUnit XML)                            |
+| Tests d’intégration    | `target/failsafe-reports/` (rapports JUnit XML)                            |
+| Mutation test (PiTest) | `target/pit-reports/`                                                      |
+| Construction           | `target/*-shaded.jar`                                                      |
+| Rapports couverture    | `target/site/jacoco/` (rapport JaCoCo HTML, XML, CSV)                      |
+| Documentation          | `target/site/apidocs/` (JavaDoc générée)                                   |
+| Pages                  | `public/` (JavaDoc publiée sur GitLab Pages)                               |
+
+---
+
+## 11) Validation et qualité
 
 - Le pipeline doit passer en **succès** pour que la Merge Request puisse être fusionnée.
-- Les artefacts doivent être disponibles dans l’onglet **CI/CD vers Jobs et vers Artifacts**.
-- La configuration est revue et validée par les pairs avant intégration dans `main`.
+- Les seuils de couverture JaCoCo sont configurés à **90% minimum** sur les lignes et les branches.
+- Les rapports PiTest permettent de vérifier la robustesse des tests unitaires.
+- Les résultats des jobs sont revus et validés par les pairs avant intégration dans `main`.
+
+---
+
+## 12) Bonnes pratiques d’utilisation
+
+- Lancer `mvn clean verify` en local avant de pousser du code pour détecter les erreurs.
+- Sur les branches de feature : vérifier que les jobs d’analyse statique et de tests passent.
+- Sur les merge requests : s’assurer que le pipeline complet est exécuté et validé.
+- Sur la branche `main` : la documentation JavaDoc est automatiquement publiée sur GitLab Pages.
+
+---
+
+## 13) Accès aux résultats
+
+- **Rapports JaCoCo** : disponibles dans `target/site/jacoco/index.html`.
+- **Rapports PiTest** : disponibles dans `target/pit-reports/index.html`.
+- **JavaDoc publiée** : accessible via GitLab Pages à l’adresse  
+  - `https://gitlab.info.uqam.ca/lazarte_vela.nicolas_david/inf2050-a2025.git`.
+
+---
+
+## 14) Améliorations futures
+
+- Intégration de **SonarQube** pour une analyse de qualité plus poussée.
+- Ajout de **tests end-to-end** automatisés.
+- Déploiement automatique du JAR sur un environnement de staging.
+- Mise en place de notifications CI/CD (Slack, email) pour informer l’équipe des résultats du pipeline.
+
+---
