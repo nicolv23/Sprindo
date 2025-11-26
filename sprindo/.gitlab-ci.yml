@@ -136,24 +136,24 @@ construction:
 rapports-tests:
   stage: rapports
   script:
-    - echo "Collecting test reports..."
-    - mvn -B test
+    - mvn -B surefire-report:report-only
     - mvn -B failsafe:integration-test failsafe:verify
   artifacts:
     paths:
-      - target/surefire-reports/
-      - target/failsafe-reports/
-    when: always
+      - target/site/surefire-report.html
+      - target/site/failsafe-report.html
+    expire_in: 1 week
+  when: always
 
 rapports-couverture:
   stage: rapports
   script:
-    - echo "Collecting Jacoco Coverage..."
     - mvn -B jacoco:report
   artifacts:
     paths:
       - target/site/jacoco/
-    when: always
+    expire_in: 1 week
+  when: always
 
 documentation:
   stage: rapports
@@ -162,7 +162,8 @@ documentation:
   artifacts:
     paths:
       - target/site/apidocs/
-    when: always
+    expire_in: 1 week
+  when: always
 
 # ============================================
 # 8) GITLAB PAGES (JavaDoc)
@@ -179,62 +180,3 @@ pages:
       - public
   only:
     - main
-
-# ============================================
-# 9)Exécuter en parallèle les jobs rapports-tests, couverture et documentation
-# ============================================
-
-# Stages
-stages:
-  - analyse
-  - compilation
-  - test
-  - rapport
-  - construction
-  - deploiement
-
-# ... autres stages ...
-
-# Jobs de rapport en parallèle
-rapports-tests:
-  stage: rapport
-  script:
-    - echo "Génération des rapports de tests..."
-    - mvn surefire-report:report-only
-    - mvn site:site -DgenerateReports=false
-    - echo "Rapports de tests générés dans target/site/"
-  artifacts:
-    paths:
-      - target/site/surefire-report.html
-      - target/site/failsafe-report.html
-    expire_in: 1 week
-  dependencies:
-    - unit-test
-    - integration-test
-  when: always
-
-rapports-couverture:
-  stage: rapport
-  script:
-    - echo "Génération du rapport de couverture..."
-    - mvn jacoco:report
-    - echo "Rapport JaCoCo généré dans target/jacoco-reports/"
-  artifacts:
-    paths:
-      - target/jacoco-reports/
-    expire_in: 1 week
-  dependencies:
-    - unit-test
-  when: always
-
-documentation:
-  stage: rapport
-  script:
-    - echo "Génération de la documentation..."
-    - mvn javadoc:javadoc
-    - echo "Documentation JavaDoc générée dans target/site/apidocs"
-  artifacts:
-    paths:
-      - target/site/apidocs/
-    expire_in: 1 week
-  when: always
