@@ -2,7 +2,10 @@
 
 ## Objectif
 Ce pipeline CI/CD automatise l’intégration et la livraison du projet **SPRINDO**.  
-Il garantit la qualité du code, l’exécution des tests (unitaires, intégration, mutation), la génération des rapports et la publication de la documentation JavaDoc sur **GitLab Pages**.
+Il garantit la qualité du code, l’exécution des tests (unitaires, intégration, mutation), la génération des rapports 
+et la publication de la documentation JavaDoc sur **GitLab Pages**.
+L’objectif est de fournir un processus reproductible, transparent et validé par l’équipe 
+afin d’assurer la qualité logicielle et la continuité des livraisons.
 
 ---
 
@@ -16,6 +19,7 @@ L’image utilisée est :
 - Cette image fournit **Maven 3.9.8** pour la gestion du cycle de vie du projet (analyse, compilation, tests, packaging...).
 - Inclut **Amazon Corretto 21 (Java 21)**, une distribution LTS de Java, stable et sécurisée.
 - Assure un environnement homogène et reproductible, évitant les différences locales entre développeurs.
+- Permet d’exécuter les jobs CI/CD dans un environnement identique à celui utilisé par l’équipe en local.
 
 ---
 
@@ -57,6 +61,8 @@ Le pipeline est organisé en plusieurs étapes
 - `target/pmd.xml`
 - `target/spotbugsXml.xml`
 
+Ces rapports permettent de détecter rapidement les problèmes de qualité avant la compilation et les tests.
+
 ---
 
 ## 2) Compilation
@@ -94,6 +100,8 @@ mvn -B test -Dcheckstyle.skip=true
 **Rapports JUnit :**
 - `target/surefire-reports/*.xml`
 
+Ces tests valident le bon fonctionnement des classes critiques et garantissent une couverture minimale.
+
 ---
 
 ## 4) Tests d’intégration
@@ -112,6 +120,8 @@ mvn -B verify -DskipUnitTests
 **Rapports JUnit :**
 - `target/failsafe-reports/*.xml`
 
+Ces tests valident l’intégration des différents modules et leur interaction correcte.
+
 ---
 
 ## 5) Mutation test (PIT)
@@ -126,6 +136,9 @@ mvn -B org.pitest:pitest-maven:mutationCoverage
 
 **Artefacts générés :**
 - `target/pit-reports/`
+
+Les tests de mutation permettent de vérifier la robustesse des tests unitaires 
+en introduisant des modifications artificielles dans le code.
 
 ---
 
@@ -142,6 +155,8 @@ mvn -B clean package -DskipTests -Dcheckstyle.skip=true
 **Artefacts générés :**
 - `target/*.jar`
 
+Ce JAR inclut toutes les dépendances nécessaires pour exécuter l’application.
+
 ---
 
 ## 7) Rapports
@@ -156,6 +171,8 @@ mvn -B clean package -DskipTests -Dcheckstyle.skip=true
 - `target/failsafe-reports/`
 - `target/site/jacoco/`
 - `target/site/apidocs/`
+
+Ces rapports permettent de suivre la qualité du code et la couverture des tests.
 
 ---
 
@@ -175,6 +192,8 @@ cp -R target/site/apidocs/* public/
 
 **Règles d’exécution :**
 - S’exécute uniquement sur la branche `main`.
+
+La documentation JavaDoc est publiée automatiquement sur GitLab Pages.
 
 ---
 
@@ -208,36 +227,70 @@ cp -R target/site/apidocs/* public/
 
 ## 11) Validation et qualité
 
-- Le pipeline doit passer en **succès** pour que la Merge Request puisse être fusionnée.
+- Le pipeline doit passer en **succès** pour que la Merge Request puisse être fusionnée.  
+  Cela inclut la réussite de toutes les étapes : analyse statique, compilation, tests unitaires, tests d’intégration, mutation tests, construction et génération des rapports.
 - Les seuils de couverture JaCoCo sont configurés à **90% minimum** sur les lignes et les branches.
+    - **Instructions ≥ 90%** : garantit que la majorité du code est exécuté par les tests.
+    - **Branches ≥ 90%** : assure que les conditions et alternatives logiques sont correctement testées.
 - Les rapports PiTest permettent de vérifier la robustesse des tests unitaires.
+    - Un taux de survie des mutations trop élevé indique des tests insuffisants.
+    - L’objectif est de maintenir un **mutation score ≥ 80%** pour valider la qualité des tests.
 - Les résultats des jobs sont revus et validés par les pairs avant intégration dans `main`.
+    - Chaque Merge Request doit être accompagnée d’une revue de code.
+    - Les artefacts générés (rapports XML/HTML) doivent être consultés pour confirmer la qualité.
+    - Les erreurs ou seuils non atteints bloquent la fusion.
 
 ---
 
 ## 12) Bonnes pratiques d’utilisation
 
-- Lancer `mvn clean verify` en local avant de pousser du code pour détecter les erreurs.
-- Sur les branches de feature : vérifier que les jobs d’analyse statique et de tests passent.
-- Sur les merge requests : s’assurer que le pipeline complet est exécuté et validé.
-- Sur la branche `main` : la documentation JavaDoc est automatiquement publiée sur GitLab Pages.
+- Lancer `mvn clean verify` en local avant de pousser du code pour détecter les erreurs de compilation, de style et de tests.
+- Sur les branches de feature :
+    - Vérifier que les jobs d’analyse statique (Checkstyle, PMD, SpotBugs) passent sans erreur.
+    - S’assurer que les tests unitaires couvrent les nouvelles fonctionnalités.
+- Sur les merge requests :
+    - Confirmer que le pipeline complet s’exécute sans échec.
+    - Vérifier les rapports JaCoCo et PiTest pour garantir la couverture et la robustesse des tests.
+- Sur la branche `main` :
+    - La documentation JavaDoc est automatiquement publiée sur GitLab Pages.
+    - Les commits doivent être propres et validés par revue de code.
+- Toujours écrire des tests pour chaque nouvelle fonctionnalité ou correction de bug.
+- Respecter les conventions de code afin d’éviter les erreurs détectées par Checkstyle et PMD.
 
 ---
 
 ## 13) Accès aux résultats
 
 - **Rapports JaCoCo** : disponibles dans `target/site/jacoco/index.html`.
+    - Contient la couverture par package, classe et méthode.
+    - Permet d’identifier les zones non couvertes par les tests.
 - **Rapports PiTest** : disponibles dans `target/pit-reports/index.html`.
-- **JavaDoc publiée** : accessible via GitLab Pages à l’adresse  
-  - `https://gitlab.info.uqam.ca/lazarte_vela.nicolas_david/inf2050-a2025.git`.
+    - Fournit le taux de survie des mutations et les classes concernées.
+    - Permet de renforcer les tests unitaires en ajoutant des assertions manquantes.
+- **Rapports Surefire et Failsafe** :
+    - `target/surefire-reports/` pour les tests unitaires.
+    - `target/failsafe-reports/` pour les tests d’intégration.
+    - Utilisés pour analyser les résultats JUnit XML.
+- **JavaDoc publiée** : accessible via GitLab Pages à l’adresse :
+    - `https://gitlab.info.uqam.ca/lazarte_vela.nicolas_david/inf2050-a2025.git`
+    - Permet de consulter la documentation des classes et méthodes directement en ligne.
 
 ---
 
 ## 14) Améliorations futures
 
-- Intégration de **SonarQube** pour une analyse de qualité plus poussée.
-- Ajout de **tests end-to-end** automatisés.
-- Déploiement automatique du JAR sur un environnement de staging.
-- Mise en place de notifications CI/CD (Slack, email) pour informer l’équipe des résultats du pipeline.
-
+- Intégration de **SonarQube** pour une analyse de qualité plus poussée :
+    - Détection des duplications de code, complexité cyclomatique, dette technique.
+    - Rapports centralisés accessibles via une interface web.
+- Ajout de **tests end-to-end** automatisés :
+    - Vérifier le comportement global de l’application dans un environnement proche de la production.
+    - Utiliser des frameworks comme Selenium ou Cypress.
+- Déploiement automatique du JAR sur un environnement de staging :
+    - Permet de tester l’application packagée avant la mise en production.
+    - Intégration possible avec Docker ou Kubernetes.
+- Mise en place de notifications CI/CD (Slack, email) :
+    - Informer l’équipe en temps réel des résultats du pipeline.
+    - Alerter en cas d’échec ou de seuils non atteints.
+- Ajout d’un monitoring des performances des tests pour détecter les régressions de temps d’exécution.
+- Automatisation de la mise à jour des dépendances Maven avec des outils comme Dependabot ou Renovate.
 ---
