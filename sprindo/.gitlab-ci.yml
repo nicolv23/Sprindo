@@ -4,7 +4,8 @@
 # ================================
 
 image: maven:3.9.8-amazoncorretto-21
-
+before_script:
+  - cd sprindo
 # ============================================
 # STAGES Sprint 3
 # (respect EXACT de l'énoncé)
@@ -148,12 +149,17 @@ rapports-tests:
 rapports-couverture:
   stage: rapports
   script:
+    - mvn -B test
     - mvn -B jacoco:report
   artifacts:
+    when: always
     paths:
-      - target/site/jacoco/
-    expire_in: 1 week
-  when: always
+      - target/jacoco-reports/
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: on_success
 
 documentation:
   stage: rapports
