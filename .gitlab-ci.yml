@@ -192,11 +192,14 @@ rapports-tests:
 rapports-couverture:
   stage: rapports
   script:
+    - mvn -B test
     - mvn -B jacoco:report
   artifacts:
     when: always
     paths:
-      - target/jacoco-reports/
+      - target/site/jacoco/
+    expire_in: never
+
   rules:
     - if: '$CI_COMMIT_BRANCH != "main"'
       when: on_success
@@ -205,7 +208,7 @@ rapports-couverture:
 
 
 documentation:
-  stage: rapports
+  stage: documentation
   script:
     - mvn -B javadoc:javadoc
   artifacts:
