@@ -194,13 +194,15 @@ rapports-couverture:
   script:
     - mvn -B jacoco:report
   artifacts:
+    when: always
     paths:
-      - target/site/jacoco/
+      - target/jacoco-reports/
   rules:
     - if: '$CI_COMMIT_BRANCH != "main"'
       when: on_success
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
       when: on_success
+
 
 documentation:
   stage: rapports
