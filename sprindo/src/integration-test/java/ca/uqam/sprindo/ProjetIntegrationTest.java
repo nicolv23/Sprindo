@@ -4,11 +4,19 @@ import org.junit.Test;
 import org.junit.Before;
 import static org.junit.Assert.*;
 
+/**
+ * Tests d'intégration entre les classes Projet et Sprint.
+ * Vérifie les interactions principales comme l'ajout de sprints et
+ * les changements d'état du projet.
+ */
 public class ProjetIntegrationTest {
 
     private Projet projet;
     private Sprint sprint;
 
+    /**
+     * Initialise les objets utilisés dans les tests d'intégration.
+     */
     @Before
     public void setUp() {
         // Initialisation des objets pour les tests d'intégration
@@ -16,6 +24,10 @@ public class ProjetIntegrationTest {
         sprint = new Sprint("Sprint 1", "2025-01-01", "2025-01-15");
     }
 
+    /**
+     * Vérifie que l'ajout d'un sprint à un projet met correctement
+     * à jour les deux entités.
+     */
     @Test
     public void testIntegrationProjetEtSprint() {
         // Test d'intégration entre Projet et Sprint
@@ -27,6 +39,9 @@ public class ProjetIntegrationTest {
                      projet, sprint.getProjet());
     }
 
+    /**
+     * Vérifie que plusieurs sprints peuvent être ajoutés à un projet.
+     */
     @Test
     public void testIntegrationAjoutMultipleSprints() {
         // Test d'intégration avec plusieurs sprints
@@ -39,6 +54,10 @@ public class ProjetIntegrationTest {
                      2, projet.getSprints().size());
     }
 
+    /**
+     * Vérifie les changements d'état du projet lorsqu'il démarre
+     * puis lorsqu'il est terminé.
+     */
     @Test
     public void testIntegrationChangementEtatProjet() {
         // Test d'intégration sur les changements d'état

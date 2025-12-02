@@ -5,7 +5,7 @@ package ca.uqam.sprindo.modele;
  * informations essentielles d’un projet, telles que son identifiant unique, son nom et sa
  * description.
  *
- * <p>Elle sert de structure de base pour manipuler les projets dans les différentes fonctionnalités
+ * Elle sert de structure de base pour manipuler les projets dans les différentes fonctionnalités
  * de l’application (ajout, affichage, etc.).
  */
 public class Projet {
@@ -19,8 +19,8 @@ public class Projet {
   private String description;
 
   /**
-   * Constructeur par défaut. Permet de créer un projet sans initialiser ses attributs
-   * immédiatement.
+   * Constructeur par défaut.
+   * Crée un projet sans initialiser ses attributs.
    */
   public Projet() {}
 

@@ -9,12 +9,16 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Implémentation de l'interface SprindoVue.
- * Gère l'affichage des informations et des menus à l'utilisateur.
+ * Implémentation console de l’interface {@link SprindoVue}.
+ * Cette classe gère l’affichage des projets, sprints, tâches, utilisateurs
+ * et statistiques du système Sprindo.
  */
 public class SprindoVueImpl implements SprindoVue {
 
   // ====== MENU ======
+  /**
+   * Affiche le menu principal de l’application.
+   */
   @Override
   public void afficherMenu() {
     System.out.println("===== SPRINDO - GESTION DE PROJETS AGILES =====");
@@ -34,6 +38,11 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== PROJETS ======
+  /**
+   * Affiche les informations détaillées d’un projet.
+   *
+   * @param projet projet à afficher, ou {@code null} si aucun projet ne correspond
+   */
   @Override
   public void afficherProjet(Projet projet) {
     if (projet == null) {
@@ -47,6 +56,11 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("----------------");
   }
 
+  /**
+   * Affiche la liste complète des projets.
+   *
+   * @param projets liste des projets, peut être vide ou {@code null}
+   */
   @Override
   public void afficherProjets(List<Projet> projets) {
     System.out.println("=== Liste des projets ===");
@@ -61,6 +75,15 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("=========================");
   }
 
+  /**
+   * Affiche les statistiques d’un projet donné : nombre de sprints,
+   * nombre total de tâches et répartition par statut.
+   *
+   * @param projet     projet concerné
+   * @param nbSprints  nombre total de sprints du projet
+   * @param totalTaches nombre total de tâches du projet
+   * @param parStatut  répartition des tâches par statut
+   */
   @Override
   public void afficherStatistiques(
       Projet projet, int nbSprints, int totalTaches, Map<String, Integer> parStatut) {
@@ -167,6 +190,11 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== UTILISATEURS ======
+  /**
+   * Affiche les informations d’un utilisateur.
+   *
+   * @param utilisateur utilisateur à afficher, ou code null
+   */
   @Override
   public void afficherUtilisateur(Utilisateur utilisateur) {
     if (utilisateur == null) {
@@ -180,6 +208,14 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== STATISTIQUES SPRINT 2 ======
+  /**
+   * Affiche les statistiques globales de l’application Sprindo.
+   *
+   * @param totalProjets      nombre de projets existants
+   * @param totalSprints      nombre total de sprints
+   * @param totalTaches       nombre total de tâches
+   * @param totalUtilisateurs nombre total d’utilisateurs enregistrés
+   */
   @Override
   public void afficherStatistiquesGlobales(
       int totalProjets, int totalSprints, int totalTaches, int totalUtilisateurs) {
@@ -191,6 +227,15 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("=======================================");
   }
 
+  /**
+   * Affiche les statistiques détaillées d’un sprint : objectif, nombre de tâches,
+   * nombre de développeurs actifs et répartition par statut.
+   *
+   * @param sprint         sprint concerné
+   * @param nbTaches       nombre total de tâches du sprint
+   * @param nbDeveloppeurs nombre d’utilisateurs impliqués
+   * @param parStatut      répartition des tâches par statut
+   */
   @Override
   public void afficherStatistiquesSprint(
       Sprint sprint, int nbTaches, int nbDeveloppeurs, Map<String, Integer> parStatut) {
