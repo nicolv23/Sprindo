@@ -4,12 +4,20 @@ import org.junit.Test;
 import org.junit.Before;
 import static org.junit.Assert.*;
 
+/**
+ * Tests d'intégration pour vérifier les interactions entre Sprint
+ * et Tache. Valide l'ajout de tâches, les changements d'état
+ * et le calcul de charge totale.
+ */
 public class SprintIntegrationTest {
 
     private Sprint sprint;
     private Tache tache1;
     private Tache tache2;
 
+    /**
+     * Initialise les objets utilisés dans les tests d'intégration.
+     */
     @Before
     public void setUp() {
         sprint = new Sprint("Sprint Integration", "2025-01-01", "2025-01-14");
@@ -17,6 +25,10 @@ public class SprintIntegrationTest {
         tache2 = new Tache("Tâche 2", "Description tâche 2");
     }
 
+    /**
+     * Vérifie que plusieurs tâches peuvent être ajoutées au sprint et
+     * que celui-ci les enregistre correctement.
+     */
     @Test
     public void testIntegrationSprintEtTaches() {
         // Test d'intégration entre Sprint et Tâches
@@ -31,6 +43,9 @@ public class SprintIntegrationTest {
                      2, sprint.getTaches().size());
     }
 
+    /**
+     * Vérifie les changements d'état d'une tâche intégrée dans un sprint.
+     */
     @Test
     public void testIntegrationChangementEtatTache() {
         // Test d'intégration sur le changement d'état des tâches
@@ -45,6 +60,10 @@ public class SprintIntegrationTest {
                      EtatTache.TERMINEE, tache1.getEtat());
     }
 
+    /**
+     * Vérifie le calcul de la charge totale d'un sprint en fonction
+     * des charges estimées des tâches.
+     */
     @Test
     public void testIntegrationCalculChargeTravail() {
         // Test d'intégration pour le calcul de charge

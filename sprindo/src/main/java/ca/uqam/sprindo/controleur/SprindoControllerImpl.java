@@ -26,7 +26,7 @@ public class SprindoControllerImpl implements SprindoController {
 
   private final SprindoVue vue;
 
-  // Couche Modèle (Impl)
+  // Implémentations du modèle
   private final ProjetImpl projetImpl;
   private final SprintImpl sprintImpl;
   private final TacheImpl tacheImpl;
@@ -36,7 +36,11 @@ public class SprindoControllerImpl implements SprindoController {
   Constructeurs
   ========== */
 
-  /** Constructeur "tout-en-un" : crée les Impl et partage l'état en interne. */
+  /**
+   * Constructeur principal. Initialise les implémentations et les lie à la vue.
+   *
+   * @param vue instance de la vue à utiliser
+   */
   public SprindoControllerImpl(SprindoVue vue) {
     this.vue = Objects.requireNonNull(vue, "La vue ne doit pas être nulle");
 
@@ -53,8 +57,13 @@ public class SprindoControllerImpl implements SprindoController {
   }
 
   /**
-   * Constructeur recommandé (DI) : injecte les mêmes instances créées dans Main. Assure une vue
-   * cohérente de l'état partout.
+   * Constructeur avec injection de dépendances.
+   *
+   * @param vue vue à utiliser
+   * @param p implémentation des projets
+   * @param s implémentation des sprints
+   * @param t implémentation des tâches
+   * @param u implémentation des utilisateurs
    */
   public SprindoControllerImpl(
       SprindoVue vue, ProjetImpl p, SprintImpl s, TacheImpl t, UtilisateurImpl u) {
@@ -69,6 +78,13 @@ public class SprindoControllerImpl implements SprindoController {
   Projets
   ========== */
 
+  /**
+   * Ajoute un projet puis l’affiche.
+   *
+   * @param id identifiant du projet
+   * @param nom nom du projet
+   * @param description description du projet
+   */
   @Override
   public void ajouterProjet(String id, String nom, String description) {
     Projet p = new Projet(id, nom, description);
@@ -77,12 +93,20 @@ public class SprindoControllerImpl implements SprindoController {
     vue.afficherProjet(p);
   }
 
+  /**
+   * Affiche un projet spécifique.
+   *
+   * @param id identifiant du projet
+   */
   @Override
   public void afficherProjet(String id) {
     Projet p = projetImpl.getProjet(id);
     vue.afficherProjet(p); // la Vue gère le cas null
   }
 
+  /**
+   * Affiche tous les projets existants.
+   */
   @Override
   public void afficherProjets() {
     vue.afficherProjets(projetImpl.getProjets());
@@ -274,6 +298,13 @@ public class SprindoControllerImpl implements SprindoController {
   Utilisateurs
   ========== */
 
+  /**
+   * Ajoute un nouvel utilisateur puis l'affiche.
+   *
+   * @param nom nom de l'utilisateur
+   * @param role rôle de l'utilisateur
+   * @throws IllegalArgumentException si un utilisateur portant déjà ce nom existe
+   */
   @Override
   public void ajouterUtilisateur(String nom, String role) {
     boolean ajoute = utilisateurImpl.ajouterUtilisateur(new Utilisateur(nom, role));
@@ -284,11 +315,20 @@ public class SprindoControllerImpl implements SprindoController {
     vue.afficherUtilisateur(utilisateurImpl.getUtilisateur(nom));
   }
 
+  /**
+   * Affiche les informations d'un utilisateur en fonction de son nom.
+   *
+   * @param nom nom de l'utilisateur
+   */
   @Override
   public void afficherUtilisateur(String nom) {
     vue.afficherUtilisateur(utilisateurImpl.getUtilisateur(nom));
   }
 
+  /**
+   * Affiche l'ensemble des utilisateurs existants.
+   * Si aucun utilisateur n'est enregistré, la vue reçoit null.
+   */
   @Override
   public void afficherUtilisateurs() {
     // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la Vue, utilise-la.
@@ -307,11 +347,21 @@ public class SprindoControllerImpl implements SprindoController {
   Utilitaires / Menu / Statistiques
   ========== */
 
+  /**
+   * Affiche le menu principal de l'application Sprindo.
+   */
   @Override
   public void afficherMenu() {
     vue.afficherMenu();
   }
 
+  /**
+   * Affiche les statistiques détaillées d'un projet :
+   * nombre de sprints, nombre total de tâches et répartition par statut.
+   *
+   * @param projetId identifiant du projet
+   * @throws IllegalArgumentException si le projet n'existe pas
+   */
   @Override
   public void afficherStatistiques(String projetId) {
     Projet p = projetImpl.getProjet(projetId);
@@ -367,6 +417,7 @@ public class SprindoControllerImpl implements SprindoController {
    *
    * @param projetId identifiant du projet
    * @param sprintId identifiant du sprint
+   * @throws IllegalArgumentException si le sprint est introuvable
    */
   @Override
   public void afficherStatistiquesSprint(String projetId, String sprintId) {

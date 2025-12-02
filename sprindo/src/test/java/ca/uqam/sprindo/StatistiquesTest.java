@@ -12,7 +12,10 @@ import java.util.*;
 import org.junit.Before;
 import org.junit.Test;
 
-/** Tests complets pour la fonctionnalité de statistiques (globales et par sprint spécifique). */
+/**
+ * Tests unitaires complets pour la fonctionnalité de statistiques
+ * globales et de statistiques spécifiques à un sprint dans Sprindo.
+ */
 public class StatistiquesTest {
 
   private SprindoControllerImpl controller;
@@ -21,6 +24,9 @@ public class StatistiquesTest {
   private TacheImpl tacheImpl;
   private UtilisateurImpl utilisateurImpl;
 
+  /**
+   * Initialise les composants du contrôleur et de la couche modèle avant chaque test.
+   */
   @Before
   public void setUp() {
     SprindoVue vue = new SprindoVueImpl();
@@ -32,7 +38,9 @@ public class StatistiquesTest {
     controller = new SprindoControllerImpl(vue, projetImpl, sprintImpl, tacheImpl, utilisateurImpl);
   }
 
-  /** Test 1 - Statistiques globales simples */
+  /**
+   * Vérifie le calcul des statistiques simples d’un projet avec un sprint et plusieurs tâches.
+   */
   @Test
   public void testStatistiquesGlobalesEtSprint() {
     controller.ajouterProjet("P1", "Projet Test", "Demo Sprint2");
@@ -50,7 +58,9 @@ public class StatistiquesTest {
     assertEquals(2, tacheImpl.getTachesParSprint("P1", "S1").size());
   }
 
-  /** Test 2 - Projet sans sprint → statistiques vides */
+  /**
+   * Vérifie le comportement des statistiques lorsqu’un projet ne contient aucun sprint.
+   */
   @Test
   public void testProjetSansSprint() {
     controller.ajouterProjet("P2", "Projet Vide", "Aucun sprint encore");
@@ -60,7 +70,9 @@ public class StatistiquesTest {
     controller.afficherStatistiques("P2");
   }
 
-  /** Test 3 - Sprint sans tâche → total tâches = 0 */
+  /**
+   * Vérifie les statistiques lorsqu'un sprint n’a aucune tâche.
+   */
   @Test
   public void testSprintSansTache() {
     controller.ajouterProjet("P3", "Projet SprintVide", "Test sans tâches");
@@ -71,7 +83,9 @@ public class StatistiquesTest {
     controller.afficherStatistiques("P3");
   }
 
-  /** Test 4 - Plusieurs tâches du même statut */
+  /**
+   * Vérifie le regroupement des tâches lorsqu’elles ont toutes le même statut.
+   */
   @Test
   public void testTachesMemeStatut() {
     controller.ajouterProjet("P4", "Projet Statut", "Toutes les tâches à faire");
@@ -86,7 +100,9 @@ public class StatistiquesTest {
     assertEquals(3, tacheImpl.getTachesParSprint("P4", "S1").size());
   }
 
-  /** Test 5 - Sprint avec plusieurs statuts et utilisateurs */
+  /**
+   * Vérifie les statistiques d’un sprint contenant plusieurs statuts et plusieurs utilisateurs.
+   */
   @Test
   public void testSprintMultiStatutsEtUtilisateurs() {
     controller.ajouterProjet("P5", "Projet Mixte", "Différents statuts");
@@ -101,7 +117,10 @@ public class StatistiquesTest {
     assertEquals(3, tacheImpl.getTachesParSprint("P5", "S1").size());
   }
 
-  /** Test 6 - Statistiques d’un sprint spécifique */
+  /**
+   * Vérifie que les statistiques globales d’un projet sont correctes
+   * lorsque plusieurs sprints existent mais que l’un d’eux est vide.
+   */
   @Test
   public void testStatistiquesDunSprintSpecifique() {
     controller.ajouterProjet("P6", "Projet Focus", "Test sprint ciblé");
@@ -123,7 +142,9 @@ public class StatistiquesTest {
     // (quand tu ajouteras la méthode afficherStatistiquesSprint, tu l’appelleras ici)
   }
 
-   /** Test 7 - Tâches avec statut null ou vide */
+  /**
+   * Vérifie le cas des tâches ayant un statut null ou vide.
+   */
    @Test
    public void testTachesAvecStatutNullOuVide() {
       controller.ajouterProjet("P7", "Projet StatutVide", "Tâches sans statut");
@@ -140,7 +161,9 @@ public class StatistiquesTest {
       assertEquals("", taches.get(1).getStatut());
    }
 
-   /** Test 8 - Tâches sans utilisateur assigné */
+  /**
+   * Vérifie le cas des tâches n’ayant aucun utilisateur assigné.
+   */
    @Test
    public void testTachesSansUtilisateur() {
       controller.ajouterProjet("P8", "Projet SansUtilisateur", "Tâches non assignées");
@@ -157,7 +180,9 @@ public class StatistiquesTest {
       assertEquals("", taches.get(1).getAssigneA());
    }
 
-   /** Test 9 - Sprint avec identifiants invalides */
+   /**
+   * Vérifie que les identifiants invalides d’un sprint provoquent bien une exception.
+   */
    @Test
    public void testSprintAvecIdentifiantsInvalides() {
       controller.ajouterProjet("P9", "Projet Invalide", "Sprint mal formé");
@@ -177,7 +202,9 @@ public class StatistiquesTest {
       }
    }
 
-   /** Test 10 - Tâche avec identifiant dupliqué dans le même sprint */
+   /**
+   * Vérifie que l’ajout d’une tâche avec un identifiant déjà utilisé provoque une exception.
+   */
    @Test
    public void testTacheDoublonDansSprint() {
       controller.ajouterProjet("P10", "Projet Doublon", "Test doublon tâche");
@@ -193,7 +220,9 @@ public class StatistiquesTest {
       }
    }
 
-   /** Test 11 - Statistiques avec plusieurs sprints et tâches réparties */
+  /**
+   * Vérifie que l’ajout d’une tâche avec un identifiant déjà utilisé provoque une exception.
+   */
    @Test
    public void testStatistiquesMultiplesSprintsEtTaches() {
       controller.ajouterProjet("P11", "Projet Multi", "Plusieurs sprints et tâches");
@@ -211,7 +240,10 @@ public class StatistiquesTest {
       assertEquals(2, tacheImpl.getTachesParSprint("P11", "S2").size());
    }
 
-   /** Test 12 - Statistiques globales avec plusieurs projets, sprints, tâches et utilisateurs */
+  /**
+   * Vérifie les statistiques globales avec plusieurs projets, sprints,
+   * tâches et utilisateurs.
+   */
    @Test
    public void testStatistiquesGlobales() {
       // Préparation
@@ -235,7 +267,10 @@ public class StatistiquesTest {
       assertEquals(2, utilisateurImpl.getUtilisateurs().size());
    }
 
-   /** Test 13 - Statistiques détaillées d’un sprint spécifique */
+   /**
+   * Vérifie les statistiques détaillées d’un sprint spécifique,
+   * incluant les statuts et les utilisateurs assignés.
+   */
    @Test
    public void testStatistiquesSprintSpecifique() {
       controller.ajouterProjet("P13", "Projet SprintStats", "Statistiques par sprint");
