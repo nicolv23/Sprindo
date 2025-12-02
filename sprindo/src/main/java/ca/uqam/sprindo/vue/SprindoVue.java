@@ -43,7 +43,8 @@ public interface SprindoVue {
    * @param parStatut   répartition des tâches par statut
    */
   void afficherStatistiques(
-      Projet projet, int nbSprints, int totalTaches, Map<String, Integer> parStatut);
+      Projet projet, int nbSprints,
+      int totalTaches, Map<String, Integer> parStatut);
 
   /**
    * Affiche les informations d'un sprint.
@@ -90,7 +91,8 @@ public interface SprindoVue {
    * @param totalUtilisateurs nombre total d'utilisateurs enregistrés
    */
   void afficherStatistiquesGlobales(
-      int totalProjets, int totalSprints, int totalTaches, int totalUtilisateurs);
+      int totalProjets, int totalSprints,
+      int totalTaches, int totalUtilisateurs);
 
   /**
    * Affiche les statistiques détaillées d'un sprint spécifique.
@@ -101,5 +103,6 @@ public interface SprindoVue {
    * @param parStatut      répartition des tâches par statut
    */
   void afficherStatistiquesSprint(
-      Sprint sprint, int nbTaches, int nbDeveloppeurs, Map<String, Integer> parStatut);
+      Sprint sprint, int nbTaches,
+      int nbDeveloppeurs, Map<String, Integer> parStatut);
 }

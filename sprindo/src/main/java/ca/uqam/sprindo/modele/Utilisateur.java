@@ -1,7 +1,8 @@
 package ca.uqam.sprindo.modele;
 
 /**
- * Représente un utilisateur dans le système de gestion. Un utilisateur possède un nom unique et un
+ * Représente un utilisateur dans le système de gestion.
+ * Un utilisateur possède un nom unique et un
  * rôle définissant ses permissions.
  */
 public class Utilisateur {
@@ -9,7 +10,8 @@ public class Utilisateur {
   /** Nom unique de l'utilisateur. */
   private String nom;
 
-  /** Rôle de l'utilisateur dans le système (ex: "Développeur", "Chef de projet"). */
+  /** Rôle de l'utilisateur dans le système
+   * (ex: "Développeur", "Chef de projet"). */
   private String role;
 
   /**
@@ -18,7 +20,7 @@ public class Utilisateur {
    * @param nom nom unique de l'utilisateur
    * @param role rôle de l'utilisateur dans le système
    */
-  public Utilisateur(String nom, String role) {
+  public Utilisateur(final String nom, final String role) {
     this.nom = nom;
     this.role = role;
   }
@@ -37,7 +39,7 @@ public class Utilisateur {
    *
    * @param nom nouveau nom
    */
-  public void setNom(String nom) {
+  public void setNom(final String nom) {
     this.nom = nom;
   }
 
@@ -55,7 +57,7 @@ public class Utilisateur {
    *
    * @param role nouveau rôle
    */
-  public void setRole(String role) {
+  public void setRole(final String role) {
     this.role = role;
   }
 }
