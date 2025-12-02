@@ -3,8 +3,9 @@ package ca.uqam.sprindo.modele;
 import java.time.LocalDate;
 
 /**
- * Représente un sprint dans le cadre de la gestion de projet Agile. Un sprint possède un
- * identifiant, un numéro, un objectif, ainsi qu'une date de début et de fin.
+ * Représente un sprint dans le cadre de la gestion de projet Agile.
+ * Un sprint possède un identifiant, un numéro, un objectif,
+ * ainsi qu'une date de début et de fin.
  */
 public class Sprint {
 
@@ -24,7 +25,8 @@ public class Sprint {
    * @param dateDebut Date de début du sprint.
    * @param dateFin Date de fin du sprint.
    */
-  public Sprint(String id, int numero, String objectif, LocalDate dateDebut, LocalDate dateFin) {
+  public Sprint(final String id, final int numero, final String objectif,
+                final LocalDate dateDebut, final LocalDate dateFin) {
     this.id = id;
     this.numero = numero;
     this.objectif = objectif;
@@ -82,7 +84,7 @@ public class Sprint {
    *
    * @param id Nouvel identifiant du sprint.
    */
-  public void setId(String id) {
+  public void setId(final String id) {
     this.id = id;
   }
 
@@ -91,7 +93,7 @@ public class Sprint {
    *
    * @param numero Nouveau numéro du sprint.
    */
-  public void setNumero(int numero) {
+  public void setNumero(final int numero) {
     this.numero = numero;
   }
 
@@ -100,7 +102,7 @@ public class Sprint {
    *
    * @param objectif Nouvel objectif du sprint.
    */
-  public void setObjectif(String objectif) {
+  public void setObjectif(final String objectif) {
     this.objectif = objectif;
   }
 
@@ -109,7 +111,7 @@ public class Sprint {
    *
    * @param dateDebut Nouvelle date de début.
    */
-  public void setDateDebut(LocalDate dateDebut) {
+  public void setDateDebut(final LocalDate dateDebut) {
     this.dateDebut = dateDebut;
   }
 
@@ -118,7 +120,7 @@ public class Sprint {
    *
    * @param dateFin Nouvelle date de fin.
    */
-  public void setDateFin(LocalDate dateFin) {
+  public void setDateFin(final LocalDate dateFin) {
     this.dateFin = dateFin;
   }
 

@@ -1,8 +1,9 @@
 package ca.uqam.sprindo.modele;
 
 /**
- * Représente une tâche dans le système de gestion. Une tâche contient un identifiant unique, un
- * titre, une description, un statut et une personne à qui elle est assignée.
+ * Représente une tâche dans le système de gestion.
+ * Une tâche contient un identifiant unique, un titre,
+ * une description, un statut et une personne à qui elle est assignée.
  */
 public class Tache {
 
@@ -15,7 +16,8 @@ public class Tache {
   /** Description détaillée de la tâche. */
   private String description;
 
-  /** Statut actuel de la tâche (par exemple : "À faire", "En cours", "Terminée"). */
+  /** Statut actuel de la tâche (par exemple :
+   *  "À faire", "En cours", "Terminée"). */
   private String statut;
 
   /** Nom ou identifiant de la personne à qui la tâche est assignée. */
@@ -30,7 +32,8 @@ public class Tache {
    * @param statut statut actuel de la tâche
    * @param assigneA personne à qui la tâche est assignée
    */
-  public Tache(String id, String titre, String description, String statut, String assigneA) {
+  public Tache(final String id, final String titre, final String description,
+               final String statut, final String assigneA) {
     this.id = id;
     this.titre = titre;
     this.description = description;
@@ -88,7 +91,7 @@ public class Tache {
    *
    * @param id nouvel identifiant
    */
-  public void setId(String id) {
+  public void setId(final String id) {
     this.id = id;
   }
 
@@ -97,7 +100,7 @@ public class Tache {
    *
    * @param titre nouveau titre
    */
-  public void setTitre(String titre) {
+  public void setTitre(final String titre) {
     this.titre = titre;
   }
 
@@ -106,7 +109,7 @@ public class Tache {
    *
    * @param description nouvelle description
    */
-  public void setDescription(String description) {
+  public void setDescription(final String description) {
     this.description = description;
   }
 
@@ -115,7 +118,7 @@ public class Tache {
    *
    * @param statut nouveau statut
    */
-  public void setStatut(String statut) {
+  public void setStatut(final String statut) {
     this.statut = statut;
   }
 
@@ -124,7 +127,7 @@ public class Tache {
    *
    * @param assigneA nouvel assigné
    */
-  public void setAssigneA(String assigneA) {
+  public void setAssigneA(final String assigneA) {
     this.assigneA = assigneA;
   }
 }
