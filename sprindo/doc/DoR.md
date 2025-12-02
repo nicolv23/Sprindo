@@ -958,6 +958,7 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 **Story Points** : 3
 
 ## ----------------------------------------------------------------------------------------------------------
+
 # Récits Utilisateurs (Sprint #3)
 ## Itération-26 : Créer le fichier .gitlab-ci.yml
 ## Description
@@ -1436,23 +1437,19 @@ En tant que développeur,
 je veux créer et maintenir le fichier README-CI.md dans la racine du projet Sprindo afin de documenter la configuration du pipeline CI/CD et des plugins Maven, afin que l'équipe puisse comprendre, utiliser et améliorer efficacement le processus d'intégration continue et de livraison continue.
 
 ### Critères d'acceptation
-Le fichier README-CI.md est présent à la racine du projet.
-
-Le fichier décrit les étapes du pipeline CI/CD (analyse statique, compilation, tests unitaires, tests d'intégration, mutation test, construction, rapports, documentation, pages).
-
-Les plugins Maven utilisés sont expliqués (Surefire, Failsafe, JaCoCo, PiTest, Checkstyle, PMD, SpotBugs).
-
-Les artefacts générés par chaque job sont listés.
-
-Les règles d'exécution sont précisées (branches ≠ main, merge requests vers main, pages uniquement sur main).
-
-Les bonnes pratiques et les améliorations futures sont incluses.
-
-La documentation est rédigée en texte clair et lisible directement sur GitLab/GitHub.
+- Le fichier README-CI.md est présent à la racine du projet.
+- Le fichier décrit les étapes du pipeline CI/CD (analyse statique, compilation, tests unitaires, tests d'intégration, mutation test, construction, rapports, documentation, pages).
+- Les plugins Maven utilisés sont expliqués (Surefire, Failsafe, JaCoCo, PiTest, Checkstyle, PMD, SpotBugs).
+- Les artefacts générés par chaque job sont listés.
+- Les règles d'exécution sont précisées (branches ≠ main, merge requests vers main, pages uniquement sur main).
+- Les bonnes pratiques et les améliorations futures sont incluses.
+- La documentation est rédigée en texte clair et lisible directement sur GitLab/GitHub.
 
 **Priorité** : High
 
 **Story Points** : 6
+
+---
 
 ## Itération-53 : Créer le fichier tests.md (stratégie et résultats des tests)
 ## Description
@@ -1460,21 +1457,18 @@ En tant que développeur du projet Sprindo,
 je veux créer le fichier tests.md décrivant la stratégie de test et présentant les résultats obtenus, afin de documenter l'approche de test et les métriques de qualité pour l'équipe et les parties prenantes.
 
 ### Critères d'acceptation
-Le fichier tests.md est créé à la racine du projet.
-
-Le document décrit la stratégie de test complète : tests unitaires, d'intégration, de mutation.
-
-Il présente les résultats obtenus : couverture ≥ 90%, score de mutation ≥ 80%.
-
-Il liste les outils utilisés : JUnit, Failsafe, PITest, JaCoCo.
-
-Il inclut des instructions pour exécuter les tests localement.
-
-Il est rédigé en Markdown et bien structuré.
+- Le fichier tests.md est créé à la racine du projet.
+- Le document décrit la stratégie de test complète : tests unitaires, d'intégration, de mutation.
+- Il présente les résultats obtenus : couverture ≥ 90%, score de mutation ≥ 80%.
+- Il liste les outils utilisés : JUnit, Failsafe, PITest, JaCoCo.
+- Il inclut des instructions pour exécuter les tests localement.
+- Il est rédigé en Markdown et bien structuré.
 
 **Priorité** : Medium
 
 **Story Points** : 5
+
+---
 
 ## Itération-54 : Configurer le fichier pom.xml pour inclure tous les plugins nécessaires
 ## Description
@@ -1482,19 +1476,17 @@ En tant que développeur du projet Sprindo,
 je veux configurer le fichier pom.xml pour inclure tous les plugins Maven nécessaires au pipeline CI/CD, afin de garantir que toutes les étapes d'analyse, test et construction soient automatisées et fiables.
 
 ### Critères d'acceptation
-Tous les plugins Maven requis sont configurés dans pom.xml : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade.
-
-Chaque plugin est configuré avec ses paramètres appropriés.
-
-Les phases d'exécution sont correctement définies.
-
-La commande mvn clean verify exécute tous les plugins sans erreur.
-
-La configuration est documentée dans README-CI.md.
+- Tous les plugins Maven requis sont configurés dans pom.xml : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade.
+- Chaque plugin est configuré avec ses paramètres appropriés.
+- Les phases d'exécution sont correctement définies.
+- La commande mvn clean verify exécute tous les plugins sans erreur.
+- La configuration est documentée dans README-CI.md.
 
 **Priorité** : High
 
 **Story Points** : 8
+
+---
 
 ## Itération-55 : Attribuer le rôle Developer à l'enseignant et au correcteur sur GitLab
 ## Description
@@ -1502,19 +1494,17 @@ En tant qu'administrateur du projet,
 je veux attribuer le rôle Developer à l'enseignant et au correcteur sur GitLab afin qu'ils puissent accéder au dépôt, exécuter le pipeline CI/CD, consulter les artefacts et rapports générés, et participer aux revues de code, tout en limitant leurs droits pour préserver la sécurité et l'intégrité du projet.
 
 ### Critères d'acceptation
-L'enseignant et le correcteur apparaissent dans la liste des membres du projet GitLab.
-
-Leur rôle est configuré en Developer et non en Maintainer ou Guest.
-
-Ils peuvent cloner le dépôt, créer des branches, pousser du code, lancer des pipelines et consulter les résultats.
-
-Ils ont accès aux artefacts et à la documentation générée (JavaDoc, rapports de tests, couverture).
-
-Ils peuvent commenter et approuver les Merge Requests, mais ne peuvent pas modifier directement les paramètres du projet.
+- L'enseignant et le correcteur apparaissent dans la liste des membres du projet GitLab.
+- Leur rôle est configuré en Developer et non en Maintainer ou Guest.
+- Ils peuvent cloner le dépôt, créer des branches, pousser du code, lancer des pipelines et consulter les résultats.
+- Ils ont accès aux artefacts et à la documentation générée (JavaDoc, rapports de tests, couverture).
+- Ils peuvent commenter et approuver les Merge Requests, mais ne peuvent pas modifier directement les paramètres du projet.
 
 **Priorité** : Medium
 
 **Story Points** : 4
+
+---
 
 ## Itération-56 : Créer le fichier Contributions-Sprint3.md contenant le nom et la contribution de chaque membre de l'équipe
 ## Description
@@ -1522,19 +1512,17 @@ En tant que développeur membre de l'équipe,
 je veux créer le fichier Contributions-Sprint3.md dans la racine du projet afin de documenter le nom et la contribution de chaque membre de l'équipe, afin d'assurer la traçabilité du travail réalisé, de valoriser les efforts individuels et de faciliter le suivi des responsabilités pendant le sprint.
 
 ### Critères d'acceptation
-Le fichier Contributions-Sprint3.md est présent à la racine du projet.
-
-Le fichier contient la liste complète des membres de l'équipe.
-
-Pour chaque membre, le nom et la contribution spécifique au Sprint 3 sont indiqués.
-
-Les contributions sont décrites de manière claire et concise (par exemple : développement d'une fonctionnalité, configuration CI/CD, rédaction de documentation, revue de code).
-
-Le fichier est rédigé en Markdown pour être lisible directement sur GitLab/GitHub.
+- Le fichier Contributions-Sprint3.md est présent à la racine du projet.
+- Le fichier contient la liste complète des membres de l'équipe.
+- Pour chaque membre, le nom et la contribution spécifique au Sprint 3 sont indiqués.
+- Les contributions sont décrites de manière claire et concise (par exemple : développement d'une fonctionnalité, configuration CI/CD, rédaction de documentation, revue de code).
+- Le fichier est rédigé en Markdown pour être lisible directement sur GitLab/GitHub.
 
 **Priorité** : Low
 
 **Story Points** : 7
+
+---
 
 ## Itération-57 : Vérifier que l'arborescence du projet est bien respectée
 ## Description
@@ -1542,21 +1530,18 @@ En tant que développeur du projet Sprindo,
 je veux vérifier que l'arborescence du projet respecte la structure définie dans l'énoncé, afin de garantir la cohérence et la maintenabilité du code et faciliter la navigation dans le dépôt.
 
 ### Critères d'acceptation
-La structure du projet correspond exactement à celle spécifiée dans l'énoncé du Sprint 3.
-
-Tous les répertoires requis existent : src/main/java/ca/uqam/sprindo/, src/test/java/ca/uqam/sprindo/, etc.
-
-Les fichiers de documentation sont présents à la racine : README-CI.md, tests.md, contributions-Sprint3.md.
-
-Le répertoire doc/ contient tous les documents requis.
-
-Les rapports générés sont dans les répertoires appropriés sous target/.
-
-La structure est validée par au moins un autre membre de l'équipe.
+- La structure du projet correspond exactement à celle spécifiée dans l'énoncé du Sprint 3.
+- Tous les répertoires requis existent : src/main/java/ca/uqam/sprindo/, src/test/java/ca/uqam/sprindo/, etc.
+- Les fichiers de documentation sont présents à la racine : README-CI.md, tests.md, contributions-Sprint3.md.
+- Le répertoire doc/ contient tous les documents requis.
+- Les rapports générés sont dans les répertoires appropriés sous target/.
+- La structure est validée par au moins un autre membre de l'équipe.
 
 **Priorité** : Low
 
 **Story Points** : 3
+
+---
 
 ## Itération-58 : Faire le DOR et DOD de chaque récit utilisateur
 ## Description
@@ -1564,19 +1549,17 @@ En tant que développeur membre de l'équipe,
 je veux documenter le Definition of Ready (DoR) et Definition of Done (DoD) pour chaque récit utilisateur du Sprint 3, afin de garantir une planification claire et une validation rigoureuse de toutes les fonctionnalités développées.
 
 ### Critères d'acceptation
-Tous les récits utilisateurs du Sprint 3 (26 à 59) ont un DoR et DoD documentés.
-
-Les DoR et DoD suivent le format standard établi dans les sprints précédents.
-
-Les critères de validation sont spécifiques, mesurables et vérifiables.
-
-Tous les livrables mentionnés dans les DoD existent réellement dans le projet.
-
-Le document est structuré de manière cohérente avec les sprints précédents.
+- Tous les récits utilisateurs du Sprint 3 (26 à 59) ont un DoR et DoD documentés.
+- Les DoR et DoD suivent le format standard établi dans les sprints précédents.
+- Les critères de validation sont spécifiques, mesurables et vérifiables.
+- Tous les livrables mentionnés dans les DoD existent réellement dans le projet.
+- Le document est structuré de manière cohérente avec les sprints précédents.
 
 **Priorité** : Medium
 
 **Story Points** : 6
+
+---
 
 ## Itération-59 : Faire le rapport final du Sprint 3
 ## Description
@@ -1584,11 +1567,9 @@ En tant que membre de l'équipe du Projet Sprindo,
 je veux rédiger le rapport final du Sprint 3 et le livrer en format PDF. Afin de synthétiser les contributions de chaque membre, les récits utilisateurs réalisés, les fonctionnalités livrées et les résultats obtenus de manière à fournir une vision claire et validée de l'avancement du projet et à faciliter l'évaluation par le Product Owner et l'enseignant.
 
 ### Critères d'acceptation
-Un fichier Rapport-Sprint3.pdf est présent à la racine du projet.
-
-Le rapport inclut : la liste des récits utilisateurs réalisés pendant le Sprint 3, les fonctionnalités développées et intégrées (CI/CD, tests, documentation, etc.), la répartition des contributions de l'équipe (référence au fichier Contributions-Sprint3.md), les résultats obtenus (score de mutation, couverture de code, corrections d'anomalies, documentation générée), les bonnes pratiques respectées (protection de la branche main, revue de code, validation des Merge Requests), les améliorations futures identifiées pour les prochains sprints.
-
-Le rapport est rédigé en texte clair et structuré, puis exporté en PDF pour assurer une lisibilité et une diffusion formelle.
+- Un fichier Rapport-Sprint3.pdf est présent à la racine du projet.
+- Le rapport inclut : la liste des récits utilisateurs réalisés pendant le Sprint 3, les fonctionnalités développées et intégrées (CI/CD, tests, documentation, etc.), la répartition des contributions de l'équipe (référence au fichier Contributions-Sprint3.md), les résultats obtenus (score de mutation, couverture de code, corrections d'anomalies, documentation générée), les bonnes pratiques respectées (protection de la branche main, revue de code, validation des Merge Requests), les améliorations futures identifiées pour les prochains sprints.
+- Le rapport est rédigé en texte clair et structuré, puis exporté en PDF pour assurer une lisibilité et une diffusion formelle.
 
 **Priorité** : High
 

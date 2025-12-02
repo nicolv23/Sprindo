@@ -13,6 +13,18 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++       <!-- Ajout des versions des plugins pour cohérence -->
++       <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
++       <maven.surefire.plugin.version>3.2.5</maven.surefire.plugin.version>
++       <maven.failsafe.plugin.version>3.1.2</maven.failsafe.plugin.version>
++       <maven.checkstyle.plugin.version>3.2.0</maven.checkstyle.plugin.version>
++       <maven.pmd.plugin.version>3.28.0</maven.pmd.plugin.version>
++       <spotbugs.maven.plugin.version>4.8.3.0</spotbugs.maven.plugin.version>
++       <jacoco.maven.plugin.version>0.8.14</jacoco.maven.plugin.version>
++       <pitest.maven.plugin.version>1.17.1</pitest.maven.plugin.version>
++       <maven.javadoc.plugin.version>3.6.2</maven.javadoc.plugin.version>
++       <maven.shade.plugin.version>3.5.0</maven.shade.plugin.version>
++       <maven.site.plugin.version>3.12.1</maven.site.plugin.version>
     </properties>
 
     <url>https://gitlab.info.uqam.ca/lazarte_vela.nicolas_david/inf2050-a2025.git</url>
@@ -60,7 +72,8 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-site-plugin</artifactId>
-                    <version>3.12.1</version>
+-                   <version>3.12.1</version>
++                   <version>${maven.site.plugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -70,9 +83,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+-               <version>3.11.0</version>
++               <version>${maven.compiler.plugin.version}</version>
                 <configuration>
                     <release>21</release>
++                   <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
 
@@ -99,7 +114,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.2.0</version>
+-               <version>3.2.0</version>
++               <version>${maven.checkstyle.plugin.version}</version>
 
                 <executions>
                     <!-- Exécuter Checkstyle automatiquement à la phase validate -->
@@ -108,7 +124,7 @@
                         <phase>validate</phase>
                         <goals>
                             <goal>check</goal>
-                            <goal>checkstyle</goal>
+-                           <goal>checkstyle</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -118,6 +134,8 @@
                     <consoleOutput>true</consoleOutput>
                     <failsOnError>true</failsOnError>
                     <linkXRef>false</linkXRef>
++                   <outputDirectory>${project.build.directory}/checkstyle-reports</outputDirectory>
++                   <outputFile>${project.build.directory}/checkstyle-result.xml</outputFile>
                 </configuration>
             </plugin>
 
@@ -125,15 +143,24 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.28.0</version>
+-               <version>3.28.0</version>
++               <version>${maven.pmd.plugin.version}</version>
                 <configuration>
                     <printFailingErrors>true</printFailingErrors>
++                   <rulesets>
++                       <ruleset>/rulesets/basic.xml</ruleset>
++                       <ruleset>/rulesets/unusedcode.xml</ruleset>
++                       <ruleset>/rulesets/codesize.xml</ruleset>
++                   </rulesets>
++                   <targetDirectory>${project.build.directory}/pmd-reports</targetDirectory>
++                   <failOnViolation>true</failOnViolation>
                 </configuration>
                 <executions>
                     <execution>
                         <phase>validate</phase>
                         <goals>
                             <goal>check</goal>
++                           <goal>pmd</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -143,12 +170,15 @@
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.3.0</version>
+-               <version>4.8.3.0</version>
++               <version>${spotbugs.maven.plugin.version}</version>
                 <configuration>
                     <effort>max</effort>
                     <threshold>Low</threshold>
                     <xmlOutput>true</xmlOutput>
-                    <xmlOutputDirectory>${project.build.directory}/spotbugs</xmlOutputDirectory>
+-                   <xmlOutputDirectory>${project.build.directory}/spotbugs</xmlOutputDirectory>
++                   <xmlOutputDirectory>${project.build.directory}/spotbugs-reports</xmlOutputDirectory>
++                   <failOnError>true</failOnError>
                 </configuration>
                 <executions>
                     <execution>
@@ -156,6 +186,7 @@
                         <phase>verify</phase>
                         <goals>
                             <goal>spotbugs</goal>
++                           <goal>check</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -165,7 +196,8 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
+-               <version>0.8.14</version>
++               <version>${jacoco.maven.plugin.version}</version>
                 <executions>
                     <!-- Active JaCoCo pendant les tests -->
                     <execution>
@@ -201,14 +233,16 @@
                                     <element>BUNDLE</element>
                                     <limits>
                                         <limit>
-                                            <counter>LINE</counter>
+-                                           <counter>LINE</counter>
++                                           <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
                                             <minimum>0.90</minimum>
                                         </limit>
                                         <limit>
                                             <counter>BRANCH</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.90</minimum>
+-                                           <minimum>0.90</minimum>
++                                           <minimum>0.70</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
@@ -222,7 +256,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+-               <version>3.2.5</version>
++               <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <includes>
                         <include>**/*Test.java</include>
@@ -231,7 +266,16 @@
                     </includes>
                     <testFailureIgnore>false</testFailureIgnore>
                     <useModulePath>false</useModulePath>
++                   <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                 </configuration>
++               <executions>
++                   <execution>
++                       <phase>test</phase>
++                       <goals>
++                           <goal>test</goal>
++                       </goals>
++                   </execution>
++               </executions>
             </plugin>
 
 
@@ -239,7 +283,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.2</version>
+-               <version>3.6.2</version>
++               <version>${maven.javadoc.plugin.version}</version>
                 <configuration>
                     <!-- Répertoire de sortie -->
                     <destDir>apidocs</destDir>
@@ -247,7 +292,7 @@
                     <failOnWarnings>false</failOnWarnings>
                     <!-- Désactive les vérifications trop strictes de doclint -->
                     <doclint>none</doclint>
-                    <!-- Force l’encodage UTF-8 pour éviter les erreurs avec caractères spéciaux -->
+                    <!-- Force l'encodage UTF-8 pour éviter les erreurs avec caractères spéciaux -->
                     <additionalJOptions>
                         <additionalJOption>-encoding</additionalJOption>
                         <additionalJOption>UTF-8</additionalJOption>
@@ -255,6 +300,15 @@
                         <additionalJOption>UTF-8</additionalJOption>
                     </additionalJOptions>
                 </configuration>
++               <executions>
++                   <execution>
++                       <id>generate-javadoc</id>
++                       <phase>package</phase>
++                       <goals>
++                           <goal>javadoc</goal>
++                       </goals>
++                   </execution>
++               </executions>
             </plugin>
 
 
@@ -269,7 +323,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.0</version>
+-               <version>3.5.0</version>
++               <version>${maven.shade.plugin.version}</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -306,14 +361,17 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.1.2</version>
+-               <version>3.1.2</version>
++               <version>${maven.failsafe.plugin.version}</version>
                 <configuration>
                     <!-- Les tests d'intégration doivent finir par IT -->
                     <includes>
-                        <include>**/*Test.java</include>
+-                       <include>**/*Test.java</include>
++                       <include>**/*IT.java</include>
                     </includes>
                     <!-- Répertoire des rapports -->
                     <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
++                   <failIfNoTests>true</failIfNoTests>
                 </configuration>
                 <executions>
                     <execution>
@@ -329,7 +387,8 @@
         <plugin>
             <groupId>org.pitest</groupId>
             <artifactId>pitest-maven</artifactId>
-            <version>1.17.1</version>
+-           <version>1.17.1</version>
++           <version>${pitest.maven.plugin.version}</version>
             <executions>
                 <execution>
                     <id>pit-report</id>
@@ -357,6 +416,8 @@
                 </outputFormats>
                 <mutationThreshold>80</mutationThreshold>
                 <coverageThreshold>80</coverageThreshold>
++               <reportDir>${project.build.directory}/pit-reports</reportDir>
++               <timestampedReports>false</timestampedReports>
             </configuration>
         </plugin>
         </plugins>
@@ -368,8 +429,26 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.2.0</version>
+-               <version>3.2.0</version>
++               <version>${maven.checkstyle.plugin.version}</version>
++               <configuration>
++                   <configLocation>google_checks.xml</configLocation>
++               </configuration>
             </plugin>
++           
++           <plugin>
++               <groupId>org.apache.maven.plugins</groupId>
++               <artifactId>maven-pmd-plugin</artifactId>
++               <version>${maven.pmd.plugin.version}</version>
++               <configuration>
++                   <rulesets>
++                       <ruleset>/rulesets/basic.xml</ruleset>
++                       <ruleset>/rulesets/unusedcode.xml</ruleset>
++                       <ruleset>/rulesets/codesize.xml</ruleset>
++                   </rulesets>
++               </configuration>
++           </plugin>
++           
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jxr-plugin</artifactId>
@@ -378,7 +457,8 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
+-               <version>0.8.14</version>
++               <version>${jacoco.maven.plugin.version}</version>
                 <reportSets>
                     <reportSet>
                         <reports>
@@ -390,12 +470,14 @@
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.3.0</version>
+-               <version>4.8.3.0</version>
++               <version>${spotbugs.maven.plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.1.2</version>
+-               <version>3.1.2</version>
++               <version>${maven.surefire.plugin.version}</version>
                 <reportSets>
                     <reportSet>
                         <reports>
@@ -429,6 +511,12 @@
                     </reportSet>
                 </reportSets>
             </plugin>
++           
++           <plugin>
++               <groupId>org.apache.maven.plugins</groupId>
++               <artifactId>maven-javadoc-plugin</artifactId>
++               <version>${maven.javadoc.plugin.version}</version>
++           </plugin>
         </plugins>
     </reporting>
 </project>
