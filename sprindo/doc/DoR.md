@@ -956,3 +956,640 @@ afin de garantir que chaque récit utilisateur terminé respecte les critères d
 **Priorité** : Moyenne
 
 **Story Points** : 3
+
+## ----------------------------------------------------------------------------------------------------------
+# Récits Utilisateurs (Sprint #3)
+## Itération-26 : Créer le fichier .gitlab-ci.yml
+## Description
+En tant que développeur du projet Sprindo,
+je veux ajouter un fichier .gitlab-ci.yml à la racine du projet,
+afin de permettre l'exécution automatique du pipeline CI/CD sur GitLab.
+
+### Critères d'acceptation
+- Le fichier .gitlab-ci.yml doit exister à la racine du dépôt.
+- Le fichier doit contenir les stages exigés par le Sprint 3 : analyse statique, compilation, unit-test, integration-test, mutation-test, construction, rapports, documentation, pages.
+- Le pipeline doit pouvoir s'exécuter sans erreur.
+- Le fichier doit être fonctionnel dans GitLab CI/CD et déclencher un pipeline lors d'un push.
+
+**Priorité** : High
+
+**Story Points** : 6
+
+---
+
+## Itération-27 : Configurer l'image Docker de Maven et Java
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer l'image Docker utilisée par le pipeline GitLab,
+afin que tous les jobs CI utilisent la version standardisée de Maven et Java.
+
+### Critères d'acceptation
+- L'image Docker doit être définie dans le fichier .gitlab-ci.yml.
+- L'image doit être : maven:3.9.8-amazoncorretto-21.
+- Tous les jobs du pipeline doivent utiliser la même image.
+- Le pipeline doit démarrer correctement sans erreur d'environnement.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-28 : Protéger la branche main afin de bien respecter les pratiques CI/CD
+## Description
+En tant que développeur,
+je veux protéger la branche main afin de respecter les bonnes pratiques CI/CD et garantir que seules les modifications validées passent en production.
+
+### Critères d'acceptation
+- La branche main est configurée comme protégée dans GitLab.
+- Aucun git push direct sur main n'est accepté.
+- Les modifications vers main passent uniquement par une Merge Request validée.
+- Le pipeline CI/CD se déclenche automatiquement lors d'une Merge Request vers main.
+- La configuration est documentée dans le fichier README-CI.md.
+
+**Priorité** : High
+
+**Story Points** : 9
+
+---
+
+## Itération-29 : Déclencher automatiquement le pipeline sur push hors de la main
+## Description
+En tant que développeur,
+je veux que GitLab exécute automatiquement le pipeline CI/CD lorsqu'un push est effectué dans une branche autre que main, afin d'assurer l'intégration continue avant les Merge Requests.
+
+### Critères d'acceptation
+- Le pipeline doit se déclencher automatiquement sur chaque push dans une nouvelle branche.
+- Aucun paramètre GitLab spécial n'est nécessaire : le simple fait que .gitlab-ci.yml existe suffit.
+- À chaque push dans une branche Sprint 3, un pipeline doit apparaître dans l'onglet "CI/CD → Pipelines".
+- Le pipeline doit démarrer sans intervention manuelle.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-30 : Déclencher automatiquement le pipeline sur Merge Request vers la branche main
+## Description
+En tant que développeur du projet Sprindo,
+je veux que GitLab exécute automatiquement le pipeline lorsqu'un Merge Request est créée vers la branche main, afin de valider et tester le code avant fusion.
+
+### Critères d'acceptation
+- Lorsqu'un Merge Request est créée vers main, GitLab doit déclencher un pipeline automatiquement.
+- Le pipeline doit exécuter tous les stages définis dans .gitlab-ci.yml.
+- Le pipeline doit apparaître directement dans l'onglet de la Merge Request.
+- Le Merge Request doit afficher le statut CI ("passed", "failed").
+
+**Priorité** : High
+
+**Story Points** : 4
+
+---
+
+## Itération-31 : Ajouter toutes les jobs de compilation du projet
+## Description
+En tant que développeur,
+je veux ajouter toutes les jobs de compilation du projet afin d'assurer que le code source Java soit correctement compilé et prêt à être exécuté dans le pipeline CI/CD.
+
+### Critères d'acceptation
+- Le job de compilation est défini dans le fichier .gitlab-ci.yml.
+- Le job utilise l'image Docker maven:3.9.8-amazoncorretto-21.
+- La commande mvn compile s'exécute sans erreur dans le pipeline.
+- Les artefacts compilés sont générés et stockés dans le dossier target/.
+- La configuration est documentée dans le fichier README-CI.md.
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+## Itération-32 : Construire le JAR final
+## Description
+En tant que développeur,
+je veux construire le JAR final du projet afin de livrer une version exécutable et distribuable de l'application Sprindo dans le pipeline CI/CD.
+
+### Critères d'acceptation
+- Le job de construction est défini dans le fichier .gitlab-ci.yml.
+- Le job utilise l'image Docker maven:3.9.8-amazoncorretto-21.
+- La commande mvn package s'exécute sans erreur dans le pipeline.
+- Le JAR final est généré dans le dossier target/.
+- Le JAR inclut toutes les dépendances nécessaires grâce au plugin Maven Shade.
+- La configuration est documentée dans le fichier README-CI.md.
+
+**Priorité** : High
+
+**Story Points** : 9
+
+---
+
+## Itération-33 : Configurer le plugin Checkstyle
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer correctement le plugin Checkstyle dans le fichier pom.xml, afin d'appliquer automatiquement les règles du style Google et de détecter les erreurs de style lors du pipeline CI/CD.
+
+### Critères d'acceptation
+- Le plugin maven-checkstyle-plugin doit être présent dans pom.xml.
+- Le plugin doit s'exécuter automatiquement à la phase validate.
+- Checkstyle doit utiliser le fichier de règles google_checks.xml.
+- Le build doit échouer lorsqu'il y a des erreurs de style (failsOnError = true).
+- Un rapport Checkstyle doit être généré dans le dossier target/.
+- La commande mvn clean validate doit s'exécuter sans erreur.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+## Itération-34 : Configurer le plugin PMD
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer correctement le plugin PMD dans le fichier pom.xml, afin de détecter les problèmes de programmation courants et améliorer la qualité du code.
+
+### Critères d'acceptation
+- Le plugin maven-pmd-plugin doit être présent dans pom.xml.
+- Le plugin doit s'exécuter automatiquement à la phase verify.
+- PMD doit utiliser les règles de base : basic.xml, unusedcode.xml, codesize.xml.
+- Un rapport PMD doit être généré dans le dossier target/pmd-reports/.
+- Les violations critiques doivent faire échouer la construction.
+- La commande mvn pmd:pmd pmd:check doit s'exécuter sans erreur.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-35 : Configurer le plugin SpotBugs
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer correctement le plugin SpotBugs dans le fichier pom.xml, afin de détecter les bogues potentiels et les failles de sécurité dans le code.
+
+### Critères d'acceptation
+- Le plugin spotbugs-maven-plugin doit être présent dans pom.xml.
+- Le seuil de détection doit être configuré à Medium pour éviter trop de faux positifs.
+- Les rapports HTML et XML doivent être générés dans target/spotbugs-reports/.
+- La commande mvn spotbugs:spotbugs spotbugs:check doit s'exécuter sans erreur.
+- Les anomalies majeures détectées doivent être corrigées.
+- La configuration doit être documentée dans README-CI.md.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-36 : Exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs
+## Description
+En tant que développeur,
+je veux exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs afin de réduire le temps d'exécution du pipeline CI/CD et optimiser la productivité de l'équipe.
+
+### Critères d'acceptation
+- Les jobs checkstyle, pmd et spotbugs sont définis dans le fichier .gitlab-ci.yml.
+- Les trois jobs s'exécutent en parallèle dans le pipeline CI/CD.
+- Chaque job produit un rapport HTML ou XML accessible dans les artefacts du pipeline.
+- Le pipeline se termine sans erreur lorsque les trois jobs sont lancés simultanément.
+- La configuration est documentée dans le fichier README-CI.md.
+
+**Priorité** : Low
+
+**Story Points** : 6
+
+---
+
+## Itération-37 : Corriger toutes les anomalies majeures détectées par SpotBugs
+## Description
+En tant que développeur,
+je veux corriger toutes les anomalies majeures détectées par SpotBugs afin d'améliorer la qualité du code et garantir la fiabilité de l'application Sprindo.
+
+### Critères d'acceptation
+- Le plugin Maven SpotBugs est configuré et exécuté dans le pipeline CI/CD.
+- Les anomalies majeures identifiées par SpotBugs sont listées dans un rapport HTML/XML.
+- Toutes les anomalies majeures sont corrigées dans le code source.
+- Le pipeline CI/CD s'exécute sans erreur après correction.
+- La correction est documentée dans le fichier README-CI.md ou dans les notes de sprint.
+
+**Priorité** : High
+
+**Story Points** : 5
+
+---
+
+## Itération-38 : Configurer le plugin Surefire pour les tests unitaires
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer correctement le plugin Maven Surefire dans le fichier pom.xml, afin de garantir l'exécution automatique et fiable des tests unitaires JUnit dans le pipeline CI/CD.
+
+### Critères d'acceptation
+- Le plugin maven-surefire-plugin doit être présent dans pom.xml.
+- Le plugin doit cibler tous les fichiers de tests (*Test.java, *Tests.java, *TestCase.java).
+- L'exécution des tests doit échouer si un test échoue (testFailureIgnore = false).
+- La commande mvn test doit déclencher Surefire localement.
+- Tous les tests existants doivent être exécutés automatiquement.
+- La phase test du pipeline GitLab doit utiliser Surefire pour exécuter les tests.
+- Le pipeline CI doit échouer si les tests échouent.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-39 : Maintenir au moins 90% de la couverture des tests unitaires
+## Description
+En tant que développeur du projet Sprindo,
+je veux maintenir une couverture minimale de 90 % des tests unitaires afin d'assurer la qualité du code, réduire les risques de régressions et garantir la stabilité du projet dans le pipeline CI/CD.
+
+### Critères d'acceptation
+- La couverture de code doit être ≥ 90 % selon le rapport JaCoCo.
+- Les tests unitaires doivent couvrir les chemins principaux et alternatifs (branches).
+- Tous les tests doivent passer localement et dans GitLab CI.
+- Un rapport JaCoCo doit être généré avec les détails de couverture par package et par classe.
+- Le pipeline doit compléter l'étape des tests sans erreur.
+
+**Priorité** : High
+
+**Story Points** : 5
+
+---
+
+## Itération-40 : Générer le rapport des tests unitaires
+## Description
+En tant que développeur du projet Sprindo,
+je veux générer automatiquement un rapport de tests unitaires dans le pipeline GitLab CI/CD, afin de visualiser les résultats des tests et permettre le suivi de la qualité du code.
+
+### Critères d'acceptation
+- Le rapport des tests unitaires doit être généré automatiquement par Maven (Surefire).
+- Le répertoire target/surefire-reports/ doit être collecté comme artifact dans GitLab.
+- Le rapport doit être accessible dans les Jobs CI/CD (section Artifacts → JUnit report).
+- Le pipeline doit se terminer avec succès lorsque tous les tests unitaires passent.
+
+**Priorité** : Medium
+
+**Story Points** : 7
+
+---
+
+## Itération-41 : Configurer le plugin Failsafe pour les tests d'intégration
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer correctement le plugin Maven Failsafe dans le fichier pom.xml, afin de garantir l'exécution automatique et fiable des tests d'intégration dans le pipeline CI/CD.
+
+### Critères d'acceptation
+- Le plugin maven-failsafe-plugin doit être présent dans pom.xml.
+- Le plugin doit cibler tous les fichiers de tests d'intégration (*IT.java).
+- Les tests d'intégration doivent s'exécuter lors de la phase verify.
+- Un rapport Failsafe doit être généré dans target/failsafe-reports/.
+- La commande mvn verify doit exécuter les tests d'intégration.
+- Le pipeline CI/CD doit inclure un job dédié aux tests d'intégration.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+---
+ 
+## Itération-42 : Ajouter les classes de tests d'intégration *IT.java
+## Description
+En tant que développeur du projet Sprindo,
+je veux ajouter des classes de tests d'intégration afin de vérifier l'interaction entre les différents composants de l'application.
+
+### Critères d'acceptation
+- Les fichiers de tests d'intégration doivent suivre la convention *IT.java.
+- Au moins deux classes de tests d'intégration doivent être créées : ProjetIntegrationTest.java et SprintIntegrationTest.java.
+- Les tests doivent vérifier l'interaction entre les composants (ex: Projet ↔ Sprint, Sprint ↔ Tâches).
+- Tous les tests d'intégration doivent passer avec succès.
+- Les tests doivent être situés dans src/test/java/ca/uqam/sprindo/.
+
+**Priorité** : Medium
+
+**Story Points** : 8
+
+---
+
+## Itération-43 : Générer le rapport de tests d'intégration
+## Description
+En tant que développeur du projet Sprindo,
+je veux générer automatiquement un rapport de tests d'intégration dans le pipeline GitLab CI/CD, afin de visualiser les résultats des tests et permettre le suivi de la qualité de l'intégration.
+
+### Critères d'acceptation
+- Le rapport des tests d'intégration doit être généré automatiquement par Maven Failsafe.
+- Le répertoire target/failsafe-reports/ doit être collecté comme artifact dans GitLab.
+- Le rapport doit être accessible dans les Jobs CI/CD (section Artifacts → JUnit report).
+- Le pipeline doit se terminer avec succès lorsque tous les tests d'intégration passent.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-44 : Configurer le plugin PITest pour les tests de mutation
+## Description
+En tant que développeur,
+je veux configurer et exécuter le plugin PITest pour les tests de mutation afin de mesurer la robustesse des tests unitaires et améliorer la qualité du code de l'application Sprindo.
+
+### Critères d'acceptation
+- Le plugin Maven PITest est configuré dans le fichier pom.xml et intégré au pipeline CI/CD.
+- Les classes et tests ciblés sont correctement définis dans la configuration (targetClasses, targetTests).
+- Un rapport de mutation est généré en formats HTML/XML/CSV et disponible dans les artefacts du pipeline.
+- Les mutations survivantes sont identifiées et documentées.
+- Le pipeline CI/CD s'exécute sans erreur après l'intégration de PITest.
+- La configuration et les résultats sont documentés dans README-CI.md ou dans les notes de sprint.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-45 : Générer le rapport des tests de mutation
+## Description
+En tant que développeur,
+je veux configurer et exécuter le plugin PITest pour les tests de mutation, afin de mesurer la robustesse des tests unitaires et améliorer la qualité du code de l'application Sprindo.
+
+### Critères d'acceptation
+- Le plugin Maven PITest est configuré dans le fichier pom.xml et intégré au pipeline CI/CD.
+- Les classes et tests ciblés sont correctement définis dans la configuration (targetClasses, targetTests).
+- Un rapport de mutation est généré en formats HTML/XML/CSV et disponible dans les artefacts du pipeline.
+- Les mutations survivantes sont identifiées et documentées.
+- Le pipeline CI/CD s'exécute sans erreur après l'intégration de PITest.
+- La configuration et les résultats sont documentés dans README-CI.md ou dans les notes de sprint.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+---
+
+## Itération-46 : Améliorer le score de mutation à au moins 80%
+## Description
+En tant que développeur,
+je veux améliorer le score de mutation obtenu avec le plugin PITest à au moins 80%, afin de garantir que la suite de tests unitaires détecte efficacement les mutations et assure une haute qualité du code de l'application Sprindo.
+
+### Critères d'acceptation
+- Le plugin PITest est correctement configuré dans le pom.xml et intégré au pipeline CI/CD.
+- Les classes et tests ciblés sont définis de manière à couvrir l'ensemble du code critique.
+- Le rapport de mutation indique un score de mutation supérieur ou égal à 80%.
+- Les mutations survivantes sont identifiées, analysées et corrigées par l'ajout ou l'amélioration de tests unitaires.
+- Le pipeline CI/CD s'exécute sans erreur après l'amélioration des tests.
+- La configuration et les résultats sont documentés dans README-CI.md ou dans les notes de sprint.
+
+**Priorité** : High
+
+**Story Points** : 8
+
+---
+
+## Itération-47 : Configurer le plugin JaCoCo pour la couverture de code
+## Description
+En tant que développeur,
+je veux configurer le plugin JaCoCo dans le projet Sprindo afin de mesurer et garantir une couverture de code minimale de 90%, afin d'assurer que la suite de tests unitaires couvre efficacement les classes critiques et contribue à maintenir une haute qualité du code de l'application.
+
+### Critères d'acceptation
+- Le plugin JaCoCo est correctement configuré dans le pom.xml et intégré au pipeline CI/CD.
+- Les seuils de couverture sont définis et vérifiés automatiquement (instructions ≥ 90%, branches ≥ 70%).
+- Le rapport JaCoCo est généré en HTML/XML et disponible dans target/site/jacoco.
+- Le pipeline CI/CD échoue si les seuils de couverture ne sont pas atteints.
+- La configuration et les résultats sont documentés dans README-CI.md ou dans les notes de sprint.
+
+**Priorité** : High
+
+**Story Points** : 6
+
+---
+
+## Itération-48 : Générer le rapport de couverture JaCoCo
+## Description
+En tant que développeur du projet Sprindo,
+je veux générer automatiquement un rapport de couverture de code JaCoCo dans le pipeline GitLab CI/CD, afin de visualiser le taux de couverture des tests et permettre le suivi de la qualité du code.
+
+### Critères d'acceptation
+Le rapport de couverture doit être généré automatiquement par JaCoCo.
+Le répertoire target/jacoco-reports/ doit être collecté comme artifact dans GitLab.
+Le rapport doit être accessible dans les Jobs CI/CD (section Artifacts).
+Le rapport doit montrer le taux de couverture par classe, méthode et ligne.
+Le pipeline doit échouer si la couverture est inférieure à 90%.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+---
+
+## Itération-49 : Exécuter en parallèle les jobs rapports-tests, couverture et documentation
+## Description
+En tant que développeur,
+je veux exécuter en parallèle les jobs rapports-tests, couverture et documentation afin de réduire le temps d'exécution du pipeline CI/CD et optimiser la productivité de l'équipe.
+
+### Critères d'acceptation
+- Les jobs rapports-tests, rapports-couverture et documentation sont définis dans le fichier .gitlab-ci.yml.
+- Les trois jobs s'exécutent en parallèle dans le pipeline CI/CD.
+- Chaque job produit ses propres artefacts accessibles dans le pipeline.
+- Le pipeline se termine sans erreur lorsque les trois jobs sont lancés simultanément.
+- La configuration est documentée dans le fichier README-CI.md.
+
+**Priorité** : Low
+
+**Story Points** : 6
+
+---
+
+## Itération-50 : Générer la JavaDoc du projet au complet
+## Description
+En tant que développeur du projet Sprindo,
+je veux générer automatiquement la documentation JavaDoc du projet dans le pipeline CI/CD, afin de fournir une documentation API complète et à jour pour les développeurs.
+
+### Critères d'acceptation
+- La JavaDoc doit être générée automatiquement par le plugin Maven Javadoc.
+- La documentation doit être générée dans le répertoire target/site/apidocs/.
+- Toutes les classes publiques et méthodes doivent être documentées.
+- La commande mvn javadoc:javadoc doit s'exécuter sans erreur.
+- La JavaDoc doit être incluse comme artefact dans le pipeline CI/CD.
+- La configuration doit être documentée dans README-CI.md.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+---
+
+## Itération-51 : Publier automatiquement la JavaDoc sur les pages GitLab
+## Description
+En tant que développeur du projet Sprindo,
+je veux publier automatiquement la JavaDoc sur GitLab Pages, afin de rendre la documentation API accessible en ligne pour toute l'équipe.
+
+### Critères d'acceptation
+- Un job pages est configuré dans .gitlab-ci.yml pour déployer la JavaDoc.
+- La JavaDoc est automatiquement publiée sur GitLab Pages à chaque push sur main.
+- L'URL GitLab Pages est accessible et fonctionnelle.
+- Le contenu des pages est mis à jour automatiquement après chaque Merge Request réussie.
+- La configuration est documentée dans README-CI.md avec le lien GitLab Pages.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+---
+
+## Itération-52 : Créer le fichier README-CI.md dans la racine du projet (documentation CI/CD et plugins Maven)
+## Description
+En tant que développeur,
+je veux créer et maintenir le fichier README-CI.md dans la racine du projet Sprindo afin de documenter la configuration du pipeline CI/CD et des plugins Maven, afin que l'équipe puisse comprendre, utiliser et améliorer efficacement le processus d'intégration continue et de livraison continue.
+
+### Critères d'acceptation
+Le fichier README-CI.md est présent à la racine du projet.
+
+Le fichier décrit les étapes du pipeline CI/CD (analyse statique, compilation, tests unitaires, tests d'intégration, mutation test, construction, rapports, documentation, pages).
+
+Les plugins Maven utilisés sont expliqués (Surefire, Failsafe, JaCoCo, PiTest, Checkstyle, PMD, SpotBugs).
+
+Les artefacts générés par chaque job sont listés.
+
+Les règles d'exécution sont précisées (branches ≠ main, merge requests vers main, pages uniquement sur main).
+
+Les bonnes pratiques et les améliorations futures sont incluses.
+
+La documentation est rédigée en texte clair et lisible directement sur GitLab/GitHub.
+
+**Priorité** : High
+
+**Story Points** : 6
+
+## Itération-53 : Créer le fichier tests.md (stratégie et résultats des tests)
+## Description
+En tant que développeur du projet Sprindo,
+je veux créer le fichier tests.md décrivant la stratégie de test et présentant les résultats obtenus, afin de documenter l'approche de test et les métriques de qualité pour l'équipe et les parties prenantes.
+
+### Critères d'acceptation
+Le fichier tests.md est créé à la racine du projet.
+
+Le document décrit la stratégie de test complète : tests unitaires, d'intégration, de mutation.
+
+Il présente les résultats obtenus : couverture ≥ 90%, score de mutation ≥ 80%.
+
+Il liste les outils utilisés : JUnit, Failsafe, PITest, JaCoCo.
+
+Il inclut des instructions pour exécuter les tests localement.
+
+Il est rédigé en Markdown et bien structuré.
+
+**Priorité** : Medium
+
+**Story Points** : 5
+
+## Itération-54 : Configurer le fichier pom.xml pour inclure tous les plugins nécessaires
+## Description
+En tant que développeur du projet Sprindo,
+je veux configurer le fichier pom.xml pour inclure tous les plugins Maven nécessaires au pipeline CI/CD, afin de garantir que toutes les étapes d'analyse, test et construction soient automatisées et fiables.
+
+### Critères d'acceptation
+Tous les plugins Maven requis sont configurés dans pom.xml : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade.
+
+Chaque plugin est configuré avec ses paramètres appropriés.
+
+Les phases d'exécution sont correctement définies.
+
+La commande mvn clean verify exécute tous les plugins sans erreur.
+
+La configuration est documentée dans README-CI.md.
+
+**Priorité** : High
+
+**Story Points** : 8
+
+## Itération-55 : Attribuer le rôle Developer à l'enseignant et au correcteur sur GitLab
+## Description
+En tant qu'administrateur du projet,
+je veux attribuer le rôle Developer à l'enseignant et au correcteur sur GitLab afin qu'ils puissent accéder au dépôt, exécuter le pipeline CI/CD, consulter les artefacts et rapports générés, et participer aux revues de code, tout en limitant leurs droits pour préserver la sécurité et l'intégrité du projet.
+
+### Critères d'acceptation
+L'enseignant et le correcteur apparaissent dans la liste des membres du projet GitLab.
+
+Leur rôle est configuré en Developer et non en Maintainer ou Guest.
+
+Ils peuvent cloner le dépôt, créer des branches, pousser du code, lancer des pipelines et consulter les résultats.
+
+Ils ont accès aux artefacts et à la documentation générée (JavaDoc, rapports de tests, couverture).
+
+Ils peuvent commenter et approuver les Merge Requests, mais ne peuvent pas modifier directement les paramètres du projet.
+
+**Priorité** : Medium
+
+**Story Points** : 4
+
+## Itération-56 : Créer le fichier Contributions-Sprint3.md contenant le nom et la contribution de chaque membre de l'équipe
+## Description
+En tant que développeur membre de l'équipe,
+je veux créer le fichier Contributions-Sprint3.md dans la racine du projet afin de documenter le nom et la contribution de chaque membre de l'équipe, afin d'assurer la traçabilité du travail réalisé, de valoriser les efforts individuels et de faciliter le suivi des responsabilités pendant le sprint.
+
+### Critères d'acceptation
+Le fichier Contributions-Sprint3.md est présent à la racine du projet.
+
+Le fichier contient la liste complète des membres de l'équipe.
+
+Pour chaque membre, le nom et la contribution spécifique au Sprint 3 sont indiqués.
+
+Les contributions sont décrites de manière claire et concise (par exemple : développement d'une fonctionnalité, configuration CI/CD, rédaction de documentation, revue de code).
+
+Le fichier est rédigé en Markdown pour être lisible directement sur GitLab/GitHub.
+
+**Priorité** : Low
+
+**Story Points** : 7
+
+## Itération-57 : Vérifier que l'arborescence du projet est bien respectée
+## Description
+En tant que développeur du projet Sprindo,
+je veux vérifier que l'arborescence du projet respecte la structure définie dans l'énoncé, afin de garantir la cohérence et la maintenabilité du code et faciliter la navigation dans le dépôt.
+
+### Critères d'acceptation
+La structure du projet correspond exactement à celle spécifiée dans l'énoncé du Sprint 3.
+
+Tous les répertoires requis existent : src/main/java/ca/uqam/sprindo/, src/test/java/ca/uqam/sprindo/, etc.
+
+Les fichiers de documentation sont présents à la racine : README-CI.md, tests.md, contributions-Sprint3.md.
+
+Le répertoire doc/ contient tous les documents requis.
+
+Les rapports générés sont dans les répertoires appropriés sous target/.
+
+La structure est validée par au moins un autre membre de l'équipe.
+
+**Priorité** : Low
+
+**Story Points** : 3
+
+## Itération-58 : Faire le DOR et DOD de chaque récit utilisateur
+## Description
+En tant que développeur membre de l'équipe,
+je veux documenter le Definition of Ready (DoR) et Definition of Done (DoD) pour chaque récit utilisateur du Sprint 3, afin de garantir une planification claire et une validation rigoureuse de toutes les fonctionnalités développées.
+
+### Critères d'acceptation
+Tous les récits utilisateurs du Sprint 3 (26 à 59) ont un DoR et DoD documentés.
+
+Les DoR et DoD suivent le format standard établi dans les sprints précédents.
+
+Les critères de validation sont spécifiques, mesurables et vérifiables.
+
+Tous les livrables mentionnés dans les DoD existent réellement dans le projet.
+
+Le document est structuré de manière cohérente avec les sprints précédents.
+
+**Priorité** : Medium
+
+**Story Points** : 6
+
+## Itération-59 : Faire le rapport final du Sprint 3
+## Description
+En tant que membre de l'équipe du Projet Sprindo,
+je veux rédiger le rapport final du Sprint 3 et le livrer en format PDF. Afin de synthétiser les contributions de chaque membre, les récits utilisateurs réalisés, les fonctionnalités livrées et les résultats obtenus de manière à fournir une vision claire et validée de l'avancement du projet et à faciliter l'évaluation par le Product Owner et l'enseignant.
+
+### Critères d'acceptation
+Un fichier Rapport-Sprint3.pdf est présent à la racine du projet.
+
+Le rapport inclut : la liste des récits utilisateurs réalisés pendant le Sprint 3, les fonctionnalités développées et intégrées (CI/CD, tests, documentation, etc.), la répartition des contributions de l'équipe (référence au fichier Contributions-Sprint3.md), les résultats obtenus (score de mutation, couverture de code, corrections d'anomalies, documentation générée), les bonnes pratiques respectées (protection de la branche main, revue de code, validation des Merge Requests), les améliorations futures identifiées pour les prochains sprints.
+
+Le rapport est rédigé en texte clair et structuré, puis exporté en PDF pour assurer une lisibilité et une diffusion formelle.
+
+**Priorité** : High
+
+**Story Points** : 5
