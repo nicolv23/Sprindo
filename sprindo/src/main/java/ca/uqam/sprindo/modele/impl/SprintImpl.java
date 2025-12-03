@@ -8,8 +8,9 @@ import java.util.Objects;
 
 /**
  * Gestion des sprints par projet. - Stockage : projetId
- * l'existence du projet si un ProjetImpl est fourni. - Empêche les doublons de sprintId au sein
- * d'un même projet. - Retourne des copies en lecture pour protéger l'état interne.
+ * L'existence du projet si un ProjetImpl est fourni.
+ * Empêche les doublons de sprintId au sein d'un même projet.
+ * Retourne des copies en lecture pour protéger l'état interne.
  */
 public class SprintImpl {
 
@@ -24,21 +25,24 @@ public class SprintImpl {
    *
    * @param sprintsParProjet Dictionnaire projetId -> liste de sprints.
    */
-  public SprintImpl(Map<String, List<Sprint>> sprintsParProjet) {
+  public SprintImpl(final Map<String, List<Sprint>> sprintsParProjet) {
     this(sprintsParProjet, /*projetImpl*/ null);
   }
 
   /**
-   * Constructeur avec validation de l'existence du projet (si projetImpl fourni).
+   * Constructeur avec validation de l'existence du projet
+   * (si projetImpl fourni).
    *
    * @param sprintsParProjet Dictionnaire projetId -> liste de sprints.
    * @param projetImpl Implémentation de gestion de projets (peut être null).
    */
-  public SprintImpl(Map<String, List<Sprint>> sprintsParProjet, ProjetImpl projetImpl) {
+  public SprintImpl(final Map<String, List<Sprint>> sprintsParProjet,
+                    final ProjetImpl projetImpl) {
     this.sprintsParProjet =
-        Objects.requireNonNull(sprintsParProjet, "sprintsParProjet ne doit pas être null");
+        Objects.requireNonNull(sprintsParProjet,
+            "sprintsParProjet ne doit pas être null");
     this.projetImpl =
-        projetImpl; // peut être null (dans ce cas on ne valide pas l'existence du projet)
+        projetImpl; // peut être null
   }
 
   /**
@@ -46,18 +50,21 @@ public class SprintImpl {
    *
    * @param projetId Identifiant du projet.
    * @param s Sprint à ajouter.
-   * @throws IllegalArgumentException si le projet ou le sprint est invalide ou s'il existe déjà un
-   *     sprint avec le même id.
+   * @throws IllegalArgumentException si le projet ou le sprint est invalide
+   * ou s'il existe déjà un sprint avec le même id.
    */
-  public void ajouterSprint(String projetId, Sprint s) {
+  public void ajouterSprint(final String projetId, final Sprint s) {
     if (projetId == null || projetId.trim().isEmpty()) {
-      throw new IllegalArgumentException("L'identifiant du projet ne peut pas être nul ou vide");
+      throw new IllegalArgumentException(
+          "L'identifiant du projet ne peut pas être nul ou vide");
     }
     if (s == null) {
-      throw new IllegalArgumentException("Le sprint à ajouter ne peut pas être nul");
+      throw new IllegalArgumentException(
+          "Le sprint à ajouter ne peut pas être nul");
     }
     if (s.getId() == null || s.getId().trim().isEmpty()) {
-      throw new IllegalArgumentException("L'identifiant du sprint ne peut pas être nul ou vide");
+      throw new IllegalArgumentException(
+          "L'identifiant du sprint ne peut pas être nul ou vide");
     }
     // 1) Vérifier que le projet existe si on a un ProjetImpl
     if (projetImpl != null && projetImpl.getProjet(projetId) == null) {
@@ -68,10 +75,12 @@ public class SprintImpl {
     List<Sprint> liste = bucket(projetId, true);
 
     // 3) Empêcher les doublons de sprintId pour ce projet
-    boolean existeDeja = liste.stream().anyMatch(sp -> s.getId().equals(sp.getId()));
+    boolean existeDeja = liste.stream().anyMatch(
+        sp -> s.getId().equals(sp.getId()));
     if (existeDeja) {
       throw new IllegalArgumentException(
-          "Un sprint avec l'id " + s.getId() + " existe déjà pour le projet " + projetId);
+          "Un sprint avec l'id " + s.getId()
+              + " existe déjà pour le projet " + projetId);
     }
 
     // 4) Ajouter
@@ -85,7 +94,7 @@ public class SprintImpl {
    * @param sprintId Identifiant du sprint.
    * @return Le sprint correspondant ou null s'il n'existe pas.
    */
-  public Sprint getSprint(String projetId, String sprintId) {
+  public Sprint getSprint(final String projetId, final String sprintId) {
     if (projetId == null || sprintId == null) {
       return null;
     }
@@ -107,7 +116,7 @@ public class SprintImpl {
    * @param projetId Identifiant du projet.
    * @return Liste des sprints (vide si aucun).
    */
-  public List<Sprint> getSprintsParProjet(String projetId) {
+  public List<Sprint> getSprintsParProjet(final String projetId) {
     List<Sprint> liste = bucket(projetId, false);
     return (liste == null) ? new ArrayList<>() : new ArrayList<>(liste);
   }
@@ -116,10 +125,12 @@ public class SprintImpl {
    * Récupère (ou crée) la liste des sprints associée à un projet.
    *
    * @param projetId Identifiant du projet.
-   * @param createIfMissing Si true, crée une nouvelle liste si elle n'existe pas.
+   * @param createIfMissing Si true,
+   *                        crée une nouvelle liste si elle n'existe pas.
    * @return La liste des sprints ou null si inexistante et non créée.
    */
-  private List<Sprint> bucket(String projetId, boolean createIfMissing) {
+  private List<Sprint> bucket(final String projetId,
+                              final boolean createIfMissing) {
     List<Sprint> liste = sprintsParProjet.get(projetId);
     if (liste == null && createIfMissing) {
       liste = new ArrayList<>();

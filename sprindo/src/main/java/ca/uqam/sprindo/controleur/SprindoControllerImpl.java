@@ -348,8 +348,8 @@ public class SprindoControllerImpl implements SprindoController {
    */
   @Override
   public void afficherUtilisateurs() {
-    // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la Vue, utilise-la.
-    // Ici on affiche un par un (au besoin, ajoute une méthode dédiée dans la Vue).
+    // Ici on affiche un par un
+      // (au besoin, ajoute une méthode dédiée dans la Vue).
     List<Utilisateur> users = utilisateurImpl.getUtilisateurs();
     if (users == null || users.isEmpty()) {
       vue.afficherUtilisateur(null);
@@ -397,8 +397,8 @@ public class SprindoControllerImpl implements SprindoController {
       List<Tache> taches = tacheImpl.getTachesParSprint(projetId, s.getId());
       totalTaches += taches.size();
       for (Tache t : taches) {
-        String statut = t.getStatut() == null ?
-            "(sans statut)" : t.getStatut();
+        String statut = t.getStatut() == null
+            ? "(sans statut)" : t.getStatut();
         parStatut.merge(statut, 1, Integer::sum);
       }
     }
@@ -408,7 +408,8 @@ public class SprindoControllerImpl implements SprindoController {
   }
 
   /**
-   * Affiche les statistiques globales de tous les projets. Comptabilise le nombre total de projets,
+   * Affiche les statistiques globales de tous les projets.
+   * Comptabilise le nombre total de projets,
    * sprints, tâches et utilisateurs.
    */
   @Override
@@ -423,12 +424,13 @@ public class SprindoControllerImpl implements SprindoController {
     for (Projet p : projets) {
       List<Sprint> sprints = sprintImpl.getSprintsParProjet(p.getId());
       totalSprints += sprints.size();
-      for (Sprint s : sprints) {
-        totalTaches += tacheImpl.getTachesParSprint(p.getId(), s.getId()).size();
+      for (Sprint s : sprints) { totalTaches
+          += tacheImpl.getTachesParSprint(p.getId(), s.getId()).size();
       }
     }
 
-    vue.afficherStatistiquesGlobales(totalProjets, totalSprints, totalTaches, utilisateurs.size());
+    vue.afficherStatistiquesGlobales(totalProjets, totalSprints,
+        totalTaches, utilisateurs.size());
   }
 
   /**
@@ -467,6 +469,7 @@ public class SprindoControllerImpl implements SprindoController {
       parStatut.merge(statut, 1, Integer::sum);
     }
 
-    vue.afficherStatistiquesSprint(sprint, nbTaches, developpeurs.size(), parStatut);
+    vue.afficherStatistiquesSprint(sprint, nbTaches,
+        developpeurs.size(), parStatut);
   }
 }
