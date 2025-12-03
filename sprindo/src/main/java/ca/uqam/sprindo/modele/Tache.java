@@ -120,7 +120,7 @@ public class Tache {
    * @param statutTache nouveau statut
    */
   public void setStatut(final String statutTache) {
-    this.statut = statut;
+    this.statut = statutTache;
   }
 
   /**
