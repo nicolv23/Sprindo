@@ -23,26 +23,31 @@ public class SprintImpl {
   /**
    * Constructeur sans vérification d'existence de projet (pour compatibilité).
    *
-   * @param sprintsParProjet Dictionnaire projetId -> liste de sprints.
+   * @param sprintsParProjetSprindo Dictionnaire projetId
+   *                               -> liste de sprints.
    */
-  public SprintImpl(final Map<String, List<Sprint>> sprintsParProjet) {
-    this(sprintsParProjet, /*projetImpl*/ null);
+  public SprintImpl(final Map<String,
+      List<Sprint>> sprintsParProjetSprindo) {
+    this(sprintsParProjetSprindo, /*projetImpl*/ null);
   }
 
   /**
    * Constructeur avec validation de l'existence du projet
    * (si projetImpl fourni).
    *
-   * @param sprintsParProjet Dictionnaire projetId -> liste de sprints.
-   * @param projetImpl Implémentation de gestion de projets (peut être null).
+   * @param sprintsParProjetSprindo Dictionnaire projetId
+   *                                -> liste de sprints.
+   * @param projetImplSprindo Implémentation de
+   *                          gestion de projets (peut être null).
    */
-  public SprintImpl(final Map<String, List<Sprint>> sprintsParProjet,
-                    final ProjetImpl projetImpl) {
+  public SprintImpl(final Map<String,
+                        List<Sprint>> sprintsParProjetSprindo,
+                    final ProjetImpl projetImplSprindo) {
     this.sprintsParProjet =
-        Objects.requireNonNull(sprintsParProjet,
+        Objects.requireNonNull(sprintsParProjetSprindo,
             "sprintsParProjet ne doit pas être null");
     this.projetImpl =
-        projetImpl; // peut être null
+        projetImplSprindo; // peut être null
   }
 
   /**

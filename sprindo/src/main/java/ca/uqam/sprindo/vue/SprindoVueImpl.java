@@ -248,11 +248,13 @@ public class SprindoVueImpl implements SprindoVue {
    * @param parStatut      répartition des tâches par statut
    */
   @Override
-  public void afficherStatistiquesSprint(final Sprint sprint, final int nbTaches,
+  public void afficherStatistiquesSprint(final Sprint sprint,
+                                         final int nbTaches,
                                          final int nbDeveloppeurs,
                                          final Map<String, Integer> parStatut) {
     System.out.println("=== Statistiques du sprint ===");
-    System.out.println("Sprint #" + sprint.getNumero() + " (" + sprint.getId() + ")");
+    System.out.println("Sprint #" + sprint.getNumero()
+        + " (" + sprint.getId() + ")");
     System.out.println("Objectif        : " + sprint.getObjectif());
     System.out.println("Tâches totales  : " + nbTaches);
     System.out.println("Développeurs actifs : " + nbDeveloppeurs);

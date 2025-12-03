@@ -126,9 +126,9 @@ public class Tache {
   /**
    * Modifie la personne assignée à la tâche.
    *
-   * @param assigneA nouvel assigné
+   * @param assigneAUser nouvel assigné
    */
-  public void setAssigneA(final String assigneA) {
-    this.assigneA = assigneA;
+  public void setAssigneA(final String assigneAUser) {
+    this.assigneA = assigneAUser;
   }
 }
