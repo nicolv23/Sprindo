@@ -32,13 +32,13 @@ public class TacheImpl {
    * Construit un gestionnaire de tâches lié à
    * un gestionnaire de projets et de sprints.
    *
-   * @param projetImpl gestionnaire de projets
-   * @param sprintImpl gestionnaire de sprints
+   * @param projetImplementation gestionnaire de projets
+   * @param sprintImplementation gestionnaire de sprints
    */
-  public TacheImpl(final ProjetImpl projetImpl,
-                   final SprintImpl sprintImpl) {
-    this.projetImpl = projetImpl;
-    this.sprintImpl = sprintImpl;
+  public TacheImpl(final ProjetImpl projetImplementation,
+                   final SprintImpl sprintImplementation) {
+    this.projetImpl = projetImplementation;
+    this.sprintImpl = sprintImplementation;
   }
 
   /**

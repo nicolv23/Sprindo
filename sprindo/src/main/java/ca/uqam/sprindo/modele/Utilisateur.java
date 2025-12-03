@@ -17,12 +17,13 @@ public class Utilisateur {
   /**
    * Construit un nouvel utilisateur avec tous ses attributs.
    *
-   * @param nom nom unique de l'utilisateur
-   * @param role rôle de l'utilisateur dans le système
+   * @param nomUtilisateur nom unique de l'utilisateur
+   * @param roleUtilisateur rôle de l'utilisateur dans le système
    */
-  public Utilisateur(final String nom, final String role) {
-    this.nom = nom;
-    this.role = role;
+  public Utilisateur(final String nomUtilisateur,
+                     final String roleUtilisateur) {
+    this.nom = nomUtilisateur;
+    this.role = roleUtilisateur;
   }
 
   /**
@@ -37,10 +38,10 @@ public class Utilisateur {
   /**
    * Modifie le nom de l'utilisateur.
    *
-   * @param nom nouveau nom
+   * @param nomUtilisateur nouveau nom
    */
-  public void setNom(final String nom) {
-    this.nom = nom;
+  public void setNom(final String nomUtilisateur) {
+    this.nom = nomUtilisateur;
   }
 
   /**
@@ -55,9 +56,9 @@ public class Utilisateur {
   /**
    * Modifie le rôle de l'utilisateur.
    *
-   * @param role nouveau rôle
+   * @param roleUtilisateur nouveau rôle
    */
-  public void setRole(final String role) {
-    this.role = role;
+  public void setRole(final String roleUtilisateur) {
+    this.role = roleUtilisateur;
   }
 }
