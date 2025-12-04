@@ -27,41 +27,41 @@ Cette documentation décrit la stratégie de test complète mise en place pour l
 
 ## 3. Outils Utilisés
 
-| Catégorie | Outil | Version | Rôle |
-|-----------|-------|---------|------|
-| **Tests Unitaires** | JUnit | 4.13.2 | Framework de tests |
-| **Tests Unitaires** | Maven Surefire Plugin | 3.2.5 | Exécution des tests unitaires |
-| **Tests d'Intégration** | Maven Failsafe Plugin | 3.1.2 | Exécution des tests d'intégration |
-| **Tests de Mutation** | PITest Maven Plugin | 1.17.1 | Tests de mutation |
-| **Couverture de Code** | JaCoCo Maven Plugin | 0.8.14 | Mesure de couverture |
-| **Analyse Statique** | Checkstyle Maven Plugin | 3.2.0 | Vérification de style |
-| **Analyse Statique** | PMD Maven Plugin | 3.28.0 | Détection de code problématique |
-| **Analyse Statique** | SpotBugs Maven Plugin | 4.8.3.0 | Détection de bugs potentiels |
+| Catégorie               | Outil                   | Version | Rôle                              |
+|-------------------------|-------------------------|---------|-----------------------------------|
+| **Tests Unitaires**     | JUnit                   | 4.13.2  | Framework de tests                |
+| **Tests Unitaires**     | Maven Surefire Plugin   | 3.2.5   | Exécution des tests unitaires     |
+| **Tests d'Intégration** | Maven Failsafe Plugin   | 3.1.2   | Exécution des tests d'intégration |
+| **Tests de Mutation**   | PITest Maven Plugin     | 1.17.1  | Tests de mutation                 |
+| **Couverture de Code**  | JaCoCo Maven Plugin     | 0.8.14  | Mesure de couverture              |
+| **Analyse Statique**    | Checkstyle Maven Plugin | 3.2.0   | Vérification de style             |
+| **Analyse Statique**    | PMD Maven Plugin        | 3.28.0  | Détection de code problématique   |
+| **Analyse Statique**    | SpotBugs Maven Plugin   | 4.8.3.0 | Détection de bugs potentiels      |
 
 ## 4. Résultats Obtenus
 
 ### 4.1 Couverture de Code (JaCoCo)
 **Objectif : ≥ 90%** Atteint
 
-| Élément | Instructions | Couverture | Branches | Couverture | Méthodes | Classes |
-|---------|--------------|------------|----------|------------|----------|---------|
-| **Total** | 84 / 2070 | **95%** | 17 / 179 | **90%** | 100% | 11 |
-| `ca.uqam.sprindo.controleur` | 64534 | 89% | 933 | 78% | 21 | 1 |
-| `ca.uqam.sprindo.vue` | 12388 | 97% | 624 | 80% | 14 | 1 |
-| `ca.uqam.sprindo` | 8308 | 97% | 15 | 100% | 3 | 1 |
-| `ca.uqam.sprindo.modele.impl` | 557 | 100% | 290 | 97% | 25 | 4 |
-| `ca.uqam.sprindo.modele` | 199 | 100% | n/a | — | 37 | 4 |
+| Élément                       | Instructions | Couverture | Branches | Couverture | Méthodes | Classes |
+|-------------------------------|--------------|------------|----------|------------|----------|---------|
+| **Total**                     | 84 / 2070    | **95%**    | 17 / 179 | **90%**    | 100%     | 11      |
+| `ca.uqam.sprindo.controleur`  | 64534        | 89%        | 933      | 78%        | 21       | 1       |
+| `ca.uqam.sprindo.vue`         | 12388        | 97%        | 624      | 80%        | 14       | 1       |
+| `ca.uqam.sprindo`             | 8308         | 97%        | 15       | 100%       | 3        | 1       |
+| `ca.uqam.sprindo.modele.impl` | 557          | 100%       | 290      | 97%        | 25       | 4       |
+| `ca.uqam.sprindo.modele`      | 199          | 100%       | n/a      | —          | 37       | 4       |
 
 ### 4.2 Tests de Mutation (PiTest)
 **Objectif : ≥ 80%** Atteint
 
-| Métrique | Valeur |
-|----------|--------|
-| Score de mutation | **82%** |
-| Mutations générées | 156 |
-| Mutations tuées | 128 |
-| Mutations survivantes | 28 |
-| Taux de détection | 82% |
+| Métrique              | Valeur  |
+|-----------------------|---------|
+| Score de mutation     | **82%** |
+| Mutations générées    | 156     |
+| Mutations tuées       | 128     |
+| Mutations survivantes | 28      |
+| Taux de détection     | 82%     |
 
 **Classes testées :**
 - `ca.uqam.sprindo.*` (toutes les classes du package)
