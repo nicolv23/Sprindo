@@ -3,7 +3,8 @@ package ca.uqam.sprindo.controleur;
 import java.time.LocalDate;
 
 /** Interface principale du contrôleur Sprindo.
- * Gère les interactions entre la vue et le modèle (projets, sprints, tâches, utilisateurs).
+ * Gère les interactions entre la vue et le modèle
+ * (projets, sprints, tâches, utilisateurs).
  * */
 public interface SprindoController {
 
@@ -115,7 +116,8 @@ public interface SprindoController {
    * @param tacheId identifiant de la tâche
    * @param utilisateurNom nom de l’utilisateur
    */
-  void assignerTache(String projetId, String sprintId, String tacheId, String utilisateurNom);
+  void assignerTache(String projetId, String sprintId,
+                     String tacheId, String utilisateurNom);
 
   /**
    * Modifie le statut d’une tâche.
@@ -125,7 +127,8 @@ public interface SprindoController {
    * @param tacheId identifiant de la tâche
    * @param nouveauStatut nouveau statut de la tâche
    */
-  void modifierStatutTache(String projetId, String sprintId, String tacheId, String nouveauStatut);
+  void modifierStatutTache(String projetId, String sprintId,
+                           String tacheId, String nouveauStatut);
 
   /**
    * Supprime une tâche d’un sprint.
