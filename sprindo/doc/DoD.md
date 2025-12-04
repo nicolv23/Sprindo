@@ -1,3 +1,520 @@
+# Récits Utilisateurs Complétés (Sprint 3)
+
+## Itération 26 : Créer le fichier .gitlab-ci.yml
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier .gitlab-ci.yml a été créé à la racine du dépôt GitLab
+- Le fichier contient tous les stages requis : analyse statique, compilation, unit-test, integration-test, mutation-test, construction, rapports, documentation, pages
+- Le pipeline s'exécute sans erreur dans GitLab CI/CD
+- Un pipeline est déclenché automatiquement lors d'un push sur une branche
+- La configuration est validée par au moins un autre membre de l'équipe
+- Le fichier est commité et poussé sur la branche principale du projet
+- La documentation associée a été mise à jour
+
+---
+
+## Itération 27 : Configurer l'image Docker de Maven et Java
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- L'image Docker maven:3.9.8-amazoncorretto-21 est spécifiée dans le fichier .gitlab-ci.yml
+- Tous les jobs du pipeline utilisent la même image Docker
+- Le pipeline démarre correctement sans erreur d'environnement
+- La commande java -version dans le pipeline confirme l'utilisation de Java 21
+- La commande mvn -version dans le pipeline confirme l'utilisation de Maven 3.9.8
+- La configuration est documentée dans le fichier README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 28 : Protéger la branche main
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- La branche main est configurée comme protégée dans les paramètres GitLab du projet
+- Aucun git push direct sur la branche main n'est accepté
+- Les modifications vers main passent obligatoirement par une Merge Request
+- Le pipeline CI/CD se déclenche automatiquement lors d'une Merge Request vers main
+- La configuration de protection est documentée dans README-CI.md
+- Le paramétrage est validé par au moins un autre administrateur du projet
+- Les règles de protection sont testées et fonctionnelles
+
+---
+
+## Itération 29 : Déclencher automatiquement le pipeline sur push hors de la main
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Un pipeline est automatiquement déclenché à chaque push sur une branche autre que main
+- Le pipeline apparaît dans l'onglet "CI/CD → Pipelines" de GitLab
+- Aucune intervention manuelle n'est nécessaire pour lancer le pipeline
+- Le comportement est confirmé par au moins deux tests de push sur des branches différentes
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 30 : Déclencher automatiquement le pipeline sur Merge Request vers la branche main
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Un pipeline est automatiquement déclenché lors de la création d'une Merge Request vers main
+- Le pipeline est visible directement dans l'onglet de la Merge Request
+- Le statut CI ("passed"/"failed") est affiché sur la Merge Request
+- Tous les stages du pipeline sont exécutés lors de la Merge Request
+- Le comportement est testé avec au moins une Merge Request réelle
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 31 : Ajouter toutes les jobs de compilation du projet
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Un job compilation est défini dans .gitlab-ci.yml
+- Le job utilise l'image Docker maven:3.9.8-amazoncorretto-21
+- La commande mvn compile s'exécute sans erreur dans le pipeline
+- Les artefacts compilés sont générés dans le dossier target/
+- Le job est exécuté dans le stage approprié du pipeline
+- Les artefacts sont conservés comme artifacts GitLab
+- La configuration est documentée dans README-CI.md
+- Le job est validé par l'équipe
+
+---
+
+## Itération 32 : Construire le JAR final
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Un job construction est défini dans .gitlab-ci.yml pour construire le JAR
+- La commande mvn package s'exécute sans erreur dans le pipeline
+- Le JAR final est généré dans target/sprindo-1.0-SNAPSHOT.jar
+- Le plugin Maven Shade est configuré pour inclure toutes les dépendances
+- Le JAR est exécutable avec la classe principale correctement définie
+- Le JAR est conservé comme artifact GitLab
+- La configuration est documentée dans README-CI.md
+- Le JAR est testé localement et fonctionnel
+
+---
+
+## Itération 33 : Configurer le plugin Checkstyle
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin maven-checkstyle-plugin est configuré dans pom.xml
+- Le plugin utilise le fichier de règles google_checks.xml
+- La commande mvn checkstyle:check s'exécute sans erreur
+- Le build échoue en cas de violations majeures (failsOnError = true)
+- Un rapport Checkstyle est généré dans target/checkstyle-result.xml
+- Le plugin s'exécute automatiquement à la phase validate
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 34 : Configurer le plugin PMD
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin maven-pmd-plugin est configuré dans pom.xml
+- Les règles de base sont appliquées : basic.xml, unusedcode.xml, codesize.xml
+- La commande mvn pmd:pmd pmd:check s'exécute sans erreur
+- Un rapport PMD est généré dans target/pmd-reports/
+- Les violations critiques font échouer la construction
+- Le plugin s'exécute automatiquement à la phase verify
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 35 : Configurer le plugin SpotBugs
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin spotbugs-maven-plugin est configuré dans pom.xml
+- Le seuil de détection est configuré à Medium
+- Les rapports HTML et XML sont générés dans target/spotbugs-reports/
+- La commande mvn spotbugs:spotbugs spotbugs:check s'exécute sans erreur
+- Les anomalies majeures sont signalées et font échouer le build
+- La configuration est documentée dans README-CI.md
+- Les rapports sont accessibles via les artifacts GitLab
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 36 : Exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les jobs analyse-statique-checkstyle, analyse-statique-pmd et analyse-statique-spotbugs sont définis dans .gitlab-ci.yml
+- Les trois jobs s'exécutent en parallèle dans le même stage
+- Chaque job génère son propre rapport accessible via artifacts
+- Le pipeline se termine correctement lorsque les trois jobs sont terminés
+- Le temps d'exécution total est réduit grâce au parallélisme
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé dans GitLab CI/CD
+
+---
+
+## Itération 37 : Corriger toutes les anomalies majeures détectées par SpotBugs
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport SpotBugs initial a été analysé et toutes les anomalies majeures identifiées
+- Toutes les anomalies majeures ont été corrigées dans le code source
+- Une nouvelle exécution de SpotBugs ne signale plus d'anomalies majeures
+- Les corrections n'ont pas introduit de régressions fonctionnelles
+- Le pipeline CI/CD s'exécute sans erreur après corrections
+- Les corrections sont documentées dans les commits associés
+- Le code corrigé est revu et validé par au moins un autre membre de l'équipe
+
+---
+
+## Itération 38 : Configurer le plugin Surefire pour les tests unitaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin maven-surefire-plugin est configuré dans pom.xml
+- Le plugin cible tous les fichiers *Test.java
+- La commande mvn test exécute tous les tests unitaires
+- Le build échoue si un test unitaire échoue
+- Un rapport Surefire est généré dans target/surefire-reports/
+- Le plugin s'exécute automatiquement à la phase test
+- La configuration est documentée dans README-CI.md
+- Tous les tests unitaires passent avec succès
+
+---
+
+## Itération 39 : Maintenir au moins 90% de la couverture des tests unitaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport JaCoCo montre une couverture globale ≥ 90%
+- Les tests unitaires couvrent les chemins principaux et alternatifs
+- Tous les tests unitaires passent localement et dans GitLab CI
+- Le rapport JaCoCo est généré avec les détails de couverture par package et classe
+- Le pipeline échoue si la couverture est inférieure à 90%
+- Les zones non couvertes sont identifiées et justifiées
+- La configuration est documentée dans tests.md
+- Les résultats sont validé par l'équipe
+
+---
+
+## Itération 40 : Générer le rapport des tests unitaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport des tests unitaires est généré automatiquement par Maven Surefire
+- Le répertoire target/surefire-reports/ est collecté comme artifact dans GitLab
+- Le rapport est accessible dans GitLab CI (onglet Artifacts → JUnit reports)
+- Les rapports XML sont analysables par GitLab pour afficher les résultats
+- Le pipeline se termine avec succès lorsque tous les tests unitaires passent
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 41 : Configurer le plugin Failsafe pour les tests d'intégration
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin maven-failsafe-plugin est configuré dans pom.xml
+- Le plugin cible tous les fichiers *IT.java
+- Les tests d'intégration s'exécutent lors de la phase verify
+- Un rapport Failsafe est généré dans target/failsafe-reports/
+- La commande mvn verify exécute les tests d'intégration
+- Le pipeline CI/CD inclut un job dédié aux tests d'intégration
+- La configuration est documentée dans README-CI.md
+- Tous les tests d'intégration passent avec succès
+
+---
+
+## Itération 42 : Ajouter les classes de tests d'intégration *IT.java
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les fichiers ProjetIntegrationTest.java et SprintIntegrationTest.java sont créés
+- Les fichiers respectent la convention *IT.java pour Failsafe
+- Les tests vérifient l'interaction entre les composants (Projet ↔ Sprint, Sprint ↔ Tâches)
+- Tous les tests d'intégration passent avec succès
+- Les tests sont situés dans src/test/java/ca/uqam/sprindo/
+- Les tests sont documentés avec des commentaires JavaDoc
+- Le code est revu et validé par au moins un autre membre de l'équipe
+- Les tests sont intégrés dans le pipeline CI/CD
+
+---
+
+## Itération 43 : Générer le rapport de tests d'intégration
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport des tests d'intégration est généré automatiquement par Maven Failsafe
+- Le répertoire target/failsafe-reports/ est collecté comme artifact dans GitLab
+- Le rapport est accessible dans GitLab CI (onglet Artifacts → JUnit reports)
+- Les rapports XML sont analysables par GitLab pour afficher les résultats
+- Le pipeline se termine avec succès lorsque tous les tests d'intégration passent
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 44 : Configurer le plugin PITest pour les tests de mutation
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin pitest-maven est configuré dans pom.xml
+- Les classes cibles sont correctement définies (ca.uqam.sprindo.*)
+- Les tests cibles sont correctement définis (ca.uqam.sprindo.*)
+- Un rapport de mutation est généré dans target/pit-reports/
+- Les formats HTML/XML/CSV sont générés
+- Le plugin est intégré au pipeline CI/CD
+- La configuration est documentée dans README-CI.md
+- Le plugin s'exécute sans erreur dans le pipeline
+
+---
+
+## Itération 45 : Générer le rapport des tests de mutation
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport des tests de mutation est généré automatiquement par PITest
+  -Le répertoire target/pit-reports/ est collecté comme artifact dans GitLab
+- Le rapport est accessible via les artifacts du pipeline
+- Les mutations survivantes sont identifiées et documentées
+- Le score de mutation initial est mesuré
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 46 : Améliorer le score de mutation à au moins 80%
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport PITest montre un score de mutation ≥ 80%
+- Les mutations survivantes ont été analysées
+- Les tests unitaires ont été renforcés pour éliminer les mutations survivantes
+- Le pipeline CI/CD s'exécute sans erreur après amélioration
+- La documentation des améliorations est ajoutée dans README-CI.md
+- Les corrections et améliorations de tests sont validées par revue de code
+- Le score final est validé par l'équipe
+
+---
+
+## Itération 47 : Configurer le plugin JaCoCo pour la couverture de code
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le plugin jacoco-maven-plugin est configuré dans pom.xml
+- Les seuils de couverture sont définis : instructions ≥ 90%, branches ≥ 70%
+- Le rapport JaCoCo est généré dans target/jacoco-reports/
+- Les formats HTML, XML, CSV sont générés
+- Le pipeline CI/CD échoue si les seuils ne sont pas atteints
+- La configuration est documentée dans README-CI.md
+- Le plugin s'exécute automatiquement aux phases prepare-agent et report
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 48 : Générer le rapport de couverture JaCoCo
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le rapport de couverture JaCoCo est généré automatiquement
+- Le répertoire target/jacoco-reports/ est collecté comme artifact dans GitLab
+- Le rapport est accessible via les artifacts du pipeline
+- Le rapport montre le taux de couverture par classe, méthode et ligne
+- Le pipeline échoue si la couverture est inférieure à 90%
+- Le rapport est accessible via GitLab Pages
+- La configuration est documentée dans README-CI.md
+- Les résultats sont validés par l'équipe
+
+---
+
+## Itération 49 : Exécuter en parallèle les jobs rapports-tests, couverture et documentation
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Les jobs rapports-tests, rapports-couverture et documentation sont définis dans .gitlab-ci.yml
+- Les trois jobs s'exécutent en parallèle dans le stage rapport
+- Chaque job génère ses propres artefacts
+- Les artefacts sont conservés pendant 1 semaine
+- Les jobs dépendent correctement des étapes de test antérieures
+- Le temps total d'exécution du pipeline est réduit
+- La configuration est documentée dans README-CI.md
+- Le fonctionnement est validé dans GitLab CI/CD
+
+---
+
+## Itération 50 : Générer la JavaDoc du projet au complet
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- La JavaDoc est générée automatiquement par le plugin maven-javadoc-plugin
+- La documentation est générée dans target/site/apidocs/
+- Toutes les classes publiques et méthodes sont documentées avec des commentaires JavaDoc
+- La commande mvn javadoc:javadoc s'exécute sans erreur
+- La JavaDoc est incluse comme artefact dans le pipeline CI/CD
+- La configuration est documentée dans README-CI.md
+- La documentation est complète et à jour
+- Le fonctionnement est validé par l'équipe
+
+---
+
+## Itération 51 : Publier automatiquement la JavaDoc sur les pages GitLab
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le job pages est configuré dans .gitlab-ci.yml pour déployer la JavaDoc
+- La JavaDoc est automatiquement publiée sur GitLab Pages à chaque push sur main
+- L'URL GitLab Pages est accessible et fonctionnelle (ex: https://username.gitlab.io/sprindo)
+- Le contenu des pages est mis à jour automatiquement après chaque Merge Request réussie
+- La configuration est documentée dans README-CI.md avec le lien GitLab Pages
+- L'accès aux pages est validé par l'équipe et les enseignants
+- Le fonctionnement est testé avec au moins un déploiement réel
+
+---
+
+## Itération 52 : Créer le fichier README-CI.md
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier README-CI.md est créé à la racine du projet
+- Le document décrit toutes les étapes du pipeline CI/CD
+- Les plugins Maven utilisés sont expliqués avec leur rôle
+- Les artefacts générés par chaque job sont listés
+- Les règles d'exécution sont précisées
+- Les bonnes pratiques et améliorations futures sont incluses
+- La documentation est rédigée en Markdown et bien structurée
+- Le contenu est validé par l'équipe et approuvé par le Product Owner
+
+---
+
+## Itération 53 : Créer le fichier tests.md
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier tests.md est créé à la racine du projet
+- Le document décrit la stratégie de test complète
+- Les résultats obtenus sont présentés : couverture ≥ 90%, score de mutation ≥ 80%
+- Les outils utilisés sont listés : JUnit, Failsafe, PITest, JaCoCo
+- Des instructions pour exécuter les tests localement sont incluses
+- Le document est rédigé en Markdown et bien structuré
+- Le contenu est validé par l'équipe
+- Le fichier est commité et poussé sur la branche principale
+
+---
+
+## Itération 54 : Configurer le fichier pom.xml pour inclure tous les plugins nécessaires
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Tous les plugins Maven requis sont configurés dans pom.xml
+- Les plugins inclus sont : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade
+- Chaque plugin est configuré avec ses paramètres appropriés
+- Les phases d'exécution sont correctement définies
+- La commande mvn clean verify exécute tous les plugins sans erreur
+- La configuration est documentée dans README-CI.md
+- Le fichier pom.xml est validé par au moins un autre membre de l'équipe
+- Toutes les fonctionnalités CI/CD sont opérationnelles
+
+---
+
+## Itération 55 : Attribuer le rôle Developer à l'enseignant et au correcteur
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- L'enseignant et le correcteur sont ajoutés comme membres du projet GitLab
+- Leur rôle est configuré en Developer (et non Maintainer ou Guest)
+- Ils peuvent cloner le dépôt et créer des branches
+- Ils peuvent lancer des pipelines et consulter les résultats
+- Ils ont accès aux artefacts et à la documentation générée
+- Ils peuvent commenter et approuver les Merge Requests
+- La configuration est validée par l'équipe et approuvée par le Product Owner
+- Les droits d'accès sont testés et fonctionnels
+
+---
+
+## Itération 56 : Créer le fichier Contributions-Sprint3.md
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier Contributions-Sprint3.md est créé à la racine du projet
+- Le fichier contient la liste complète des membres de l'équipe
+- Pour chaque membre, le nom et la contribution spécifique au Sprint 3 sont indiqués
+- Les contributions sont décrites de manière claire et concise
+- Le fichier est rédigé en Markdown
+- Le contenu est validé par les pairs via revue de code
+- Le fichier est poussé sur une branche de sprint et fusionné via Merge Request
+- Le contenu est disponible et lisible directement dans le dépôt GitLab
+
+---
+
+## Itération 57 : Vérifier que l'arborescence du projet est bien respectée
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- La structure du projet correspond exactement à celle spécifiée dans l'énoncé
+- Tous les répertoires requis existent : src/main/java/ca/uqam/sprindo/, src/test/java/ca/uqam/sprindo/, etc.
+- Les fichiers de documentation sont présents à la racine : README-CI.md, tests.md, contributions-Sprint3.md
+- Le répertoire doc/ contient tous les documents requis
+- Les rapports générés sont dans les répertoires appropriés sous target/
+- La structure est validée par au moins un autre membre de l'équipe
+- Le respect de l'arborescence est confirmé dans la revue de code finale
+- Toutes les validations sont documentées
+
+---
+
+## Itération 58 : Faire le DOR et DOD de chaque récit utilisateur
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Tous les récits utilisateurs du Sprint 3 (26 à 59) sont documentés dans les fichiers DoR.md et DoD.md
+- Pour chaque itération, une section complète DoR et DoD est rédigée
+- Les critères de validation sont spécifiques, mesurables et vérifiables
+- Tous les livrables mentionnés dans les DoD existent réellement dans le projet
+- Les documents sont structurés de manière cohérente avec les sprints précédents
+- Le contenu est validé par le Scrum Master et le Product Owner
+- Les fichiers sont commités et poussés sur la branche principale
+- La documentation est complète et prête pour l'évaluation.
+
+---
+
+## Itération 59 : Faire le rapport final du Sprint 3
+
+Le récit utilisateur est considéré comme terminé lorsque :
+
+- Le fichier Rapport-Sprint3.pdf est créé et placé à la racine du projet
+- Le rapport inclut tous les récits utilisateurs réalisés pendant le Sprint 3
+- Les fonctionnalités développées et intégrées sont décrites
+- La répartition des contributions de l'équipe est intégrée
+- Les résultats obtenus sont présentés : score de mutation, couverture de code, corrections
+- Les bonnes pratiques respectées sont mentionnées
+- Les améliorations futures sont identifiées
+- Le rapport est validé par les pairs via revue de code
+- Le fichier PDF est poussé sur une branche de sprint et fusionné via Merge Request
+- Le rapport est prêt pour l'évaluation finale
+
+---
+
+## Validation Finale du Sprint 3
+
+- Toutes les itérations (26 à 59) sont complétées avec leurs DoR et DoD validés
+- Le pipeline CI/CD complet est fonctionnel dans GitLab
+- Tous les tests passent (unitaires, intégration, mutation)
+- La couverture de code est ≥ 90%
+- Le score de mutation est ≥ 80%
+- Les analyses statiques ne présentent pas d'anomalies majeures
+- Tous les documents requis sont créés et validés
+- La JavaDoc est publiée sur GitLab Pages
+- Les enseignants ont accès Developer au dépôt
+- Le rapport final est livré en format PDF
+- Le projet est livré dans les délais (7 décembre 2025)
+
+## ----------------------------------------------------------------------------------------------------------
+
 # Récits Utilisateurs Complétés (Sprint #2)
 
 ## Itération-01 : Création du fichier `pom.xml`
@@ -842,348 +1359,3 @@ Le récit utilisateur est considéré comme terminé lorsque :
 - La documentation a été relue et validée par au moins un autre membre de l'équipe.
 - Le fichier peut être consulté et utilisé comme référence pour les validations futures.
 
-## ----------------------------------------------------------------------------------------------------------
-
-# Récits Utilisateurs Complétés (Sprint 3)
-
-## Itération 26 : Créer le fichier .gitlab-ci.yml
-- Le fichier .gitlab-ci.yml a été créé à la racine du dépôt GitLab
-- Le fichier contient tous les stages requis : analyse statique, compilation, unit-test, integration-test, mutation-test, construction, rapports, documentation, pages
-- Le pipeline s'exécute sans erreur dans GitLab CI/CD
-- Un pipeline est déclenché automatiquement lors d'un push sur une branche
-- La configuration est validée par au moins un autre membre de l'équipe
-- Le fichier est commité et poussé sur la branche principale du projet
-- La documentation associée a été mise à jour
-
-## Itération 27 : Configurer l'image Docker de Maven et Java
-- L'image Docker maven:3.9.8-amazoncorretto-21 est spécifiée dans le fichier .gitlab-ci.yml
-- Tous les jobs du pipeline utilisent la même image Docker
-- Le pipeline démarre correctement sans erreur d'environnement
-- La commande java -version dans le pipeline confirme l'utilisation de Java 21
-- La commande mvn -version dans le pipeline confirme l'utilisation de Maven 3.9.8
-- La configuration est documentée dans le fichier README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 28 : Protéger la branche main
-- La branche main est configurée comme protégée dans les paramètres GitLab du projet
-- Aucun git push direct sur la branche main n'est accepté
-- Les modifications vers main passent obligatoirement par une Merge Request
-- Le pipeline CI/CD se déclenche automatiquement lors d'une Merge Request vers main
-- La configuration de protection est documentée dans README-CI.md
-- Le paramétrage est validé par au moins un autre administrateur du projet
-- Les règles de protection sont testées et fonctionnelles
-
-## Itération 29 : Déclencher automatiquement le pipeline sur push hors de la main
-- Un pipeline est automatiquement déclenché à chaque push sur une branche autre que main
-- Le pipeline apparaît dans l'onglet "CI/CD → Pipelines" de GitLab
-- Aucune intervention manuelle n'est nécessaire pour lancer le pipeline
-- Le comportement est confirmé par au moins deux tests de push sur des branches différentes
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 30 : Déclencher automatiquement le pipeline sur Merge Request vers la branche main
-- Un pipeline est automatiquement déclenché lors de la création d'une Merge Request vers main
-- Le pipeline est visible directement dans l'onglet de la Merge Request
-- Le statut CI ("passed"/"failed") est affiché sur la Merge Request
-- Tous les stages du pipeline sont exécutés lors de la Merge Request
-- Le comportement est testé avec au moins une Merge Request réelle
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 31 : Ajouter toutes les jobs de compilation du projet
-- Un job compilation est défini dans .gitlab-ci.yml
-- Le job utilise l'image Docker maven:3.9.8-amazoncorretto-21
-- La commande mvn compile s'exécute sans erreur dans le pipeline
-- Les artefacts compilés sont générés dans le dossier target/
-- Le job est exécuté dans le stage approprié du pipeline
-- Les artefacts sont conservés comme artifacts GitLab
-- La configuration est documentée dans README-CI.md
-- Le job est validé par l'équipe
-
-## Itération 32 : Construire le JAR final
-- Un job construction est défini dans .gitlab-ci.yml pour construire le JAR
-- La commande mvn package s'exécute sans erreur dans le pipeline
-- Le JAR final est généré dans target/sprindo-1.0-SNAPSHOT.jar
-- Le plugin Maven Shade est configuré pour inclure toutes les dépendances
-- Le JAR est exécutable avec la classe principale correctement définie
-- Le JAR est conservé comme artifact GitLab
-- La configuration est documentée dans README-CI.md
-- Le JAR est testé localement et fonctionnel
-
-## Itération 33 : Configurer le plugin Checkstyle
-- Le plugin maven-checkstyle-plugin est configuré dans pom.xml
-- Le plugin utilise le fichier de règles google_checks.xml
-- La commande mvn checkstyle:check s'exécute sans erreur
-- Le build échoue en cas de violations majeures (failsOnError = true)
-- Un rapport Checkstyle est généré dans target/checkstyle-result.xml
-- Le plugin s'exécute automatiquement à la phase validate
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 34 : Configurer le plugin PMD
-- Le plugin maven-pmd-plugin est configuré dans pom.xml
-- Les règles de base sont appliquées : basic.xml, unusedcode.xml, codesize.xml
-- La commande mvn pmd:pmd pmd:check s'exécute sans erreur
-- Un rapport PMD est généré dans target/pmd-reports/
-- Les violations critiques font échouer la construction
-- Le plugin s'exécute automatiquement à la phase verify
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 35 : Configurer le plugin SpotBugs
-- Le plugin spotbugs-maven-plugin est configuré dans pom.xml
-- Le seuil de détection est configuré à Medium
-- Les rapports HTML et XML sont générés dans target/spotbugs-reports/
-- La commande mvn spotbugs:spotbugs spotbugs:check s'exécute sans erreur
-- Les anomalies majeures sont signalées et font échouer le build
-- La configuration est documentée dans README-CI.md
-- Les rapports sont accessibles via les artifacts GitLab
-- Le fonctionnement est validé par l'équipe
-
-## Itération 36 : Exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs
-- Les jobs analyse-statique-checkstyle, analyse-statique-pmd et analyse-statique-spotbugs sont définis dans .gitlab-ci.yml
-- Les trois jobs s'exécutent en parallèle dans le même stage
-- Chaque job génère son propre rapport accessible via artifacts
-- Le pipeline se termine correctement lorsque les trois jobs sont terminés
-- Le temps d'exécution total est réduit grâce au parallélisme
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé dans GitLab CI/CD
-
-## Itération 37 : Corriger toutes les anomalies majeures détectées par SpotBugs
-- Le rapport SpotBugs initial a été analysé et toutes les anomalies majeures identifiées
-- Toutes les anomalies majeures ont été corrigées dans le code source
-- Une nouvelle exécution de SpotBugs ne signale plus d'anomalies majeures
-- Les corrections n'ont pas introduit de régressions fonctionnelles
-- Le pipeline CI/CD s'exécute sans erreur après corrections
-- Les corrections sont documentées dans les commits associés
-- Le code corrigé est revu et validé par au moins un autre membre de l'équipe
-
-## Itération 38 : Configurer le plugin Surefire pour les tests unitaires
-- Le plugin maven-surefire-plugin est configuré dans pom.xml
-- Le plugin cible tous les fichiers *Test.java
-- La commande mvn test exécute tous les tests unitaires
-- Le build échoue si un test unitaire échoue
-- Un rapport Surefire est généré dans target/surefire-reports/
-- Le plugin s'exécute automatiquement à la phase test
-- La configuration est documentée dans README-CI.md
-- Tous les tests unitaires passent avec succès
-
-## Itération 39 : Maintenir au moins 90% de la couverture des tests unitaires
-- Le rapport JaCoCo montre une couverture globale ≥ 90%
-- Les tests unitaires couvrent les chemins principaux et alternatifs
-- Tous les tests unitaires passent localement et dans GitLab CI
-- Le rapport JaCoCo est généré avec les détails de couverture par package et classe
-- Le pipeline échoue si la couverture est inférieure à 90%
-- Les zones non couvertes sont identifiées et justifiées
-- La configuration est documentée dans tests.md
-- Les résultats sont validé par l'équipe
-
-## Itération 40 : Générer le rapport des tests unitaires
-- Le rapport des tests unitaires est généré automatiquement par Maven Surefire
-- Le répertoire target/surefire-reports/ est collecté comme artifact dans GitLab
-- Le rapport est accessible dans GitLab CI (onglet Artifacts → JUnit reports)
-- Les rapports XML sont analysables par GitLab pour afficher les résultats
-- Le pipeline se termine avec succès lorsque tous les tests unitaires passent
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 41 : Configurer le plugin Failsafe pour les tests d'intégration
-- Le plugin maven-failsafe-plugin est configuré dans pom.xml
-- Le plugin cible tous les fichiers *IT.java
-- Les tests d'intégration s'exécutent lors de la phase verify
-- Un rapport Failsafe est généré dans target/failsafe-reports/
-- La commande mvn verify exécute les tests d'intégration
-- Le pipeline CI/CD inclut un job dédié aux tests d'intégration
-- La configuration est documentée dans README-CI.md
-- Tous les tests d'intégration passent avec succès
-
-## Itération 42 : Ajouter les classes de tests d'intégration *IT.java
-- Les fichiers ProjetIntegrationTest.java et SprintIntegrationTest.java sont créés
-- Les fichiers respectent la convention *IT.java pour Failsafe
-- Les tests vérifient l'interaction entre les composants (Projet ↔ Sprint, Sprint ↔ Tâches)
-- Tous les tests d'intégration passent avec succès
-- Les tests sont situés dans src/test/java/ca/uqam/sprindo/
-- Les tests sont documentés avec des commentaires JavaDoc
-- Le code est revu et validé par au moins un autre membre de l'équipe
-- Les tests sont intégrés dans le pipeline CI/CD
-
-## Itération 43 : Générer le rapport de tests d'intégration
-- Le rapport des tests d'intégration est généré automatiquement par Maven Failsafe
-- Le répertoire target/failsafe-reports/ est collecté comme artifact dans GitLab
-- Le rapport est accessible dans GitLab CI (onglet Artifacts → JUnit reports)
-- Les rapports XML sont analysables par GitLab pour afficher les résultats
-- Le pipeline se termine avec succès lorsque tous les tests d'intégration passent
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 44 : Configurer le plugin PITest pour les tests de mutation
-- Le plugin pitest-maven est configuré dans pom.xml
-- Les classes cibles sont correctement définies (ca.uqam.sprindo.*)
-- Les tests cibles sont correctement définis (ca.uqam.sprindo.*)
-- Un rapport de mutation est généré dans target/pit-reports/
-- Les formats HTML/XML/CSV sont générés
-- Le plugin est intégré au pipeline CI/CD
-- La configuration est documentée dans README-CI.md
-- Le plugin s'exécute sans erreur dans le pipeline
-
-## Itération 45 : Générer le rapport des tests de mutation
-- Le rapport des tests de mutation est généré automatiquement par PITest
--Le répertoire target/pit-reports/ est collecté comme artifact dans GitLab
-- Le rapport est accessible via les artifacts du pipeline
-- Les mutations survivantes sont identifiées et documentées
-- Le score de mutation initial est mesuré
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé par l'équipe
-
-## Itération 46 : Améliorer le score de mutation à au moins 80%
-- Le rapport PITest montre un score de mutation ≥ 80%
-- Les mutations survivantes ont été analysées
-- Les tests unitaires ont été renforcés pour éliminer les mutations survivantes
-- Le pipeline CI/CD s'exécute sans erreur après amélioration
-- La documentation des améliorations est ajoutée dans README-CI.md
-- Les corrections et améliorations de tests sont validées par revue de code
-- Le score final est validé par l'équipe
-
-## Itération 47 : Configurer le plugin JaCoCo pour la couverture de code
-- Le plugin jacoco-maven-plugin est configuré dans pom.xml
-- Les seuils de couverture sont définis : instructions ≥ 90%, branches ≥ 70%
-- Le rapport JaCoCo est généré dans target/jacoco-reports/
-- Les formats HTML, XML, CSV sont générés
-- Le pipeline CI/CD échoue si les seuils ne sont pas atteints
-- La configuration est documentée dans README-CI.md
-- Le plugin s'exécute automatiquement aux phases prepare-agent et report
-- Le fonctionnement est validé par l'équipe
-
-## Itération 48 : Générer le rapport de couverture JaCoCo
-- Le rapport de couverture JaCoCo est généré automatiquement
-- Le répertoire target/jacoco-reports/ est collecté comme artifact dans GitLab
-- Le rapport est accessible via les artifacts du pipeline
-- Le rapport montre le taux de couverture par classe, méthode et ligne
-- Le pipeline échoue si la couverture est inférieure à 90%
-- Le rapport est accessible via GitLab Pages
-- La configuration est documentée dans README-CI.md
-- Les résultats sont validés par l'équipe
-
-## Itération 49 : Exécuter en parallèle les jobs rapports-tests, couverture et documentation
-- Les jobs rapports-tests, rapports-couverture et documentation sont définis dans .gitlab-ci.yml
-- Les trois jobs s'exécutent en parallèle dans le stage rapport
-- Chaque job génère ses propres artefacts
-- Les artefacts sont conservés pendant 1 semaine
-- Les jobs dépendent correctement des étapes de test antérieures
-- Le temps total d'exécution du pipeline est réduit
-- La configuration est documentée dans README-CI.md
-- Le fonctionnement est validé dans GitLab CI/CD
-
-## Itération 50 : Générer la JavaDoc du projet au complet
-- La JavaDoc est générée automatiquement par le plugin maven-javadoc-plugin
-- La documentation est générée dans target/site/apidocs/
-- Toutes les classes publiques et méthodes sont documentées avec des commentaires JavaDoc
-- La commande mvn javadoc:javadoc s'exécute sans erreur
-- La JavaDoc est incluse comme artefact dans le pipeline CI/CD
-- La configuration est documentée dans README-CI.md
-- La documentation est complète et à jour
-- Le fonctionnement est validé par l'équipe
-
-## Itération 51 : Publier automatiquement la JavaDoc sur les pages GitLab
-- Le job pages est configuré dans .gitlab-ci.yml pour déployer la JavaDoc
-- La JavaDoc est automatiquement publiée sur GitLab Pages à chaque push sur main
-- L'URL GitLab Pages est accessible et fonctionnelle (ex: https://username.gitlab.io/sprindo)
-- Le contenu des pages est mis à jour automatiquement après chaque Merge Request réussie
-- La configuration est documentée dans README-CI.md avec le lien GitLab Pages
-- L'accès aux pages est validé par l'équipe et les enseignants
-- Le fonctionnement est testé avec au moins un déploiement réel
-
-## Itération 52 : Créer le fichier README-CI.md
-- Le fichier README-CI.md est créé à la racine du projet
-- Le document décrit toutes les étapes du pipeline CI/CD
-- Les plugins Maven utilisés sont expliqués avec leur rôle
-- Les artefacts générés par chaque job sont listés
-- Les règles d'exécution sont précisées
-- Les bonnes pratiques et améliorations futures sont incluses
-- La documentation est rédigée en Markdown et bien structurée
-- Le contenu est validé par l'équipe et approuvé par le Product Owner
-
-## Itération 53 : Créer le fichier tests.md
-- Le fichier tests.md est créé à la racine du projet
-- Le document décrit la stratégie de test complète
-- Les résultats obtenus sont présentés : couverture ≥ 90%, score de mutation ≥ 80%
-- Les outils utilisés sont listés : JUnit, Failsafe, PITest, JaCoCo
-- Des instructions pour exécuter les tests localement sont incluses
-- Le document est rédigé en Markdown et bien structuré
-- Le contenu est validé par l'équipe
-- Le fichier est commité et poussé sur la branche principale
-
-## Itération 54 : Configurer le fichier pom.xml pour inclure tous les plugins nécessaires
-- Tous les plugins Maven requis sont configurés dans pom.xml
-- Les plugins inclus sont : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade
-- Chaque plugin est configuré avec ses paramètres appropriés
-- Les phases d'exécution sont correctement définies
-- La commande mvn clean verify exécute tous les plugins sans erreur
-- La configuration est documentée dans README-CI.md
-- Le fichier pom.xml est validé par au moins un autre membre de l'équipe
-- Toutes les fonctionnalités CI/CD sont opérationnelles
-
-## Itération 55 : Attribuer le rôle Developer à l'enseignant et au correcteur
-- L'enseignant et le correcteur sont ajoutés comme membres du projet GitLab
-- Leur rôle est configuré en Developer (et non Maintainer ou Guest)
-- Ils peuvent cloner le dépôt et créer des branches
-- Ils peuvent lancer des pipelines et consulter les résultats
-- Ils ont accès aux artefacts et à la documentation générée
-- Ils peuvent commenter et approuver les Merge Requests
-- La configuration est validée par l'équipe et approuvée par le Product Owner
-- Les droits d'accès sont testés et fonctionnels
-
-## Itération 56 : Créer le fichier Contributions-Sprint3.md
-- Le fichier Contributions-Sprint3.md est créé à la racine du projet
-- Le fichier contient la liste complète des membres de l'équipe
-- Pour chaque membre, le nom et la contribution spécifique au Sprint 3 sont indiqués
-- Les contributions sont décrites de manière claire et concise
-- Le fichier est rédigé en Markdown
-- Le contenu est validé par les pairs via revue de code
-- Le fichier est poussé sur une branche de sprint et fusionné via Merge Request
-- Le contenu est disponible et lisible directement dans le dépôt GitLab
-
-## Itération 57 : Vérifier que l'arborescence du projet est bien respectée
-- La structure du projet correspond exactement à celle spécifiée dans l'énoncé
-- Tous les répertoires requis existent : src/main/java/ca/uqam/sprindo/, src/test/java/ca/uqam/sprindo/, etc.
-- Les fichiers de documentation sont présents à la racine : README-CI.md, tests.md, contributions-Sprint3.md
-- Le répertoire doc/ contient tous les documents requis
-- Les rapports générés sont dans les répertoires appropriés sous target/
-- La structure est validée par au moins un autre membre de l'équipe
-- Le respect de l'arborescence est confirmé dans la revue de code finale
-- Toutes les validations sont documentées
-
-## Itération 58 : Faire le DOR et DOD de chaque récit utilisateur
-- Tous les récits utilisateurs du Sprint 3 (26 à 59) sont documentés dans les fichiers DoR.md et DoD.md
-- Pour chaque itération, une section complète DoR et DoD est rédigée
-- Les critères de validation sont spécifiques, mesurables et vérifiables
-- Tous les livrables mentionnés dans les DoD existent réellement dans le projet
-- Les documents sont structurés de manière cohérente avec les sprints précédents
-- Le contenu est validé par le Scrum Master et le Product Owner
-- Les fichiers sont commités et poussés sur la branche principale
-- La documentation est complète et prête pour l'évaluation
-
-## Itération 59 : Faire le rapport final du Sprint 3
-- Le fichier Rapport-Sprint3.pdf est créé et placé à la racine du projet
-- Le rapport inclut tous les récits utilisateurs réalisés pendant le Sprint 3
-- Les fonctionnalités développées et intégrées sont décrites
-- La répartition des contributions de l'équipe est intégrée
-- Les résultats obtenus sont présentés : score de mutation, couverture de code, corrections
-- Les bonnes pratiques respectées sont mentionnées
-- Les améliorations futures sont identifiées
-- Le rapport est validé par les pairs via revue de code
-- Le fichier PDF est poussé sur une branche de sprint et fusionné via Merge Request
-- Le rapport est prêt pour l'évaluation finale
-
-## Validation Finale du Sprint 3
-- Toutes les itérations (26 à 59) sont complétées avec leurs DoR et DoD validés
-- Le pipeline CI/CD complet est fonctionnel dans GitLab
-- Tous les tests passent (unitaires, intégration, mutation)
-- La couverture de code est ≥ 90%
-- Le score de mutation est ≥ 80%
-- Les analyses statiques ne présentent pas d'anomalies majeures
-- Tous les documents requis sont créés et validés
-- La JavaDoc est publiée sur GitLab Pages
-- Les enseignants ont accès Developer au dépôt
-- Le rapport final est livré en format PDF
-- Le projet est livré dans les délais (7 décembre 2025)
