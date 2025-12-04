@@ -14,10 +14,15 @@ import java.util.Objects;
  */
 public class SprintImpl {
 
-  // projetId -> liste des sprints
+  /**
+   * Association entre l'identifiant d'un projet
+   * et la liste des sprints qui sont rattachés.
+   */
   private final Map<String, List<Sprint>> sprintsParProjet;
 
-  // Référence optionnelle : si fournie, on valide l'existence du projet.
+  /**
+   * Référence vers l'implémentation du modèle Projet.
+   */
   private final ProjetImpl projetImpl;
 
   /**

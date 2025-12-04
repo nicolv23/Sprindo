@@ -10,10 +10,15 @@ import java.util.Scanner;
 
 /**
  * Classe principale de l'application Sprindo.
- * Elle lance l'application et gère le menu interactif
- * dans la console.
+ * Elle lance l'application et gère le menu interactif.
  */
-public class Main {
+public final class Main {
+
+    // Constructeur privé pour empêcher l'instanciation
+    private Main() {
+        throw new UnsupportedOperationException(
+            "Classe utilitaire - ne doit pas être instanciée");
+    }
 
   /**
    * Initialise l'application Sprindo en créant
@@ -33,7 +38,17 @@ public class Main {
    * @param args arguments passés à la ligne de commande.
    */
   public static void main(final String[] args) {
-    Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
+      final int ajouterSprint = 3;
+      final int afficherSprints = 4;
+      final int ajouterTache = 5;
+      final int afficherTaches = 6;
+      final int assignerTache = 7;
+      final int modifierStatutTache = 8;
+      final int supprimerTache = 9;
+      final int quitterSprindo = 10;
+      final int afficherStatsGlobales = 11;
+      final int afficherStatsSprint = 12;
+      Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
     // Création de la vue et du contrôleur
     SprindoVue vue = new SprindoVueImpl();
     SprindoController controller = new SprindoControllerImpl(vue);
@@ -55,7 +70,6 @@ public class Main {
       int numero;
       switch (choix) {
         case 1:
-          // Ajouter un projet
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("Nom du projet : ");
@@ -65,11 +79,9 @@ public class Main {
           controller.ajouterProjet(projetId, nom, description);
           break;
         case 2:
-          // Afficher la liste des projets
           controller.afficherProjets();
           break;
-        case 3:
-          // Ajouter un sprint
+        case ajouterSprint:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
@@ -85,14 +97,12 @@ public class Main {
           controller.ajouterSprint(projetId, sprintId, numero,
               objectif, debut, fin);
           break;
-        case 4:
-          // Afficher les sprints
+        case afficherSprints:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           controller.afficherSprints(projetId);
           break;
-        case 5:
-          // Ajouter une tâche
+        case ajouterTache:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
@@ -105,20 +115,17 @@ public class Main {
           String descriptionTache = sc.nextLine();
           System.out.print("Statut : ");
           String statut = sc.nextLine();
-
           controller.ajouterTache(projetId, sprintId, tacheId,
               titre, descriptionTache, statut, null);
           break;
-        case 6:
-          // Afficher les tâches
+        case afficherTaches:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
           sprintId = sc.nextLine();
           controller.afficherTaches(projetId, sprintId);
           break;
-        case 7:
-          // Assigner une tâche à un utilisateur
+        case assignerTache:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
@@ -130,8 +137,7 @@ public class Main {
           controller.assignerTache(projetId, sprintId,
               tacheIdAssign, utilisateurNom);
           break;
-        case 8:
-          // Modifier statut tâche
+        case modifierStatutTache:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
@@ -143,8 +149,7 @@ public class Main {
           controller.modifierStatutTache(projetId, sprintId,
               tacheIdStatut, nouveauStatut);
           break;
-        case 9:
-          // Supprimer une tâche
+        case supprimerTache:
           System.out.print("ID du projet : ");
           projetId = sc.nextLine();
           System.out.print("ID du sprint : ");
@@ -153,14 +158,14 @@ public class Main {
           String tacheIdSuppr = sc.nextLine();
           controller.supprimerTache(projetId, sprintId, tacheIdSuppr);
           break;
-        case 10:
+        case quitterSprindo:
           quitter = true;
           System.out.println("Fermeture de l'application...");
           break;
-        case 11:
+        case afficherStatsGlobales:
           controller.afficherStatistiquesGlobales();
           break;
-        case 12:
+        case afficherStatsSprint:
           System.out.print("ID du projet : ");
           String projetIdStat = sc.nextLine();
           System.out.print("ID du sprint : ");
