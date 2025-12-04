@@ -26,19 +26,20 @@ public class Tache {
   /**
    * Construit une nouvelle tâche avec tous ses attributs.
    *
-   * @param id identifiant unique de la tâche
-   * @param titre titre de la tâche
-   * @param description description détaillée de la tâche
-   * @param statut statut actuel de la tâche
-   * @param assigneA personne à qui la tâche est assignée
+   * @param idTache identifiant unique de la tâche
+   * @param titreTache titre de la tâche
+   * @param descriptionTache description détaillée de la tâche
+   * @param statutTache statut actuel de la tâche
+   * @param assigneAUser personne à qui la tâche est assignée
    */
-  public Tache(final String id, final String titre, final String description,
-               final String statut, final String assigneA) {
-    this.id = id;
-    this.titre = titre;
-    this.description = description;
-    this.statut = statut;
-    this.assigneA = assigneA;
+  public Tache(final String idTache, final String titreTache,
+               final String descriptionTache,
+               final String statutTache, final String assigneAUser) {
+    this.id = idTache;
+    this.titre = titreTache;
+    this.description = descriptionTache;
+    this.statut = statutTache;
+    this.assigneA = assigneAUser;
   }
 
   /**
@@ -89,45 +90,45 @@ public class Tache {
   /**
    * Modifie l'identifiant de la tâche.
    *
-   * @param id nouvel identifiant
+   * @param idTache nouvel identifiant
    */
-  public void setId(final String id) {
-    this.id = id;
+  public void setId(final String idTache) {
+    this.id = idTache;
   }
 
   /**
    * Modifie le titre de la tâche.
    *
-   * @param titre nouveau titre
+   * @param titreTache nouveau titre
    */
-  public void setTitre(final String titre) {
-    this.titre = titre;
+  public void setTitre(final String titreTache) {
+    this.titre = titreTache;
   }
 
   /**
    * Modifie la description de la tâche.
    *
-   * @param description nouvelle description
+   * @param descriptionTache nouvelle description
    */
-  public void setDescription(final String description) {
-    this.description = description;
+  public void setDescription(final String descriptionTache) {
+    this.description = descriptionTache;
   }
 
   /**
    * Modifie le statut de la tâche.
    *
-   * @param statut nouveau statut
+   * @param statutTache nouveau statut
    */
-  public void setStatut(final String statut) {
-    this.statut = statut;
+  public void setStatut(final String statutTache) {
+    this.statut = statutTache;
   }
 
   /**
    * Modifie la personne assignée à la tâche.
    *
-   * @param assigneA nouvel assigné
+   * @param assigneAUser nouvel assigné
    */
-  public void setAssigneA(final String assigneA) {
-    this.assigneA = assigneA;
+  public void setAssigneA(final String assigneAUser) {
+    this.assigneA = assigneAUser;
   }
 }
