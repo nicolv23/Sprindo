@@ -25,12 +25,29 @@ import java.util.Set;
  */
 public class SprindoControllerImpl implements SprindoController {
 
+  /**
+   * Vue principale de l'application.
+   */
   private final SprindoVue vue;
 
-  // Implémentations du modèle
+  /**
+   * Implémentation du modèle Projet.
+   */
   private final ProjetImpl projetImpl;
+
+  /**
+   * Implémentation du modèle Sprint.
+   */
   private final SprintImpl sprintImpl;
+
+  /**
+   * Implémentation du modèle Tâche.
+   */
   private final TacheImpl tacheImpl;
+
+  /**
+   * Implémentation du modèle Utilisateur.
+   */
   private final UtilisateurImpl utilisateurImpl;
 
   /* ==========

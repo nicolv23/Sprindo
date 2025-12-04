@@ -9,11 +9,29 @@ import java.time.LocalDate;
  */
 public class Sprint {
 
-  // Attributs
+  /**
+   * Identifiant unique du sprint.
+   */
   private String id;
+
+  /**
+   * Numéro du sprint dans le projet.
+   */
   private int numero;
+
+  /**
+   * Objectif principal défini pour ce sprint.
+   */
   private String objectif;
+
+  /**
+   * Date de début du sprint.
+   */
   private LocalDate dateDebut;
+
+  /**
+   * Date de fin du sprint.
+   */
   private LocalDate dateFin;
 
   /**
