@@ -23,7 +23,7 @@ public class UtilisateurImpl {
    * @return true si l'utilisateur a été ajouté,
    * false si un utilisateur avec le même nom existe déjà
    */
-  public boolean ajouterUtilisateur(Utilisateur u) {
+  public boolean ajouterUtilisateur(final Utilisateur u) {
     for (Utilisateur existant : utilisateurs) {
       if (existant.getNom().equalsIgnoreCase(u.getNom())) {
         return false; // utilisateur déjà présent
@@ -41,7 +41,7 @@ public class UtilisateurImpl {
    * @return l'utilisateur trouvé, ou null
    * si aucun utilisateur avec ce nom n'existe
    */
-  public Utilisateur getUtilisateur(String nom) {
+  public Utilisateur getUtilisateur(final String nom) {
     for (Utilisateur u : utilisateurs) {
       if (u.getNom().equalsIgnoreCase(nom)) {
         return u;

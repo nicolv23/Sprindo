@@ -25,12 +25,29 @@ import java.util.Set;
  */
 public class SprindoControllerImpl implements SprindoController {
 
+  /**
+   * Vue principale de l'application.
+   */
   private final SprindoVue vue;
 
-  // Implémentations du modèle
+  /**
+   * Implémentation du modèle Projet.
+   */
   private final ProjetImpl projetImpl;
+
+  /**
+   * Implémentation du modèle Sprint.
+   */
   private final SprintImpl sprintImpl;
+
+  /**
+   * Implémentation du modèle Tâche.
+   */
   private final TacheImpl tacheImpl;
+
+  /**
+   * Implémentation du modèle Utilisateur.
+   */
   private final UtilisateurImpl utilisateurImpl;
 
   /* ==========
@@ -40,10 +57,11 @@ public class SprindoControllerImpl implements SprindoController {
   /**
    * Constructeur principal. Initialise les implémentations et les lie à la vue.
    *
-   * @param vue instance de la vue à utiliser
+   * @param vueSprindo instance de la vue à utiliser
    */
-  public SprindoControllerImpl(final SprindoVue vue) {
-    this.vue = Objects.requireNonNull(vue, "La vue ne doit pas être nulle");
+  public SprindoControllerImpl(final SprindoVue vueSprindo) {
+    this.vue = Objects.requireNonNull(vueSprindo,
+        "La vue ne doit pas être nulle");
 
     // Instances uniques partagées
     this.projetImpl = new ProjetImpl();
@@ -61,24 +79,25 @@ public class SprindoControllerImpl implements SprindoController {
   /**
    * Constructeur avec injection de dépendances.
    *
-   * @param vue vue à utiliser
-   * @param p implémentation des projets
-   * @param s implémentation des sprints
-   * @param t implémentation des tâches
-   * @param u implémentation des utilisateurs
+   * @param vueSprindo vue à utiliser
+   * @param projet implémentation des projets
+   * @param sprint implémentation des sprints
+   * @param tache implémentation des tâches
+   * @param utilisateur implémentation des utilisateurs
    */
-  public SprindoControllerImpl(final SprindoVue vue, final ProjetImpl p,
-                               final SprintImpl s, final TacheImpl t,
-                               final UtilisateurImpl u) {
-    this.vue = Objects.requireNonNull(vue,
+  public SprindoControllerImpl(final SprindoVue vueSprindo,
+                               final ProjetImpl projet,
+                               final SprintImpl sprint, final TacheImpl tache,
+                               final UtilisateurImpl utilisateur) {
+    this.vue = Objects.requireNonNull(vueSprindo,
         "La vue ne doit pas être nulle");
-    this.projetImpl = Objects.requireNonNull(p,
+    this.projetImpl = Objects.requireNonNull(projet,
         "ProjetImpl ne doit pas être nul");
-    this.sprintImpl = Objects.requireNonNull(s,
+    this.sprintImpl = Objects.requireNonNull(sprint,
         "SprintImpl ne doit pas être nul");
-    this.tacheImpl = Objects.requireNonNull(t,
+    this.tacheImpl = Objects.requireNonNull(tache,
         "TacheImpl ne doit pas être nul");
-    this.utilisateurImpl = Objects.requireNonNull(u,
+    this.utilisateurImpl = Objects.requireNonNull(utilisateur,
         "UtilisateurImpl ne doit pas être nul");
   }
 
@@ -300,12 +319,22 @@ public class SprindoControllerImpl implements SprindoController {
     vue.afficherTache(tacheImpl.getTache(projetId, sprintId, tacheId));
   }
 
+    /**
+     * Supprime une tâche identifiée par son tacheId
+     * dans un sprint donné d'un projet spécifique,
+     * puis réaffiche la liste des tâches restantes du sprint
+     * afin de fournir un retour visuel à l'utilisateur.
+     *
+     * @param projetId identifiant unique
+     *                 du projet contenant le sprint
+     * @param sprintId identifiant unique du sprint
+     *                dans lequel la tâche doit être supprimée
+     * @param tacheId identifiant unique de la tâche à supprimer
+     */
   @Override
   public void supprimerTache(final String projetId, final String sprintId,
                              final String tacheId) {
     tacheImpl.supprimerTache(projetId, sprintId, tacheId);
-    // Après suppression, on ré-affiche
-      // la liste des tâches du sprint pour feedback
     vue.afficherTaches(tacheImpl.getTachesParSprint(projetId, sprintId));
   }
 
@@ -348,8 +377,8 @@ public class SprindoControllerImpl implements SprindoController {
    */
   @Override
   public void afficherUtilisateurs() {
-    // Si tu as une méthode afficherListeUtilisateurs(List<Utilisateur>) dans la Vue, utilise-la.
-    // Ici on affiche un par un (au besoin, ajoute une méthode dédiée dans la Vue).
+    // Ici on affiche un par un
+      // (au besoin, ajoute une méthode dédiée dans la Vue).
     List<Utilisateur> users = utilisateurImpl.getUtilisateurs();
     if (users == null || users.isEmpty()) {
       vue.afficherUtilisateur(null);
@@ -397,8 +426,8 @@ public class SprindoControllerImpl implements SprindoController {
       List<Tache> taches = tacheImpl.getTachesParSprint(projetId, s.getId());
       totalTaches += taches.size();
       for (Tache t : taches) {
-        String statut = t.getStatut() == null ?
-            "(sans statut)" : t.getStatut();
+        String statut = t.getStatut() == null
+            ? "(sans statut)" : t.getStatut();
         parStatut.merge(statut, 1, Integer::sum);
       }
     }
@@ -408,7 +437,8 @@ public class SprindoControllerImpl implements SprindoController {
   }
 
   /**
-   * Affiche les statistiques globales de tous les projets. Comptabilise le nombre total de projets,
+   * Affiche les statistiques globales de tous les projets.
+   * Comptabilise le nombre total de projets,
    * sprints, tâches et utilisateurs.
    */
   @Override
@@ -423,12 +453,13 @@ public class SprindoControllerImpl implements SprindoController {
     for (Projet p : projets) {
       List<Sprint> sprints = sprintImpl.getSprintsParProjet(p.getId());
       totalSprints += sprints.size();
-      for (Sprint s : sprints) {
-        totalTaches += tacheImpl.getTachesParSprint(p.getId(), s.getId()).size();
+      for (Sprint s : sprints) { totalTaches
+          += tacheImpl.getTachesParSprint(p.getId(), s.getId()).size();
       }
     }
 
-    vue.afficherStatistiquesGlobales(totalProjets, totalSprints, totalTaches, utilisateurs.size());
+    vue.afficherStatistiquesGlobales(totalProjets, totalSprints,
+        totalTaches, utilisateurs.size());
   }
 
   /**
@@ -467,6 +498,7 @@ public class SprindoControllerImpl implements SprindoController {
       parStatut.merge(statut, 1, Integer::sum);
     }
 
-    vue.afficherStatistiquesSprint(sprint, nbTaches, developpeurs.size(), parStatut);
+    vue.afficherStatistiquesSprint(sprint, nbTaches,
+        developpeurs.size(), parStatut);
   }
 }
