@@ -226,8 +226,9 @@ documentation:
 
 pages:
   stage: pages
+  dependencies:
+    - documentation
   script:
-    - mvn -B javadoc:javadoc
     - mkdir -p public
     - cp -R target/site/apidocs/* public/
   artifacts:
@@ -235,3 +236,4 @@ pages:
       - public
   only:
     - main
+
