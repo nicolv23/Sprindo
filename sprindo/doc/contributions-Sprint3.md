@@ -6,9 +6,9 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
 
 | Code permanent | Nom           | Prénom        | Contribution (%) |
 |----------------|---------------|---------------|------------------|
-| LAZN80120000   | Lazarte Vela  | Nicolas David | 40 %             |
-| DATY65290304   | Stephy Datcha | Yehi Audrey   | 30 %             |
-| OUAF73280300   | Ouakkouche    | Fawzi         | 30 %             |
+| LAZN80120000   | Lazarte Vela  | Nicolas David | 33.34 %          |
+| DATY65290304   | Stephy Datcha | Yehi Audrey   | 33.33 %          |
+| OUAF73280300   | Ouakkouche    | Fawzi         | 33.33 %          |
 
 ---
 
@@ -25,7 +25,7 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
 
 ## Détails des contributions
 
-### Nicolas David Lazarte Vela (40 %)
+### Nicolas David Lazarte Vela (33.34 %)
 - **Récits utilisateurs rédigés et documentés :**
     - Création du fichier `README-CI.md` pour documenter le pipeline CI/CD et les plugins Maven.
     - Ajout du récit utilisateur pour la configuration du plugin **JaCoCo** avec seuils de couverture à 90 %.
@@ -52,14 +52,14 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
 
 ---
 
-### Stephy Datcha Yehi Audrey (30 %)
+### Stephy Datcha Yehi Audrey (33.33 %)
 - **Récits utilisateurs rédigés et documentés :**
 
 - **Fonctionnalités et tâches réalisées :**
 
 ---
 
-### Fawzi Ouakkouche (30 %)
+### Fawzi Ouakkouche (33.33 %)
 - **Récits utilisateurs rédigés et documentés :**
 
 - **Fonctionnalités et tâches réalisées :**
