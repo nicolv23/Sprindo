@@ -54,8 +54,42 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
 
 ### Stephy Datcha Yehi Audrey (33.33 %)
 - **Récits utilisateurs rédigés et documentés :**
+    - Rédaction de la User Story pour la création du fichier .gitlab-ci.yml incluant les stages obligatoires du Sprint 3.
+    -  Élaboration du récit utilisateur pour la configuration de l’image Docker Maven + Java 21 utilisée dans tous les 
+jobs CI. 
+    - Rédaction du récit utilisateur documentant le déclenchement automatique du pipeline lors d’un push sur une branche 
+de développement.
+    -  Création de la User Story pour l’exécution automatique du pipeline lors de la création d’une Merge Request vers 
+la branche main.
+    -  Rédaction du récit utilisateur portant sur la configuration du plugin Checkstyle, incluant règles Google et étape
+validate.
+    -  Rédaction de la User Story pour l’ajout et la configuration du plugin Surefire, garantissant l’exécution fiable
+des tests unitaires.
+    -  Rédaction du récit utilisateur concernant l’objectif de couverture minimale de 90 % via JaCoCo.
+    -  Rédaction du récit utilisateur pour la génération automatique du rapport des tests unitaires dans GitLab CI.
+    -  Création de la User Story détaillée pour la génération complète de la JavaDoc du projet.
+    -  Rédaction de la User Story complète portant sur la publication automatique de la JavaDoc via GitLab Pages.
+    -  Rédaction de la User Story portant sur la vérification et la correction de l’arborescence Maven du projet 
+conformément aux exigences du cours.
 
 - **Fonctionnalités et tâches réalisées :**
+    - Création complète du fichier .gitlab-ci.yml, incluant tous les stages nécessaires : analyse statique, compilation,
+tests unitaires, tests d'intégration, mutation, couverture, JAR, documentation et pages. 
+    - Configuration de l’image Docker standardisée maven:3.9.8-amazoncorretto-21, utilisée dans l’ensemble du pipeline.
+    - Mise en place du comportement CI permettant le déclenchement automatique du pipeline lors des pushs sur les 
+branches de développement.
+    - Configuration permettant l’exécution automatique du pipeline à chaque Merge Request vers main. 
+    - Ajout et configuration du plugin Checkstyle dans pom.xml (phase validate, règles Google, failsOnError). 
+    - Mise en place du plugin Surefire pour l’exécution des tests unitaires dans le pipeline CI. 
+    - Exécution, validation et documentation de l’objectif de couverture JaCoCo ≥ 90 % (atteint 96 %). 
+    - Configuration des artefacts CI permettant de récupérer automatiquement les rapports Surefire et Failsafe. 
+    - Génération locale et CI de la JavaDoc via mvn javadoc:javadoc. 
+    - Ajout et configuration du job documentation et du job pages, permettant la publication automatique de la JavaDoc
+sur GitLab Pages. 
+    - Correction du pipeline pour s’assurer que le job Pages copie correctement target/site/apidocs dans public/. 
+    - Vérification et correction complète de l’arborescence Maven du projet (main, test, integration-test, doc/). 
+    - Vérification que l’ensemble du pipeline est fonctionnel, reproductible et conforme aux attentes du Sprint 3. 
+    - Participation à la validation des Merge Requests et au maintien de la qualité CI/CD.
 
 ---
 
