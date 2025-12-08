@@ -374,6 +374,21 @@
                 <version>3.3.0</version>
             </plugin>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.2</version>
+                <configuration>
+                    <failOnWarnings>false</failOnWarnings>
+                    <doclint>none</doclint>
+                    <additionalJOptions>
+                        <additionalJOption>-encoding</additionalJOption>
+                        <additionalJOption>UTF-8</additionalJOption>
+                        <additionalJOption>-charset</additionalJOption>
+                        <additionalJOption>UTF-8</additionalJOption>
+                    </additionalJOptions>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.14</version>
