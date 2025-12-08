@@ -14,11 +14,17 @@ public class ProjetTest {
 
    private Projet projet;
 
+   /**
+    * Initialise un projet vide avant chaque test.
+    */
    @Before
    public void setUp() {
       projet = new Projet();
    }
 
+   /**
+    * Vérifie que le constructeur par défaut crée un projet avec des champs nuls.
+    */
    @Test
    public void testConstructeurParDefautCreeProjetVide() {
       assertNull(projet.getId());
@@ -26,6 +32,9 @@ public class ProjetTest {
       assertNull(projet.getDescription());
    }
 
+   /**
+    * Vérifie que le constructeur complet initialise correctement les champs.
+    */
    @Test
    public void testConstructeurCompletInitialiseChamps() {
       Projet p = new Projet("P1", "Nom projet", "Description projet");
@@ -34,18 +43,27 @@ public class ProjetTest {
       assertEquals("Description projet", p.getDescription());
    }
 
+   /**
+    * Vérifie le bon fonctionnement des méthodes setId et getId.
+    */
    @Test
    public void testSetEtGetId() {
       projet.setId("X1");
       assertEquals("X1", projet.getId());
    }
 
+   /**
+    * Vérifie le bon fonctionnement des méthodes setNom et getNom.
+    */
    @Test
    public void testSetEtGetNom() {
       projet.setNom("Projet Test");
       assertEquals("Projet Test", projet.getNom());
    }
 
+   /**
+    * Vérifie le bon fonctionnement des méthodes setDescription et getDescription.
+    */
    @Test
    public void testSetEtGetDescription() {
       projet.setDescription("Une description claire");

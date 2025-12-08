@@ -1,3 +1,482 @@
+# Récits Utilisateurs (Sprint #3)
+
+## Itération-26 : Créer le fichier .gitlab-ci.yml
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (le fichier `.gitlab-ci.yml` doit exister à la racine du dépôt et contenir les stages exigés par le Sprint 3 : analyse statique, compilation, unit-test, integration-test, mutation-test, construction, rapports, documentation, pages).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab CI/CD, configuration des runners, définition des jobs et des stages).
+- Le pipeline doit pouvoir s’exécuter sans erreur et déclencher automatiquement un pipeline lors d’un push.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-27 : Configurer l'image Docker de Maven et Java
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (l’image Docker `maven:3.9.8-amazoncorretto-21` doit être définie dans `.gitlab-ci.yml` et utilisée par tous les jobs).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab CI/CD, configuration des runners, compatibilité Maven/Java).
+- Le pipeline doit démarrer correctement sans erreur d’environnement.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-28 : Protéger la branche main afin de bien respecter les pratiques CI/CD
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (la branche `main` doit être protégée, aucun push direct n’est accepté, seules les Merge Requests validées déclenchent le pipeline).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab sur la protection des branches, configuration dans `README-CI.md`).
+- Le pipeline CI/CD doit se déclencher automatiquement lors d’une Merge Request vers `main`.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **9 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-29 : Déclencher automatiquement le pipeline sur push hors de la main
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (le pipeline doit se déclencher automatiquement sur chaque push dans une branche autre que `main`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab CI/CD, configuration du `.gitlab-ci.yml`).
+- Le pipeline doit apparaître dans l’onglet CI/CD et démarrer sans intervention manuelle.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-30 : Déclencher automatiquement le pipeline sur Merge Request vers la branche main
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (un pipeline doit être déclenché automatiquement lors d’une Merge Request vers `main`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration GitLab CI/CD, `.gitlab-ci.yml`).
+- Le pipeline doit exécuter tous les stages définis et afficher le statut CI dans la Merge Request.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-31 : Ajouter toutes les jobs de compilation du projet
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (un job de compilation utilisant `maven:3.9.8-amazoncorretto-21` doit exécuter `mvn compile` et générer les artefacts dans `target/`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Maven, configuration GitLab CI/CD, README-CI.md).
+- Le pipeline doit exécuter la compilation sans erreur.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-32 : Construire le JAR final
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (un job de construction doit exécuter `mvn package` et générer le JAR final dans `target/` avec le plugin Shade).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Maven, configuration GitLab CI/CD, README-CI.md).
+- Le pipeline doit produire un JAR exécutable et distribuable sans erreurs.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **9 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-33 : Configurer le plugin Checkstyle
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-checkstyle-plugin` configuré avec `google_checks.xml`, failsOnError activé).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Checkstyle, configuration Maven).
+- Le pipeline doit échouer en cas d’erreurs de style et générer un rapport dans `target/`.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-34 : Configurer le plugin PMD
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-pmd-plugin` configuré avec les règles `basic.xml`, `unusedcode.xml`, `codesize.xml`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation PMD, configuration Maven).
+- Le pipeline doit générer un rapport PMD et échouer en cas de violations critiques.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-35 : Configurer le plugin SpotBugs
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `spotbugs-maven-plugin` configuré avec seuil Medium, rapports HTML/XML générés).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation SpotBugs, configuration Maven).
+- Le pipeline doit échouer en cas d’anomalies majeures et produire des rapports dans `target/spotbugs-reports/`.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-36 : Exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (jobs checkstyle, pmd et spotbugs doivent s’exécuter en parallèle et produire des rapports).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab CI/CD, configuration `.gitlab-ci.yml`, README-CI.md).
+- Le pipeline doit se terminer sans erreur avec les trois jobs lancés simultanément.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-37 : Corriger toutes les anomalies majeures détectées par SpotBugs
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (les anomalies majeures identifiées par SpotBugs doivent être corrigées et le pipeline CI/CD doit s’exécuter sans erreur).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (rapport SpotBugs HTML/XML, documentation dans README-CI.md ou notes de sprint).
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-38 : Configurer le plugin Surefire pour les tests unitaires
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-surefire-plugin` configuré pour exécuter automatiquement les tests unitaires JUnit et échouer en cas d’erreur).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Maven Surefire, configuration pom.xml).
+- Le pipeline CI/CD doit exécuter les tests unitaires et échouer si un test échoue.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-39 : Maintenir au moins 90% de la couverture des tests unitaires
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport JaCoCo indiquant une couverture ≥ 90 %).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration JaCoCo, documentation Maven).
+- Le pipeline CI/CD doit compléter l’étape des tests sans erreur et générer le rapport de couverture.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-40 : Générer le rapport des tests unitaires
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport Surefire généré automatiquement et collecté comme artifact dans GitLab).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration Maven Surefire, documentation CI/CD).
+- Le pipeline doit se terminer avec succès lorsque tous les tests unitaires passent.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-41 : Configurer le plugin Failsafe pour les tests d'intégration
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin `maven-failsafe-plugin` configuré pour exécuter les tests d’intégration et générer un rapport).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Maven Failsafe, configuration pom.xml).
+- Le pipeline CI/CD doit inclure un job dédié aux tests d’intégration.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-42 : Ajouter les classes de tests d'intégration *IT.java
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (au moins deux classes de tests d’intégration créées et situées dans `src/test/java/ca/uqam/sprindo/`).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (convention de nommage *IT.java, documentation Maven).
+- Tous les tests d’intégration doivent passer avec succès.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-43 : Générer le rapport de tests d'intégration
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport Failsafe généré automatiquement et collecté comme artifact dans GitLab).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration Maven Failsafe, documentation CI/CD).
+- Le pipeline doit se terminer avec succès lorsque tous les tests d’intégration passent.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-44 : Configurer le plugin PITest pour les tests de mutation
+
+## Description
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin PITest configuré pour générer un rapport de mutation et intégré au pipeline CI/CD).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation PITest, configuration pom.xml).
+- Le pipeline CI/CD doit s’exécuter sans erreur après intégration de PITest.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-45 : Générer le rapport des tests de mutation
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport PITest généré automatiquement et collecté comme artifact dans GitLab).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration PITest, documentation CI/CD).
+- Le pipeline CI/CD doit s’exécuter sans erreur après intégration de PITest.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-46 : Améliorer le score de mutation à au moins 80%
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport PITest indiquant un score ≥ 80 %).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration PITest, documentation CI/CD).
+- Les mutations survivantes doivent être corrigées par l’ajout ou l’amélioration de tests unitaires.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-47 : Configurer le plugin JaCoCo pour la couverture de code
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (plugin JaCoCo configuré dans pom.xml, seuils de couverture définis et vérifiés automatiquement).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation JaCoCo, configuration Maven).
+- Le pipeline CI/CD doit échouer si les seuils de couverture ne sont pas atteints et générer un rapport HTML/XML.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**
+
+---
+
+## Itération-48 : Générer le rapport de couverture JaCoCo
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport JaCoCo généré automatiquement et collecté comme artifact dans GitLab).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration Maven JaCoCo, documentation CI/CD).
+- Le pipeline doit échouer si la couverture est inférieure à 90 % et afficher les détails par classe, méthode et ligne.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-49 : Exécuter en parallèle les jobs rapports-tests, couverture et documentation
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (jobs rapports-tests, couverture et documentation exécutés en parallèle et produisant leurs artefacts).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (configuration `.gitlab-ci.yml`, documentation CI/CD).
+- Le pipeline doit se terminer sans erreur lorsque les trois jobs sont lancés simultanément.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-50 : Générer la JavaDoc du projet au complet
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (JavaDoc générée automatiquement par Maven et incluse comme artefact).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (plugin Maven Javadoc, documentation CI/CD).
+- La commande `mvn javadoc:javadoc` doit s’exécuter sans erreur et produire la documentation dans `target/site/apidocs/`.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-51 : Publier automatiquement la JavaDoc sur les pages GitLab
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (job `pages` configuré dans `.gitlab-ci.yml` pour déployer la JavaDoc sur GitLab Pages).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab Pages, configuration CI/CD).
+- La JavaDoc doit être publiée automatiquement à chaque push sur `main` et accessible via une URL GitLab Pages.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-52 : Créer le fichier README-CI.md dans la racine du projet (documentation CI/CD et plugins Maven)
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (README-CI.md présent à la racine du projet et décrivant le pipeline CI/CD et les plugins Maven).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation CI/CD, bonnes pratiques).
+- Le fichier doit inclure les étapes du pipeline, les plugins utilisés, les artefacts générés et les règles d’exécution.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **6 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-53 : Créer le fichier tests.md (stratégie et résultats des tests)
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (tests.md créé à la racine du projet et décrivant la stratégie de test et les résultats).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation sur les tests, outils utilisés).
+- Le fichier doit présenter la stratégie complète, les résultats obtenus et les instructions pour exécuter les tests localement.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-54 : Configurer le fichier pom.xml pour inclure tous les plugins nécessaires
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (pom.xml configuré avec tous les plugins nécessaires : Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation Maven, configuration CI/CD).
+- La commande `mvn clean verify` doit exécuter tous les plugins sans erreur et générer les artefacts attendus.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **3 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-55 : Attribuer le rôle Developer à l'enseignant et au correcteur sur GitLab
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (enseignant et correcteur ajoutés comme membres GitLab avec rôle Developer).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (documentation GitLab sur les rôles, configuration des permissions).
+- Les droits doivent permettre l’accès au dépôt, aux pipelines et aux artefacts, sans autoriser la modification des paramètres du projet.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **4 points**.
+- Le récit utilisateur a été revu et approuvé
+
+---
+
+## Itération-56 : Créer le fichier Contributions-Sprint3.md contenant le nom et la contribution de chaque membre de l'équipe
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (fichier Contributions-Sprint3.md présent à la racine et listant les membres et leurs contributions).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (liste des membres, contributions individuelles).
+- Le fichier doit être rédigé en Markdown, clair et lisible sur GitLab/GitHub.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **7 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-57 : Vérifier que l'arborescence du projet est bien respectée
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (structure du projet conforme à l’énoncé du Sprint 3).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (répertoires src/main/java, src/test/java, doc/, fichiers README-CI.md, tests.md, Contributions-Sprint3.md).
+- La validation de la structure doit être effectuée par au moins un autre membre de l’équipe.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **8 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-58 : Faire le DOR et DOD de chaque récit utilisateur
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (tous les récits utilisateurs du Sprint 3 documentés avec DoR et DoD).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (format standard des DoR/DoD, critères mesurables et vérifiables).
+- Le document doit être structuré de manière cohérente avec les sprints précédents.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+---
+
+## Itération-59 : Faire le rapport final du Sprint 3
+
+Le **DoR** de ce récit utilisateur garantit que l’équipe dispose de toutes les informations nécessaires pour commencer à travailler.  
+Avant le début du développement, les éléments suivants doivent être en place :
+
+- Le récit utilisateur est rédigé selon le format standard.
+- Les critères d’acceptation sont clairement définis (rapport Sprint 3 en PDF incluant récits réalisés, fonctionnalités livrées, contributions, résultats et bonnes pratiques).
+- Les éléments nécessaires au développement sont spécifiés et approuvés (contenu du rapport, format PDF, documentation des résultats).
+- Le rapport doit être clair, structuré et exporté en PDF pour diffusion formelle.
+- L’équipe a estimé l’effort nécessaire pour terminer ce récit utilisateur à **5 points**.
+- Le récit utilisateur a été revu et approuvé par le **Product Owner (PO)**.
+
+## ----------------------------------------------------------------------------------------------------------
+
 # Récits Utilisateurs (Sprint #2)
 
 ## Itération-01 : Création du fichier `pom.xml`

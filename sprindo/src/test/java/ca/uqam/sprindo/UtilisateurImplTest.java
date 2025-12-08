@@ -22,21 +22,24 @@ import java.util.List;
 import static org.junit.Assert.*;
 
 /**
- * Tests unitaires pour la classe UtilisateurImpl.
- * Vérifie l'ajout, la récupération et la liste des utilisateurs.
+ * Tests unitaires pour la classe {@link UtilisateurImpl}.
+ * Vérifie l'ajout, l'accès, les doublons et la récupération des utilisateurs.
  */
 public class UtilisateurImplTest {
 
     private UtilisateurImpl utilisateurImpl;
 
+  /**
+   * Initialise une instance neuve de {@link UtilisateurImpl} avant chaque test.
+   */
     @Before
     public void setUp() {
         utilisateurImpl = new UtilisateurImpl();
     }
 
-    /**
-     * Vérifie qu'un utilisateur valide peut être ajouté.
-     */
+  /**
+   * Vérifie qu'un utilisateur valide peut être ajouté.
+   */
     @Test
     public void testAjouterUtilisateur() {
         Utilisateur utilisateur = new Utilisateur("Alice", "Développeuse");
@@ -47,13 +50,15 @@ public class UtilisateurImplTest {
         assertEquals(1, utilisateurImpl.getUtilisateurs().size());
     }
 
-    /**
-     * Vérifie qu'un utilisateur ne peut pas être ajouté deux fois (même nom, insensible à la casse).
-     */
+  /**
+   * Vérifie qu'un utilisateur ne peut pas être ajouté deux fois,
+   * même si la casse diffère.
+   */
     @Test
     public void testAjouterUtilisateurDoublon() {
         Utilisateur utilisateur1 = new Utilisateur("Alice", "Développeuse");
-        Utilisateur utilisateur2 = new Utilisateur("alice", "Chef de projet"); // Même nom, casse différente
+        Utilisateur utilisateur2 = new Utilisateur("alice", "Chef de projet");
+        // Même nom, casse différente
         
         boolean premierAjout = utilisateurImpl.ajouterUtilisateur(utilisateur1);
         boolean secondAjout = utilisateurImpl.ajouterUtilisateur(utilisateur2);
@@ -63,9 +68,9 @@ public class UtilisateurImplTest {
         assertEquals(1, utilisateurImpl.getUtilisateurs().size());
     }
 
-    /**
-     * Vérifie que getUtilisateur retourne le bon utilisateur.
-     */
+  /**
+   * Vérifie que @code getUtilisateur retourne l’utilisateur correspondant.
+   */
     @Test
     public void testGetUtilisateur() {
         Utilisateur utilisateur = new Utilisateur("Bob", "Testeur");
@@ -79,7 +84,7 @@ public class UtilisateurImplTest {
     }
 
     /**
-     * Vérifie que getUtilisateur est insensible à la casse.
+     * Vérifie que code getUtilisateur est insensible à la casse.
      */
     @Test
     public void testGetUtilisateurInsensibleCasse() {
@@ -93,7 +98,7 @@ public class UtilisateurImplTest {
     }
 
     /**
-     * Vérifie que getUtilisateur retourne null si l'utilisateur n'existe pas.
+     * Vérifie que getUtilisateur retourne code null si l'utilisateur n'existe pas.
      */
     @Test
     public void testGetUtilisateurInexistant() {

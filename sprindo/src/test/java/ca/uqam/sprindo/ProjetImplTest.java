@@ -26,6 +26,9 @@ public class ProjetImplTest {
    private SprindoControllerImpl controller;
    private List<Projet> projetsAffiches;
 
+   /**
+    * Vue factice permettant de capturer les projets affichés par le contrôleur.
+    */
    private class VueMock implements SprindoVue {
       @Override
       public void afficherMenu() {
@@ -86,6 +89,10 @@ public class ProjetImplTest {
       }
    }
 
+   /**
+    * Initialise les instances nécessaires aux tests : ProjetImpl, SprintImpl,
+    * TacheImpl, UtilisateurImpl et un contrôleur utilisant une vue fictive.
+    */
    @Before
    public void setUp() {
       projetImpl = new ProjetImpl();
@@ -99,6 +106,9 @@ public class ProjetImplTest {
 
    // Tests ProjetImpl
 
+   /**
+    * Vérifie qu'un projet valide peut être ajouté correctement.
+    */
    @Test
    public void testAjouterProjetValide() {
       Projet projet = new Projet("1", "Projet A", "Desc A");
@@ -108,6 +118,9 @@ public class ProjetImplTest {
       assertTrue(projets.contains(projet));
    }
 
+   /**
+    * Vérifie que l'ajout d'un projet null génère une exception.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetNullDoitLeverException() {
       projetImpl.ajouterProjet(null);
@@ -118,23 +131,35 @@ public class ProjetImplTest {
       projetImpl.ajouterProjet(new Projet(null, "Nom", "Desc"));
    }
 
+   /**
+    * Vérifie que l'ajout d'un projet avec un ID null génère une exception.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetIdVideDoitLeverException() {
       projetImpl.ajouterProjet(new Projet("  ", "Nom", "Desc"));
    }
 
+   /**
+    * Vérifie que l'ajout d'un projet avec un ID vide génère une exception.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetDoublonExactDoitLeverException() {
       projetImpl.ajouterProjet(new Projet("A", "Nom1", "Desc1"));
       projetImpl.ajouterProjet(new Projet("A", "Nom2", "Desc2"));
    }
 
+   /**
+    * Vérifie qu'un doublon exact d'ID provoque une exception.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterProjetDoublonInsensibleCasseDoitLeverException() {
       projetImpl.ajouterProjet(new Projet("ABC", "Nom1", "Desc1"));
       projetImpl.ajouterProjet(new Projet("abc", "Nom2", "Desc2"));
    }
 
+   /**
+    * Vérifie la récupération correcte d'un projet existant.
+    */
    @Test
    public void testGetProjet() {
       Projet p = new Projet("P1", "Nom", "Desc");
@@ -146,6 +171,9 @@ public class ProjetImplTest {
       assertNull(projetImpl.getProjet(""));
    }
 
+   /**
+    * Vérifie que la liste de projets retournée est une copie indépendante.
+    */
    @Test
    public void testGetProjetsCopieIndependante() {
       Projet p1 = new Projet("1", "Nom1", "Desc1");
@@ -156,6 +184,9 @@ public class ProjetImplTest {
       assertTrue(projetImpl.getProjets().contains(p1));
    }
 
+   /**
+    * Vérifie que la récupération de projets fonctionne sur un ProjetImpl vide.
+    */
    @Test
    public void testGetProjetsVide() {
       List<Projet> projets = projetImpl.getProjets();
@@ -163,6 +194,9 @@ public class ProjetImplTest {
       assertTrue(projets.isEmpty());
    }
 
+   /**
+    * Vérifie que plusieurs projets peuvent être ajoutés correctement.
+    */
    @Test
    public void testAjouterMultiplesProjets() {
       for (int i = 1; i <= 5; i++) {
@@ -174,6 +208,9 @@ public class ProjetImplTest {
 
    // Tests SprindoControllerImpl
 
+   /**
+    * Vérifie que le contrôleur ajoute un projet et déclenche l'affichage via la vue.
+    */
    @Test
    public void testControllerAjouterProjetEtAffichage() {
       controller.ajouterProjet("P1", "Nom Projet", "Description");
@@ -182,16 +219,25 @@ public class ProjetImplTest {
       assertEquals("P1", projetsAffiches.get(0).getId());
    }
 
+   /**
+    * Vérifie qu'une exception est levée lorsque l'ID d'un projet est null.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testControllerAjouterProjetAvecIdNull() {
       controller.ajouterProjet(null, "Nom", "Desc");
    }
 
+   /**
+    * Vérifie qu'une exception est levée lorsque l'ID d'un projet est vide.
+    */
    @Test(expected = IllegalArgumentException.class)
    public void testControllerAjouterProjetAvecIdVide() {
       controller.ajouterProjet("  ", "Nom", "Desc");
    }
 
+   /**
+    * Vérifie que le contrôleur affiche correctement un projet existant.
+    */
    @Test
    public void testControllerAfficherProjetExistant() {
       Projet p = new Projet("P2", "Nom", "Desc");
@@ -201,6 +247,9 @@ public class ProjetImplTest {
       assertEquals("P2", projetsAffiches.get(0).getId());
    }
 
+   /**
+    * Vérifie que l'affichage d'un projet inexistant transmet null à la vue.
+    */
    @Test
    public void testControllerAfficherProjetInexistant() {
       controller.afficherProjet("Inconnu");
@@ -208,6 +257,9 @@ public class ProjetImplTest {
       assertNull(projetsAffiches.get(0));
    }
 
+   /**
+    * Vérifie que le contrôleur affiche correctement plusieurs projets.
+    */
    @Test
    public void testControllerAfficherProjetsMultiples() {
       for (int i = 1; i <= 3; i++) {
