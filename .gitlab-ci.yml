@@ -229,6 +229,7 @@ pages:
   dependencies:
     - documentation
   script:
+    - mvn javadoc:javadoc
     - mkdir -p public
     - cp -R target/site/apidocs/* public/
   artifacts:
