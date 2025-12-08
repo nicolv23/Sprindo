@@ -230,12 +230,12 @@ pages:
     - documentation
   script:
     - mvn clean javadoc:javadoc
-    - mkdir -p public
-    - if [ -d target/site/apidocs ]; then cp -R target/site/apidocs/* public/; fi
-    - ls -R public
+    - mkdir -p sprindo/public
+    - if [ -d target/site/apidocs ]; then cp -R target/site/apidocs/* sprindo/public/; fi
+    - ls -R sprindo/public
   artifacts:
     paths:
-      - public
+      - sprindo/public
   only:
     - main
 
