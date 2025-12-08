@@ -235,7 +235,7 @@ pages:
     - ls -R public
   artifacts:
     paths:
-      - public
+      - sprindo/public
   only:
     - main
 
