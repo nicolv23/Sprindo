@@ -29,7 +29,8 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
 - **Récits utilisateurs rédigés et documentés :**
     - Création du fichier `README-CI.md` pour documenter le pipeline CI/CD et les plugins Maven.
     - Ajout du récit utilisateur pour la configuration du plugin **JaCoCo** avec seuils de couverture à 90 %.
-    - Rédaction du récit utilisateur pour l’attribution du rôle **Developer** à l’enseignant et au correcteur sur GitLab.
+    - Rédaction du récit utilisateur pour l’attribution du rôle **Developer** à 
+    - l’enseignant et au correcteur sur GitLab.
     - Rédaction du récit utilisateur pour la création du fichier `Contributions-Sprint3.md`.
     - Rédaction du récit utilisateur pour protéger la branche `main` afin de respecter les pratiques CI/CD.
     - Rédaction du récit utilisateur pour ajouter toutes les jobs de compilation du projet.
@@ -37,18 +38,18 @@ chaque étudiant a une contribution supérieure ou égale à la moyenne.
     - Rédaction du récit utilisateur pour exécuter en parallèle les jobs CheckStyle, PMD et SpotBugs.
     - Rédaction du récit utilisateur pour corriger toutes les anomalies majeures détectées par SpotBugs.
     - Rédaction du récit utilisateur pour configurer le plugin **PiTest** pour les tests de mutation.
-    - Rédaction du récit utilisateur pour générer le rapport des tests de mutation et améliorer le score à au moins 80 %.
-    - Rédaction du récit utilisateur pour faire le rapport final du Sprint 3.
+    - Rédaction du récit utilisateur pour générer le rapport des tests de mutation 
+    - et améliorer le score à au moins 80 %.
 
 - **Fonctionnalités et tâches réalisées :**
     - Configuration et correction du fichier `.gitlab-ci.yml` (jobs `pages`, règles d’exécution, artefacts).
     - Mise en place et documentation des jobs d’analyse statique (Checkstyle, PMD, SpotBugs).
     - Ajout et configuration des tests de mutation avec **PiTest**.
     - Amélioration du score des tests de mutation à 80%.
-    - Rédaction détaillée de la documentation CI/CD (Sprint 3) avec explication des étapes, artefacts et bonnes pratiques.
+    - Rédaction détaillée de la documentation CI/CD (Sprint 3) avec
+    - explication des étapes, artefacts et bonnes pratiques.
     - Définition des règles de validation et qualité (seuils JaCoCo, robustesse PiTest, revue de code).
     - Participation active aux revues de code et validation des demandes de fusion (Merge Requests).
-    - Rédaction du rapport final du Sprint 3 incluant la synthèse des contributions et des résultats obtenus.
 
 ---
 
@@ -104,6 +105,9 @@ sur GitLab Pages.
     - Création de la User Story pour la création du fichier tests.md décrivant la stratégie et résultats des tests.
     - Rédaction du récit utilisateur pour la configuration complète du fichier pom.xml incluant tous les plugins nécessaires.
     - Rédaction du récit utilisateur pour la réalisation du DoR et DoD de chaque récit utilisateur du Sprint 3.
+    - Rédaction du récit utilisateur pour faire le rapport final du Sprint 3.
+
+
 - **Fonctionnalités et tâches réalisées :**
     - Configuration complète du plugin maven-pmd-plugin dans pom.xml avec règles de base et génération de rapports dans target/pmd-reports/.
     - Configuration détaillée du plugin spotbugs-maven-plugin avec seuil Medium, effort Default et génération de rapports HTML/XML.
@@ -117,7 +121,7 @@ sur GitLab Pages.
     - Validation et tests des configurations de plugins Maven pour garantir leur bon fonctionnement dans le pipeline CI/CD.
     - Participation active aux revues de code et validation des configurations techniques des autres membres de l'équipe.
     - Documentation technique détaillée des configurations Maven dans README-CI.md et tests.md.
-
+    - Rédaction du rapport final du Sprint 3 incluant la synthèse des contributions et des résultats obtenus.
 
 ---
 
