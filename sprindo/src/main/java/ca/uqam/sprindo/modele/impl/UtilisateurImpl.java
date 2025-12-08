@@ -5,9 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Implémentation de la gestion des utilisateurs dans le système. Cette classe gère l'ajout, la
- * récupération et la liste des utilisateurs avec vérification des doublons basée sur le nom
- * (insensible à la casse).
+ * Implémentation de la gestion des utilisateurs dans le système.
+ * Cette classe gère l'ajout, la récupération et
+ * la liste des utilisateurs avec vérification
+ * des doublons basée sur le nom (insensible à la casse).
  */
 public class UtilisateurImpl {
 
@@ -15,14 +16,14 @@ public class UtilisateurImpl {
   private List<Utilisateur> utilisateurs = new ArrayList<>();
 
   /**
-   * Ajoute un nouvel utilisateur au système s'il n'existe pas déjà. La vérification d'existence est
-   * insensible à la casse.
+   * Ajoute un nouvel utilisateur au système s'il n'existe pas déjà.
+   * La vérification d'existence est insensible à la casse.
    *
    * @param u utilisateur à ajouter
-   * @return true si l'utilisateur a été ajouté, false si un utilisateur avec le même nom existe
-   *     déjà
+   * @return true si l'utilisateur a été ajouté,
+   * false si un utilisateur avec le même nom existe déjà
    */
-  public boolean ajouterUtilisateur(Utilisateur u) {
+  public boolean ajouterUtilisateur(final Utilisateur u) {
     for (Utilisateur existant : utilisateurs) {
       if (existant.getNom().equalsIgnoreCase(u.getNom())) {
         return false; // utilisateur déjà présent
@@ -33,12 +34,14 @@ public class UtilisateurImpl {
   }
 
   /**
-   * Récupère un utilisateur par son nom. La recherche est insensible à la casse.
+   * Récupère un utilisateur par son nom.
+   * La recherche est insensible à la casse.
    *
    * @param nom nom de l'utilisateur à rechercher
-   * @return l'utilisateur trouvé, ou null si aucun utilisateur avec ce nom n'existe
+   * @return l'utilisateur trouvé, ou null
+   * si aucun utilisateur avec ce nom n'existe
    */
-  public Utilisateur getUtilisateur(String nom) {
+  public Utilisateur getUtilisateur(final String nom) {
     for (Utilisateur u : utilisateurs) {
       if (u.getNom().equalsIgnoreCase(nom)) {
         return u;

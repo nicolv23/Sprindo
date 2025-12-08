@@ -1,12 +1,13 @@
 package ca.uqam.sprindo.modele;
 
 /**
- * Représente un projet dans l'application de gestion agile Sprindo. Cette classe modélise les
- * informations essentielles d’un projet, telles que son identifiant unique, son nom et sa
- * description.
+ * Représente un projet dans l'application de gestion agile Sprindo.
+ * Cette classe modélise les informations essentielles d’un projet,
+ * telles que son identifiant unique, son nom et sa description.
  *
- * <p>Elle sert de structure de base pour manipuler les projets dans les différentes fonctionnalités
- * de l’application (ajout, affichage, etc.).
+ * Elle sert de structure de base pour manipuler les projets
+ * dans les différentes fonctionnalités de l’application
+ * comme (ajout, affichage, etc.).
  */
 public class Projet {
   /** Identifiant unique du projet. */
@@ -19,22 +20,24 @@ public class Projet {
   private String description;
 
   /**
-   * Constructeur par défaut. Permet de créer un projet sans initialiser ses attributs
-   * immédiatement.
+   * Constructeur par défaut.
+   * Crée un projet sans initialiser ses attributs.
    */
-  public Projet() {}
+  public Projet() { }
 
   /**
-   * Constructeur complet. Initialise un projet avec un identifiant, un nom et une description.
+   * Constructeur complet. Initialise un projet avec un identifiant
+   * un nom et une description.
    *
-   * @param id identifiant unique du projet
-   * @param nom nom du projet
-   * @param description description du projet
+   * @param idProjet identifiant unique du projet
+   * @param nomProjet nom du projet
+   * @param descriptionProjet description du projet
    */
-  public Projet(String id, String nom, String description) {
-    this.id = id;
-    this.nom = nom;
-    this.description = description;
+  public Projet(final String idProjet, final String nomProjet,
+                final String descriptionProjet) {
+    this.id = idProjet;
+    this.nom = nomProjet;
+    this.description = descriptionProjet;
   }
 
   /**
@@ -49,10 +52,10 @@ public class Projet {
   /**
    * Définit l’identifiant unique du projet.
    *
-   * @param id nouvel identifiant du projet
+   * @param nouvelId nouvel identifiant du projet
    */
-  public void setId(String id) {
-    this.id = id;
+  public void setId(final String nouvelId) {
+    this.id = nouvelId;
   }
 
   /**
@@ -67,10 +70,10 @@ public class Projet {
   /**
    * Définit le nom du projet.
    *
-   * @param nom nouveau nom du projet
+   * @param nouveauNom nouveau nom du projet
    */
-  public void setNom(String nom) {
-    this.nom = nom;
+  public void setNom(final String nouveauNom) {
+    this.nom = nouveauNom;
   }
 
   /**
@@ -85,10 +88,10 @@ public class Projet {
   /**
    * Définit la description du projet.
    *
-   * @param description nouvelle description du projet
+   * @param nouvelleDescription nouvelle description du projet
    */
-  public void setDescription(String description) {
-    this.description = description;
+  public void setDescription(final String nouvelleDescription) {
+    this.description = nouvelleDescription;
   }
 
 }

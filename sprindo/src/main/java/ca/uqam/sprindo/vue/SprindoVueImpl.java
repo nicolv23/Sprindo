@@ -9,12 +9,16 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Implémentation de l'interface SprindoVue.
- * Gère l'affichage des informations et des menus à l'utilisateur.
+ * Implémentation console de l’interface {@link SprindoVue}.
+ * Cette classe gère l’affichage des projets, sprints, tâches, utilisateurs
+ * et statistiques du système Sprindo.
  */
 public class SprindoVueImpl implements SprindoVue {
 
   // ====== MENU ======
+  /**
+   * Affiche le menu principal de l’application.
+   */
   @Override
   public void afficherMenu() {
     System.out.println("===== SPRINDO - GESTION DE PROJETS AGILES =====");
@@ -34,8 +38,14 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== PROJETS ======
+  /**
+   * Affiche les informations détaillées d’un projet.
+   *
+   * @param projet projet à afficher,
+   *               ou {@code null} si aucun projet ne correspond
+   */
   @Override
-  public void afficherProjet(Projet projet) {
+  public void afficherProjet(final Projet projet) {
     if (projet == null) {
       System.out.println("Aucun projet à afficher.");
       return;
@@ -47,8 +57,13 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("----------------");
   }
 
+  /**
+   * Affiche la liste complète des projets.
+   *
+   * @param projets liste des projets, peut être vide ou {@code null}
+   */
   @Override
-  public void afficherProjets(List<Projet> projets) {
+  public void afficherProjets(final List<Projet> projets) {
     System.out.println("=== Liste des projets ===");
     if (projets == null || projets.isEmpty()) {
       System.out.println("Aucun projet trouvé.");
@@ -61,11 +76,22 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("=========================");
   }
 
+  /**
+   * Affiche les statistiques d’un projet donné : nombre de sprints,
+   * nombre total de tâches et répartition par statut.
+   *
+   * @param projet     projet concerné
+   * @param nbSprints  nombre total de sprints du projet
+   * @param totalTaches nombre total de tâches du projet
+   * @param parStatut  répartition des tâches par statut
+   */
   @Override
-  public void afficherStatistiques(
-      Projet projet, int nbSprints, int totalTaches, Map<String, Integer> parStatut) {
+  public void afficherStatistiques(final Projet projet, final int nbSprints,
+                                   final int totalTaches,
+                                   final Map<String, Integer> parStatut) {
     System.out.println("=== Statistiques Projet ===");
-    System.out.println("Projet        : " + projet.getNom() + " (id=" + projet.getId() + ")");
+    System.out.println("Projet        : " + projet.getNom()
+        + " (id=" + projet.getId() + ")");
     System.out.println("Sprints       : " + nbSprints);
     System.out.println("Tâches (total): " + totalTaches);
     if (parStatut.isEmpty()) {
@@ -87,7 +113,7 @@ public class SprindoVueImpl implements SprindoVue {
    * @param sprint le sprint à afficher. Si null, un message est affiché
    */
   @Override
-  public void afficherSprint(Sprint sprint) {
+  public void afficherSprint(final Sprint sprint) {
     if (sprint == null) {
       System.out.println("Aucun sprint à afficher.");
       return;
@@ -104,10 +130,11 @@ public class SprindoVueImpl implements SprindoVue {
   /**
    * Affiche une liste de sprints dans la console.
    *
-   * @param sprints la liste des sprints à afficher. Si vide ou null, un message est affiché
+   * @param sprints la liste des sprints à afficher.
+   *                Si vide ou null, un message est affiché
    */
   @Override
-  public void afficherSprints(List<Sprint> sprints) {
+  public void afficherSprints(final List<Sprint> sprints) {
     System.out.println("=== Liste des sprints ===");
     if (sprints == null || sprints.isEmpty()) {
       System.out.println("Aucun sprint trouvé.");
@@ -123,15 +150,17 @@ public class SprindoVueImpl implements SprindoVue {
   // ====== TÂCHES ======
 
   /**
-   * Affiche dans la console les informations détaillées d'une tâche donnée. Chaque tâche est
-   * affichée sous forme structurée avec ses attributs : identifiant, titre, description, statut et
-   * utilisateur assigné. Si la tâche fournie est null, un message spécifique est affiché ("Aucune
-   * tâche à afficher.") et aucun détail supplémentaire n'est produit.
+   * Affiche dans la console les informations détaillées d'une tâche donnée.
+   * Chaque tâche est affichée sous forme structurée avec ses attributs
+   * Comme identifiant, titre, description, statut et utilisateur assigné.
+   * Si la tâche fournie est null, un message spécifique est affiché
+   * ("Aucune tâche à afficher.")
+   * et aucun détail supplémentaire n'est produit.
    *
    * @param tache la tâche à afficher (peut être {@code null})
    */
   @Override
-  public void afficherTache(Tache tache) {
+  public void afficherTache(final Tache tache) {
     if (tache == null) {
       System.out.println("Aucune tâche à afficher.");
       return;
@@ -146,14 +175,16 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   /**
-   * Affiche dans la console la liste complète des tâches. La méthode affiche un en-tête suivi de
-   * l'ensemble des tâches, chacune étant affichée via la méthode #afficherTache(Tache). Si la liste
-   * est null ou vide, un message indiquant "Aucune tâche trouvée." est affiché à la place.
+   * Affiche dans la console la liste complète des tâches.
+   * La méthode affiche un en-tête suivi de l'ensemble des tâches,
+   * chacune étant affichée via la méthode #afficherTache(Tache).
+   * Si la liste est null ou vide, un message indiquant
+   * "Aucune tâche trouvée." est affiché à la place.
    *
    * @param taches liste de tâches à afficher
    */
   @Override
-  public void afficherTaches(List<Tache> taches) {
+  public void afficherTaches(final List<Tache> taches) {
     System.out.println("=== Liste des tâches ===");
     if (taches == null || taches.isEmpty()) {
       System.out.println("Aucune tâche trouvée.");
@@ -167,8 +198,13 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== UTILISATEURS ======
+  /**
+   * Affiche les informations d’un utilisateur.
+   *
+   * @param utilisateur utilisateur à afficher, ou code null
+   */
   @Override
-  public void afficherUtilisateur(Utilisateur utilisateur) {
+  public void afficherUtilisateur(final Utilisateur utilisateur) {
     if (utilisateur == null) {
       System.out.println("Aucun utilisateur à afficher.");
       return;
@@ -180,9 +216,19 @@ public class SprindoVueImpl implements SprindoVue {
   }
 
   // ====== STATISTIQUES SPRINT 2 ======
+  /**
+   * Affiche les statistiques globales de l’application Sprindo.
+   *
+   * @param totalProjets      nombre de projets existants
+   * @param totalSprints      nombre total de sprints
+   * @param totalTaches       nombre total de tâches
+   * @param totalUtilisateurs nombre total d’utilisateurs enregistrés
+   */
   @Override
-  public void afficherStatistiquesGlobales(
-      int totalProjets, int totalSprints, int totalTaches, int totalUtilisateurs) {
+  public void afficherStatistiquesGlobales(final int totalProjets,
+                                           final int totalSprints,
+                                           final int totalTaches,
+                                           final int totalUtilisateurs) {
     System.out.println("=== Statistiques globales (Sprindo) ===");
     System.out.println("Nombre de projets     : " + totalProjets);
     System.out.println("Nombre total de sprints: " + totalSprints);
@@ -191,11 +237,24 @@ public class SprindoVueImpl implements SprindoVue {
     System.out.println("=======================================");
   }
 
+  /**
+   * Affiche les statistiques détaillées d’un sprint
+   * Comme objectif, nombre de tâches,
+   * nombre de développeurs actifs et répartition par statut.
+   *
+   * @param sprint         sprint concerné
+   * @param nbTaches       nombre total de tâches du sprint
+   * @param nbDeveloppeurs nombre d’utilisateurs impliqués
+   * @param parStatut      répartition des tâches par statut
+   */
   @Override
-  public void afficherStatistiquesSprint(
-      Sprint sprint, int nbTaches, int nbDeveloppeurs, Map<String, Integer> parStatut) {
+  public void afficherStatistiquesSprint(final Sprint sprint,
+                                         final int nbTaches,
+                                         final int nbDeveloppeurs,
+                                         final Map<String, Integer> parStatut) {
     System.out.println("=== Statistiques du sprint ===");
-    System.out.println("Sprint #" + sprint.getNumero() + " (" + sprint.getId() + ")");
+    System.out.println("Sprint #" + sprint.getNumero()
+        + " (" + sprint.getId() + ")");
     System.out.println("Objectif        : " + sprint.getObjectif());
     System.out.println("Tâches totales  : " + nbTaches);
     System.out.println("Développeurs actifs : " + nbDeveloppeurs);
