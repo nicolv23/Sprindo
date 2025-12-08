@@ -241,8 +241,6 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.6.2</version>
                 <configuration>
-                    <!-- Répertoire de sortie -->
-                    <destDir>apidocs</destDir>
                     <!-- Ne pas échouer sur warnings -->
                     <failOnWarnings>false</failOnWarnings>
                     <!-- Désactive les vérifications trop strictes de doclint -->
