@@ -3,55 +3,33 @@ package ca.uqam.sprindo.modele;
 import java.time.LocalDate;
 
 /**
- * Représente un sprint dans le cadre de la gestion de projet Agile.
- * Un sprint possède un identifiant, un numéro, un objectif,
- * ainsi qu'une date de début et de fin.
+ * Représente un sprint dans le cadre de la gestion de projet Agile. Un sprint possède un
+ * identifiant, un numéro, un objectif, ainsi qu'une date de début et de fin.
  */
 public class Sprint {
 
-  /**
-   * Identifiant unique du sprint.
-   */
+  // Attributs
   private String id;
-
-  /**
-   * Numéro du sprint dans le projet.
-   */
   private int numero;
-
-  /**
-   * Objectif principal défini pour ce sprint.
-   */
   private String objectif;
-
-  /**
-   * Date de début du sprint.
-   */
   private LocalDate dateDebut;
-
-  /**
-   * Date de fin du sprint.
-   */
   private LocalDate dateFin;
 
   /**
    * Constructeur complet pour créer un sprint avec tous les attributs.
    *
-   * @param idSprint Identifiant unique du sprint.
-   * @param numeroSprint Numéro du sprint (ordre dans le projet).
-   * @param objectifSprint Objectif principal du sprint.
-   * @param dateDebutSprint Date de début du sprint.
-   * @param dateFinSprint Date de fin du sprint.
+   * @param id Identifiant unique du sprint.
+   * @param numero Numéro du sprint (ordre dans le projet).
+   * @param objectif Objectif principal du sprint.
+   * @param dateDebut Date de début du sprint.
+   * @param dateFin Date de fin du sprint.
    */
-  public Sprint(final String idSprint, final int numeroSprint,
-                final String objectifSprint,
-                final LocalDate dateDebutSprint,
-                final LocalDate dateFinSprint) {
-    this.id = idSprint;
-    this.numero = numeroSprint;
-    this.objectif = objectifSprint;
-    this.dateDebut = dateDebutSprint;
-    this.dateFin = dateFinSprint;
+  public Sprint(String id, int numero, String objectif, LocalDate dateDebut, LocalDate dateFin) {
+    this.id = id;
+    this.numero = numero;
+    this.objectif = objectif;
+    this.dateDebut = dateDebut;
+    this.dateFin = dateFin;
   }
 
   /**
@@ -102,46 +80,46 @@ public class Sprint {
   /**
    * Définit l'identifiant du sprint.
    *
-   * @param idSprint Nouvel identifiant du sprint.
+   * @param id Nouvel identifiant du sprint.
    */
-  public void setId(final String idSprint) {
-    this.id = idSprint;
+  public void setId(String id) {
+    this.id = id;
   }
 
   /**
    * Définit le numéro du sprint.
    *
-   * @param numeroSprint Nouveau numéro du sprint.
+   * @param numero Nouveau numéro du sprint.
    */
-  public void setNumero(final int numeroSprint) {
-    this.numero = numeroSprint;
+  public void setNumero(int numero) {
+    this.numero = numero;
   }
 
   /**
    * Définit l'objectif du sprint.
    *
-   * @param objectifSprint Nouvel objectif du sprint.
+   * @param objectif Nouvel objectif du sprint.
    */
-  public void setObjectif(final String objectifSprint) {
-    this.objectif = objectifSprint;
+  public void setObjectif(String objectif) {
+    this.objectif = objectif;
   }
 
   /**
    * Définit la date de début du sprint.
    *
-   * @param dateDebutSprint Nouvelle date de début.
+   * @param dateDebut Nouvelle date de début.
    */
-  public void setDateDebut(final LocalDate dateDebutSprint) {
-    this.dateDebut = dateDebutSprint;
+  public void setDateDebut(LocalDate dateDebut) {
+    this.dateDebut = dateDebut;
   }
 
   /**
    * Définit la date de fin du sprint.
    *
-   * @param dateFinSprint Nouvelle date de fin.
+   * @param dateFin Nouvelle date de fin.
    */
-  public void setDateFin(final LocalDate dateFinSprint) {
-    this.dateFin = dateFinSprint;
+  public void setDateFin(LocalDate dateFin) {
+    this.dateFin = dateFin;
   }
 
 }

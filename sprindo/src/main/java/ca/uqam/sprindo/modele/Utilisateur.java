@@ -1,8 +1,7 @@
 package ca.uqam.sprindo.modele;
 
 /**
- * Représente un utilisateur dans le système de gestion.
- * Un utilisateur possède un nom unique et un
+ * Représente un utilisateur dans le système de gestion. Un utilisateur possède un nom unique et un
  * rôle définissant ses permissions.
  */
 public class Utilisateur {
@@ -10,20 +9,18 @@ public class Utilisateur {
   /** Nom unique de l'utilisateur. */
   private String nom;
 
-  /** Rôle de l'utilisateur dans le système
-   * (ex: "Développeur", "Chef de projet"). */
+  /** Rôle de l'utilisateur dans le système (ex: "Développeur", "Chef de projet"). */
   private String role;
 
   /**
    * Construit un nouvel utilisateur avec tous ses attributs.
    *
-   * @param nomUtilisateur nom unique de l'utilisateur
-   * @param roleUtilisateur rôle de l'utilisateur dans le système
+   * @param nom nom unique de l'utilisateur
+   * @param role rôle de l'utilisateur dans le système
    */
-  public Utilisateur(final String nomUtilisateur,
-                     final String roleUtilisateur) {
-    this.nom = nomUtilisateur;
-    this.role = roleUtilisateur;
+  public Utilisateur(String nom, String role) {
+    this.nom = nom;
+    this.role = role;
   }
 
   /**
@@ -38,10 +35,10 @@ public class Utilisateur {
   /**
    * Modifie le nom de l'utilisateur.
    *
-   * @param nomUtilisateur nouveau nom
+   * @param nom nouveau nom
    */
-  public void setNom(final String nomUtilisateur) {
-    this.nom = nomUtilisateur;
+  public void setNom(String nom) {
+    this.nom = nom;
   }
 
   /**
@@ -56,9 +53,9 @@ public class Utilisateur {
   /**
    * Modifie le rôle de l'utilisateur.
    *
-   * @param roleUtilisateur nouveau rôle
+   * @param role nouveau rôle
    */
-  public void setRole(final String roleUtilisateur) {
-    this.role = roleUtilisateur;
+  public void setRole(String role) {
+    this.role = role;
   }
 }

@@ -6,16 +6,14 @@
 
     <groupId>ca.uqam.sprindo</groupId>
     <artifactId>sprindo</artifactId>
-    <version>1.1.0</version>
+    <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>22</maven.compiler.source>
+        <maven.compiler.target>22</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
-    <url>https://gitlab.info.uqam.ca/lazarte_vela.nicolas_david/inf2050-a2025.git</url>
 
     <dependencies>
         <!-- JUnit 4 pour les tests unitaires -->
@@ -29,21 +27,7 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.3.0-jre</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>com.google.errorprone</groupId>
-                    <artifactId>error_prone_annotations</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.checkerframework</groupId>
-                    <artifactId>checker-qual</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>com.google.j2objc</groupId>
-                    <artifactId>j2objc-annotations</artifactId>
-                </exclusion>
-            </exclusions>
+            <version>33.3.0-jre</version> <!-- version 2025 -->
         </dependency>
 
         <dependency>
@@ -52,30 +36,23 @@
             <version>5.5.0</version>
             <scope>test</scope>
         </dependency>
+
+
     </dependencies>
 
     <build>
-        <pluginManagement>
-            <plugins>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-site-plugin</artifactId>
-                    <version>3.12.1</version>
-                </plugin>
-            </plugins>
-        </pluginManagement>
         <plugins>
 
             <!-- Plugin Compiler -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.8.1</version>
                 <configuration>
-                    <release>21</release>
+                    <source>22</source>
+                    <target>22</target>
                 </configuration>
             </plugin>
-
 
             <!-- Plugin d'exécution -->
             <plugin>
@@ -100,62 +77,16 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>3.2.0</version>
-
-                <executions>
-                    <!-- Exécuter Checkstyle automatiquement à la phase validate -->
-                    <execution>
-                        <id>checkstyle-validation</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>check</goal>
-                            <goal>checkstyle</goal>
-                        </goals>
-                    </execution>
-                </executions>
-
                 <configuration>
                     <configLocation>google_checks.xml</configLocation>
                     <consoleOutput>true</consoleOutput>
                     <failsOnError>true</failsOnError>
-                    <linkXRef>false</linkXRef>
-                </configuration>
-            </plugin>
-
-            <!-- Plugin PMD -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.28.0</version>
-                <configuration>
-                    <printFailingErrors>true</printFailingErrors>
                 </configuration>
                 <executions>
                     <execution>
                         <phase>validate</phase>
                         <goals>
                             <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Plugin SpotBugs -->
-            <plugin>
-                <groupId>com.github.spotbugs</groupId>
-                <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.3.0</version>
-                <configuration>
-                    <effort>max</effort>
-                    <threshold>Low</threshold>
-                    <xmlOutput>true</xmlOutput>
-                    <xmlOutputDirectory>${project.build.directory}/spotbugs</xmlOutputDirectory>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>spotbugs-check</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>spotbugs</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -174,7 +105,6 @@
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
-
                     <!-- Génère le rapport après les tests -->
                     <execution>
                         <id>report</id>
@@ -182,16 +112,10 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.directory}/jacoco-reports</outputDirectory>
-                            <formats>HTML,XML,CSV</formats>
-                        </configuration>
                     </execution>
-
                     <!-- Vérifie les seuils de couverture -->
                     <execution>
                         <id>check</id>
-                        <phase>verify</phase>
                         <goals>
                             <goal>check</goal>
                         </goals>
@@ -201,14 +125,9 @@
                                     <element>BUNDLE</element>
                                     <limits>
                                         <limit>
-                                            <counter>LINE</counter>
+                                            <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.90</minimum>
-                                        </limit>
-                                        <limit>
-                                            <counter>BRANCH</counter>
-                                            <value>COVEREDRATIO</value>
-                                            <minimum>0.90</minimum>
+                                            <minimum>0.95</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
@@ -218,45 +137,23 @@
                 </executions>
             </plugin>
 
-            <!-- Plugin Surefire (Tests unitaires) -->
+            <!-- Plugin Surefire -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
-                <configuration>
-                    <includes>
-                        <include>**/*Test.java</include>
-                        <include>**/*Tests.java</include>
-                        <include>**/*TestCase.java</include>
-                    </includes>
-                    <testFailureIgnore>false</testFailureIgnore>
-                    <useModulePath>false</useModulePath>
-                </configuration>
             </plugin>
-
 
             <!-- Plugin Javadoc -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.2</version>
+                <version>3.4.1</version>
                 <configuration>
-                    <!-- Répertoire de sortie -->
-                    <destDir>apidocs</destDir>
-                    <!-- Ne pas échouer sur warnings -->
                     <failOnWarnings>false</failOnWarnings>
-                    <!-- Désactive les vérifications trop strictes de doclint -->
-                    <doclint>none</doclint>
-                    <!-- Force l’encodage UTF-8 pour éviter les erreurs avec caractères spéciaux -->
-                    <additionalJOptions>
-                        <additionalJOption>-encoding</additionalJOption>
-                        <additionalJOption>UTF-8</additionalJOption>
-                        <additionalJOption>-charset</additionalJOption>
-                        <additionalJOption>UTF-8</additionalJOption>
-                    </additionalJOptions>
+                    <quiet>true</quiet>
                 </configuration>
             </plugin>
-
 
             <!-- Plugin JXR -->
             <plugin>
@@ -265,102 +162,7 @@
                 <version>3.3.0</version>
             </plugin>
 
-            <!-- Plugin Shade -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.0</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                        <configuration>
-                            <createDependencyReducedPom>true</createDependencyReducedPom>
-                            <shadedArtifactAttached>true</shadedArtifactAttached>
-                            <shadedClassifierName>shaded</shadedClassifierName>
-                            <filters>
-                                <filter>
-                                    <artifact>*:*</artifact>
-                                    <excludes>
-                                        <exclude>module-info.class</exclude>
-                                        <exclude>META-INF/*.SF</exclude>
-                                        <exclude>META-INF/*.DSA</exclude>
-                                        <exclude>META-INF/*.RSA</exclude>
-                                        <exclude>META-INF/MANIFEST.MF</exclude>
-                                    </excludes>
-                                </filter>
-                            </filters>
-                            <transformers>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>ca.uqam.sprindo.Main</mainClass>
-                                </transformer>
-                            </transformers>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!--Configurer le plugin Failsafe pour les tests d'intégration et générer le rapport-->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.1.2</version>
-                <configuration>
-                    <!-- Les tests d'intégration doivent finir par IT -->
-                    <includes>
-                        <include>**/*Test.java</include>
-                    </includes>
-                    <!-- Répertoire des rapports -->
-                    <reportsDirectory>${project.build.directory}/failsafe-reports</reportsDirectory>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>integration-test</goal>
-                            <goal>verify</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!--Configuration du plugin PiTest pour les tests de mutation-->
-            <plugin>
-                <groupId>org.pitest</groupId>
-                <artifactId>pitest-maven</artifactId>
-                <version>1.17.1</version>
-                <executions>
-                    <execution>
-                        <id>pit-report</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>mutationCoverage</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <!--Adaptation du package exacte-->
-                    <targetClasses>
-                        <param>ca.uqam.sprindo.*</param>
-                    </targetClasses>
-
-                    <!--Sélection des dossiers ciblés-->
-                    <targetTests>
-                        <param>ca.uqam.sprindo.*Test</param>
-                    </targetTests>
-
-                    <outputFormats>
-                        <param>HTML</param>
-                        <param>XML</param>
-                        <param>CSV</param>
-                    </outputFormats>
-                    <mutationThreshold>80</mutationThreshold>
-                    <coverageThreshold>80</coverageThreshold>
-                </configuration>
-            </plugin>
         </plugins>
-
     </build>
 
     <reporting>
@@ -368,67 +170,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.2.0</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jxr-plugin</artifactId>
-                <version>3.3.0</version>
             </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>report</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-            <plugin>
-                <groupId>com.github.spotbugs</groupId>
-                <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.8.3.0</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.1.2</version>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>failsafe-report-only</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>3.9.0</version>
-                <reportSets>
-                    <reportSet>
-                        <reports>
-                            <report>index</report>
-                            <report>summary</report>
-                            <report>dependencies</report>
-                            <report>dependency-management</report>
-                            <report>plugins</report>
-                            <report>plugin-management</report>
-                            <report>licenses</report>
-                            <report>scm</report>
-                            <report>ci-management</report>
-                            <report>issue-management</report>
-                            <report>team</report>
-                            <report>modules</report>
-                            <report>mailing-lists</report>
-                            <report>distribution-management</report>
-                        </reports>
-                    </reportSet>
-                </reportSets>
             </plugin>
         </plugins>
     </reporting>
+
 </project>

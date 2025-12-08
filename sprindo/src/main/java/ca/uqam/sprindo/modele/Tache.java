@@ -1,9 +1,8 @@
 package ca.uqam.sprindo.modele;
 
 /**
- * Représente une tâche dans le système de gestion.
- * Une tâche contient un identifiant unique, un titre,
- * une description, un statut et une personne à qui elle est assignée.
+ * Représente une tâche dans le système de gestion. Une tâche contient un identifiant unique, un
+ * titre, une description, un statut et une personne à qui elle est assignée.
  */
 public class Tache {
 
@@ -16,8 +15,7 @@ public class Tache {
   /** Description détaillée de la tâche. */
   private String description;
 
-  /** Statut actuel de la tâche (par exemple :
-   *  "À faire", "En cours", "Terminée"). */
+  /** Statut actuel de la tâche (par exemple : "À faire", "En cours", "Terminée"). */
   private String statut;
 
   /** Nom ou identifiant de la personne à qui la tâche est assignée. */
@@ -26,20 +24,18 @@ public class Tache {
   /**
    * Construit une nouvelle tâche avec tous ses attributs.
    *
-   * @param idTache identifiant unique de la tâche
-   * @param titreTache titre de la tâche
-   * @param descriptionTache description détaillée de la tâche
-   * @param statutTache statut actuel de la tâche
-   * @param assigneAUser personne à qui la tâche est assignée
+   * @param id identifiant unique de la tâche
+   * @param titre titre de la tâche
+   * @param description description détaillée de la tâche
+   * @param statut statut actuel de la tâche
+   * @param assigneA personne à qui la tâche est assignée
    */
-  public Tache(final String idTache, final String titreTache,
-               final String descriptionTache,
-               final String statutTache, final String assigneAUser) {
-    this.id = idTache;
-    this.titre = titreTache;
-    this.description = descriptionTache;
-    this.statut = statutTache;
-    this.assigneA = assigneAUser;
+  public Tache(String id, String titre, String description, String statut, String assigneA) {
+    this.id = id;
+    this.titre = titre;
+    this.description = description;
+    this.statut = statut;
+    this.assigneA = assigneA;
   }
 
   /**
@@ -90,45 +86,45 @@ public class Tache {
   /**
    * Modifie l'identifiant de la tâche.
    *
-   * @param idTache nouvel identifiant
+   * @param id nouvel identifiant
    */
-  public void setId(final String idTache) {
-    this.id = idTache;
+  public void setId(String id) {
+    this.id = id;
   }
 
   /**
    * Modifie le titre de la tâche.
    *
-   * @param titreTache nouveau titre
+   * @param titre nouveau titre
    */
-  public void setTitre(final String titreTache) {
-    this.titre = titreTache;
+  public void setTitre(String titre) {
+    this.titre = titre;
   }
 
   /**
    * Modifie la description de la tâche.
    *
-   * @param descriptionTache nouvelle description
+   * @param description nouvelle description
    */
-  public void setDescription(final String descriptionTache) {
-    this.description = descriptionTache;
+  public void setDescription(String description) {
+    this.description = description;
   }
 
   /**
    * Modifie le statut de la tâche.
    *
-   * @param statutTache nouveau statut
+   * @param statut nouveau statut
    */
-  public void setStatut(final String statutTache) {
-    this.statut = statutTache;
+  public void setStatut(String statut) {
+    this.statut = statut;
   }
 
   /**
    * Modifie la personne assignée à la tâche.
    *
-   * @param assigneAUser nouvel assigné
+   * @param assigneA nouvel assigné
    */
-  public void setAssigneA(final String assigneAUser) {
-    this.assigneA = assigneAUser;
+  public void setAssigneA(String assigneA) {
+    this.assigneA = assigneA;
   }
 }

@@ -12,18 +12,14 @@ import java.util.*;
 import static org.junit.Assert.*;
 
 /**
- * Tests unitaires pour la classe {@link SprintImpl}.
- * Vérifie l'ajout de sprints, la récupération et
- * la protection des structures internes.
+ * Tests unitaires pour la classe SprintImpl.
+ * Vérifie l'ajout, la récupération et la protection des sprints par projet.
  */
 public class SprintImplTest {
 
    private SprintImpl sprintImpl;
    private Map<String, List<Sprint>> sprintsParProjet;
 
-    /**
-    * Initialise une instance de SprintImpl avant chaque test.
-    */
    @Before
    public void setUp() {
       sprintsParProjet = new HashMap<>();
@@ -122,7 +118,7 @@ public class SprintImplTest {
    }
 
    /**
-    * Vérifie que la récupération des sprints d’un projet vide retourne une liste vide.
+    * Vérifie que getSprintsParProjet retourne une liste vide si aucun sprint n'est associé au projet.
     */
    @Test
    public void testGetSprintsParProjetVide() {

@@ -12,11 +12,6 @@ import java.util.*;
 
 import static org.junit.Assert.*;
 
-/**
- * Tests unitaires pour la classe TacheImpl.
- * Vérifie l'ajout, la suppression, la modification, la récupération et
- * l'affichage des tâches via le contrôleur.
- */
 public class TacheImplTest {
 
    private TacheImpl tacheImpl;
@@ -28,9 +23,6 @@ public class TacheImplTest {
    private List<Tache> tachesAffichees;
    private List<Tache> tachesAfficheesIndividuellement;
 
-   /**
-    * Vue mock pour capturer les appels du contrôleur vers l'affichage.
-    */
    private class VueMock implements SprindoVue {
       @Override
       public void afficherTache(Tache tache) {
@@ -82,10 +74,6 @@ public class TacheImplTest {
       }
    }
 
-   /**
-    * Prépare les instances nécessaires avant chaque test :
-    * modèle, contrôleur, vue mock et projet/sprint de base.
-    */
    @Before
    public void setUp() {
       projetImpl = new ProjetImpl();
@@ -104,53 +92,35 @@ public class TacheImplTest {
       sprintImpl.ajouterSprint("P1", sprint);
    }
 
-   /**
-    * Crée une tâche utilitaire pour simplifier les tests.
-    */
    private Tache creerTache(String id, String titre) {
       return new Tache(id, titre, "Description", "À faire", null);
    }
 
    // Tests TacheImpl
 
-   /**
-    * Vérifie que l'ajout d'une tâche null provoque une exception.
-    */
    @Test(expected = NullPointerException.class)
    public void testAjouterTache_NullTache() {
       tacheImpl.ajouterTache("P1", "S1", null);
    }
 
-   /**
-    * Vérifie qu'ajouter une tâche sans identifiant provoque une exception.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterTache_TacheSansId() {
       Tache t = new Tache(null, "Tâche sans ID", "desc", "À faire", null);
       tacheImpl.ajouterTache("P1", "S1", t);
    }
 
-   /**
-    * Vérifie qu'ajouter une tâche à un projet inexistant provoque une exception.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterTache_ProjetInexistant() {
       Tache t = creerTache("T1", "Tâche");
       tacheImpl.ajouterTache("Invalide", "S1", t);
    }
 
-   /**
-    * Vérifie qu'ajouter une tâche à un sprint inexistant provoque une exception.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterTache_SprintInexistant() {
       Tache t = creerTache("T1", "Tâche");
       tacheImpl.ajouterTache("P1", "Invalide", t);
    }
 
-   /**
-    * Vérifie que les tâches dupliquées dans le même sprint sont refusées.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testAjouterTache_Doublon() {
       Tache t1 = creerTache("T1", "Tâche 1");
@@ -159,33 +129,21 @@ public class TacheImplTest {
       tacheImpl.ajouterTache("P1", "S1", t2);
    }
 
-   /**
-    * Vérifie que récupérer une tâche inexistante retourne null.
-    */
    @Test
    public void testGetTache_Inexistante() {
       assertNull(tacheImpl.getTache("P1", "S1", "Invalide"));
    }
 
-   /**
-    * Vérifie que récupérer une tâche via un identifiant null retourne null.
-    */
    @Test
    public void testGetTache_NullId() {
       assertNull(tacheImpl.getTache("P1", "S1", null));
    }
 
-   /**
-    * Vérifie que changer le statut d'une tâche inexistante provoque une exception.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testAssignerTache_Inexistante() {
       tacheImpl.assignerTache("P1", "S1", "Invalide", "Alice");
    }
 
-   /**
-    * Vérifie l'assignation valide d'une tâche.
-    */
    @Test
    public void testAssignerTache_Valide() {
       Tache t = creerTache("T1", "Tâche assignée");
@@ -194,18 +152,11 @@ public class TacheImplTest {
       assertEquals("Bob", tacheImpl.getTache("P1", "S1", "T1").getAssigneA());
    }
 
-   /**
-    * Vérifie qu'une exception est lancée lorsque l'on change le statut
-    * d'une tâche inexistante.
-    */
    @Test(expected = IllegalArgumentException.class)
    public void testChangerStatut_TacheInexistante() {
       tacheImpl.changerStatut("P1", "S1", "Invalide", "Terminé");
    }
 
-   /**
-    * Vérifie le changement de statut valide.
-    */
    @Test
    public void testChangerStatut_Valide() {
       Tache t = creerTache("T1", "Tâche à terminer");
@@ -214,17 +165,11 @@ public class TacheImplTest {
       assertEquals("Terminé", tacheImpl.getTache("P1", "S1", "T1").getStatut());
    }
 
-   /**
-    * Vérifie que supprimer une tâche inexistante ne cause pas d'erreur.
-    */
    @Test
    public void testSupprimerTache_TacheInexistante() {
       tacheImpl.supprimerTache("P1", "S1", "Invalide");
    }
 
-   /**
-    * Vérifie la suppression d'une tâche valide.
-    */
    @Test
    public void testSupprimerTache_Valide() {
       Tache t = creerTache("T1", "À supprimer");
@@ -233,17 +178,11 @@ public class TacheImplTest {
       assertNull(tacheImpl.getTache("P1", "S1", "T1"));
    }
 
-   /**
-    * Vérifie que la liste des tâches d’un sprint vide est bien vide.
-    */
    @Test
    public void testGetTachesParSprint_Vide() {
       assertTrue(tacheImpl.getTachesParSprint("P1", "S1").isEmpty());
    }
 
-   /**
-    * Vérifie que la liste retournée est une copie indépendante.
-    */
    @Test
    public void testGetTachesParSprint_CopieIndependante() {
       Tache t = creerTache("T1", "Copie test");
@@ -253,9 +192,6 @@ public class TacheImplTest {
       assertEquals(1, tacheImpl.getTachesParSprint("P1", "S1").size());
    }
 
-   /**
-    * Vérifie l’ajout puis la récupération d’une tâche valide.
-    */
    @Test
    public void testAjouterEtRecupererTache_Valide() {
       Tache t = creerTache("T1", "Tâche valide");
@@ -267,9 +203,6 @@ public class TacheImplTest {
 
    // Tests SprindoControllerImpl (tâches)
 
-   /**
-    * Vérifie que le contrôleur affiche correctement une tâche existante.
-    */
    @Test
    public void testControllerAfficherTacheExistante() {
       controller.ajouterTache("P1", "S1", "T1", "Titre", "Desc", "À faire", "Alice");
@@ -283,9 +216,6 @@ public class TacheImplTest {
       assertEquals("T1", tachesAfficheesIndividuellement.get(0).getId());
    }
 
-   /**
-    * Vérifie que l'affichage d'une tâche inexistante retourne null à la vue.
-    */
    @Test
    public void testControllerAfficherTacheInexistante() {
       controller.afficherTache("P1", "S1", "Invalide");
@@ -293,9 +223,6 @@ public class TacheImplTest {
       assertNull(tachesAfficheesIndividuellement.get(0));
    }
 
-   /**
-    * Vérifie que le contrôleur affiche correctement la liste de tâches d’un sprint.
-    */
    @Test
    public void testControllerAfficherTachesSprint() {
       controller.ajouterTache("P1", "S1", "T1", "A", "Desc", "À faire", "U1");
@@ -308,9 +235,6 @@ public class TacheImplTest {
       assertEquals("T2", tachesAffichees.get(1).getId());
    }
 
-   /**
-    * Vérifie l’assignation via le contrôleur lorsqu’un utilisateur existe déjà.
-    */
    @Test
    public void testControllerAssignerTache_UtilisateurExistant() {
       utilisateurImpl.ajouterUtilisateur(new Utilisateur("Charlie", "Developpeur"));
@@ -325,9 +249,6 @@ public class TacheImplTest {
       assertEquals("T1", tachesAfficheesIndividuellement.get(0).getId());
    }
 
-   /**
-    * Vérifie que le contrôleur crée un nouvel utilisateur lors d’une assignation.
-    */
    @Test
    public void testControllerAssignerTache_UtilisateurInexistant_CreationAutomatique() {
       controller.ajouterTache("P1", "S1", "T1", "Titre", "Desc", "À faire", null);
@@ -341,9 +262,6 @@ public class TacheImplTest {
       assertEquals(1, tachesAfficheesIndividuellement.size());
    }
 
-   /**
-    * Vérifie la modification du statut via le contrôleur.
-    */
    @Test
    public void testControllerModifierStatutTache() {
       controller.ajouterTache("P1", "S1", "T1", "Titre", "Desc", "À faire", "Alice");
@@ -357,10 +275,6 @@ public class TacheImplTest {
       assertEquals("T1", tachesAfficheesIndividuellement.get(0).getId());
    }
 
-   /**
-    * Vérifie la suppression d'une tâche via le contrôleur
-    * et l'affichage correct de la liste mise à jour.
-    */
    @Test
    public void testControllerSupprimerTacheEtAfficherListe() {
       controller.ajouterTache("P1", "S1", "T1", "Titre", "Desc", "À faire", "Alice");
