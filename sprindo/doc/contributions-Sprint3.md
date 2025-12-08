@@ -95,8 +95,29 @@ sur GitLab Pages.
 
 ### Fawzi Ouakkouche (33.33 %)
 - **Récits utilisateurs rédigés et documentés :**
-
+    - Rédaction du récit utilisateur pour la configuration du plugin PMD avec règles de base (basic.xml, unusedcode.xml, codesize.xml).
+    - Élaboration du récit utilisateur pour la configuration du plugin SpotBugs avec seuil Medium et génération de rapports HTML/XML.
+    - Création de la User Story pour la configuration du plugin Failsafe afin d'exécuter les tests d'intégration.
+    - Rédaction du récit utilisateur pour l'ajout des classes de tests d'intégration *IT.java (ProjetIntegrationTest.java, SprintIntegrationTest.java).
+    - Rédaction de la User Story pour la génération du rapport de tests d'intégration dans le pipeline CI/CD.
+    - Élaboration du récit utilisateur pour l'exécution en parallèle des jobs rapports-tests, couverture et documentation.
+    - Création de la User Story pour la création du fichier tests.md décrivant la stratégie et résultats des tests.
+    - Rédaction du récit utilisateur pour la configuration complète du fichier pom.xml incluant tous les plugins nécessaires.
+    - Rédaction du récit utilisateur pour la réalisation du DoR et DoD de chaque récit utilisateur du Sprint 3.
 - **Fonctionnalités et tâches réalisées :**
+    - Configuration complète du plugin maven-pmd-plugin dans pom.xml avec règles de base et génération de rapports dans target/pmd-reports/.
+    - Configuration détaillée du plugin spotbugs-maven-plugin avec seuil Medium, effort Default et génération de rapports HTML/XML.
+    - Implémentation du plugin maven-failsafe-plugin pour exécution automatique des tests d'intégration à la phase verify.
+    - Création des classes de tests d'intégration ProjetIntegrationTest.java et SprintIntegrationTest.java avec tests d'interaction entre composants.
+    - Configuration de la génération des rapports Failsafe dans target/failsafe-reports/ avec collecte comme artefacts GitLab.
+    - Mise en place de l'exécution parallèle des jobs rapports-tests, rapports-couverture et documentation dans .gitlab-ci.yml.
+    - Création du fichier tests.md documentant la stratégie de test, outils utilisés et résultats obtenus (couverture ≥90%, mutation ≥80%).
+    - Configuration complète du fichier pom.xml incluant tous les plugins Maven requis (Surefire, Failsafe, PITest, JaCoCo, Checkstyle, PMD, SpotBugs, JavaDoc, Shade).
+    - Rédaction exhaustive des DoR et DoD pour toutes les itérations du Sprint 3 (26 à 59) dans les fichiers DoR.md et DoD.md.
+    - Validation et tests des configurations de plugins Maven pour garantir leur bon fonctionnement dans le pipeline CI/CD.
+    - Participation active aux revues de code et validation des configurations techniques des autres membres de l'équipe.
+    - Documentation technique détaillée des configurations Maven dans README-CI.md et tests.md.
+
 
 ---
 
